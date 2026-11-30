@@ -70,7 +70,9 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `--radius-2xl` (`rounded-2xl`) | 16px | 스켈레톤 카드, 중간 표면 |
 | `--radius-full` (`rounded-full`) | 9999px | 버튼, 칩, 배지, 세그먼트, 아바타 |
 
-주의: `--radius-2xl`(16px)이 `--radius-xl`(20px)보다 작습니다. 이름 순서가 아니라 값으로 고릅니다. 카드·다이얼로그는 `rounded-xl`, 입력·메뉴 행은 `rounded-md`, 알약형 컨트롤은 `rounded-full`입니다.
+주의: `--radius-2xl`(16px)이 `--radius-xl`(20px)보다 작습니다. 이름 순서가 아니라 값으로 고릅니다. 카드·다이얼로그는 `rounded-xl`, 입력·사이드바 행은 `rounded-md`, 알약형 컨트롤은 `rounded-full`입니다.
+
+**동심 반경.** 둥근 상자 안에서 모서리에 붙는 자식은 안쪽 반경을 `바깥 반경 − 테두리 − 패딩`으로 계산합니다. 웹은 `rounded-inner` 유틸리티(`--radius-outer`와 `--radius-inset`를 호스트가 설정), Expo는 `innerRadius(outer, inset)`가 같은 값을 냅니다. 메뉴·셀렉트·콤보박스 행이 팝업 안쪽에 6px 들어가므로 20px 팝업에는 14px, 14px 팝업에는 8px를 씁니다. 계산값이 0 이하이면 자식은 각지게 두고, 자식이 모서리에 닿지 않으면 자기 반경을 그대로 유지합니다.
 
 ### 2.4 깊이와 그림자
 

@@ -41,6 +41,7 @@ import { GlassSurface } from "../lib/glass-surface";
 import { useIconContext } from "../lib/icon";
 import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
+import { innerRadius } from "../lib/radius";
 import { DISABLED_OPACITY } from "../lib/size";
 import { HoronText } from "../lib/text";
 
@@ -500,6 +501,7 @@ export function MenuItem({
         styles.item,
         {
           paddingHorizontal: SURFACE[surface].rowInset,
+          borderRadius: innerRadius(SURFACE[surface].corner, spacing["1.5"]),
           minHeight: description ? 48 : 44,
           backgroundColor: selected
             ? theme.color("bg-brand")
@@ -631,7 +633,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing["2.5"],
-    borderRadius: radius.sm,
     width: "100%",
   },
   itemIcon: { flexShrink: 0 },

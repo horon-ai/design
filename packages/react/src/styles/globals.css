@@ -577,6 +577,12 @@
   }
 }
 
+/* A child that shares its parent's corner: inner = outer - gap, never negative.
+ * The host sets --radius-outer (its own radius) and --radius-inset (its padding). */
+@utility rounded-inner {
+  border-radius: max(0px, calc(var(--radius-outer, var(--radius-xl)) - var(--radius-inset, 0px)));
+}
+
 /* A horizontal tray that can overflow: fade the edge that hides content and keep
  * keyboard focus clear of the fade. `useScrollEdges` adds `scroll-start`/`scroll-end`
  * only while content is hidden there, so a tray that fits shows no fade. */

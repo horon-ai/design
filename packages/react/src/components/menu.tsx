@@ -63,9 +63,10 @@ export type MenuContentProps = WithClass<ComponentProps<typeof BaseMenu.Popup>> 
  * paper, `w-64` solid).
  */
 export const menuPopupClass = {
-  glass: "rounded-xl veil-overlay",
-  solid: "rounded-xl bg-glass-fill-solid shadow-popover",
-  paper: "rounded-lg border border-border-default bg-bg-default shadow-[0_12px_32px_#0A142424]",
+  glass: "rounded-xl veil-overlay [--radius-outer:var(--radius-xl)]",
+  solid: "rounded-xl bg-glass-fill-solid shadow-popover [--radius-outer:var(--radius-xl)]",
+  paper:
+    "rounded-lg border border-border-default bg-bg-default shadow-[0_12px_32px_#0A142424] [--radius-outer:var(--radius-lg)]",
 } as const;
 
 /**
@@ -115,7 +116,7 @@ export function MenuContent({
       >
         <BaseMenu.Popup
           className={cn(
-            "relative flex motion-popup flex-col gap-0.5 overflow-clip p-1.5 outline-none",
+            "relative flex motion-popup flex-col gap-0.5 overflow-clip p-1.5 outline-none [--radius-inset:calc(var(--spacing)*1.5)]",
             surface === "glass" ? "w-55" : surface === "paper" ? "w-76" : "w-64",
             // The 304px paper menu is wider than a 320px viewport allows once the
             // positioner offsets it; this cap keeps the popup on screen.
@@ -168,7 +169,7 @@ export function MenuItem({
     <BaseMenu.Item
       className={cn(
         "relative flex w-full cursor-pointer items-center gap-2.5 motion-colors outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-40 data-highlighted:bg-overlay-ink-6",
-        surface === "glass" ? "rounded-md px-3" : "rounded-md px-2.5",
+        surface === "glass" ? "rounded-inner px-3" : "rounded-inner px-2.5",
         description ? "h-12" : surface === "glass" ? "h-10 pointer-coarse:h-11" : "h-9 pointer-coarse:h-11",
         selected && "bg-bg-brand data-highlighted:bg-bg-brand",
         className,
