@@ -282,7 +282,7 @@ export const doc: ComponentDoc = {
         { state: "all", slot: "Popup", property: "width", value: "min-w-(--anchor-width)" },
         { state: "all", slot: "Popup", property: "gap", value: "2px" },
         { state: "all", slot: "Popup", property: "motion", value: "motion-popup" },
-        { state: "all", slot: "Item", property: "radius", value: "rounded-inner (20 − 6)" },
+        { state: "all", slot: "Item", property: "radius", value: "rounded-inner (20 − 6, solid 20 − 1 − 6)" },
         { state: "all", slot: "Item", property: "text color", value: "text-text-primary" },
         { state: "highlighted", slot: "Item", property: "background", value: "bg-overlay-ink-6" },
         { state: "selected", slot: "Item", property: "background", value: "bg-overlay-ink-6" },

@@ -112,7 +112,7 @@ const multiFieldClass: Record<ComboboxSize, string> = {
 const popupClass =
   "relative max-h-80 min-w-(--anchor-width) max-w-[calc(100vw-2rem)] motion-popup overflow-clip rounded-xl p-1.5 outline-none [--radius-outer:var(--radius-xl)] [--radius-inset:calc(var(--spacing)*1.5)]";
 const popupSurfaceClass = (surface: InputSurface) =>
-  surface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover";
+  surface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover [--radius-border:1px]";
 
 const findItem = (items: readonly ComboboxItemData[], value: string | null | undefined) =>
   value == null ? null : (items.find((item) => item.value === value) ?? null);

@@ -185,7 +185,9 @@ export function Select({
           <BaseSelect.Popup
             className={cn(
               "relative max-w-[calc(100vw-2rem)] min-w-(--anchor-width) motion-popup overflow-clip rounded-xl p-1.5 outline-none [--radius-outer:var(--radius-xl)] [--radius-inset:calc(var(--spacing)*1.5)]",
-              popupSurface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover",
+              popupSurface === "glass"
+                ? "veil-overlay"
+                : "border border-border-default bg-bg-surface shadow-popover [--radius-border:1px]",
             )}
           >
             <BaseSelect.List className="relative flex flex-col gap-0.5">

@@ -501,7 +501,7 @@ export function MenuItem({
         styles.item,
         {
           paddingHorizontal: SURFACE[surface].rowInset,
-          borderRadius: innerRadius(SURFACE[surface].corner, spacing["1.5"]),
+          borderRadius: innerRadius(SURFACE[surface].corner, spacing["1.5"], { border: surface === "paper" ? 1 : 0 }),
           minHeight: description ? 48 : 44,
           backgroundColor: selected
             ? theme.color("bg-brand")

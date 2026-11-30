@@ -246,7 +246,7 @@ export const doc: ComponentDoc = {
         { state: "glass", slot: "Item", property: "radius", value: "rounded-inner (20 − 6)" },
         { state: "solid · paper", slot: "Item", property: "height", value: "h-9" },
         { state: "solid · paper", slot: "Item", property: "padding", value: "px-2.5" },
-        { state: "solid · paper", slot: "Item", property: "radius", value: "rounded-inner (20 − 6, paper 14 − 6)" },
+        { state: "solid · paper", slot: "Item", property: "radius", value: "rounded-inner (20 − 6, paper 14 − 1 − 6)" },
         { state: "with description", slot: "Item", property: "height", value: "h-12" },
         { state: "hover", slot: "Item", property: "background", value: "bg-overlay-ink-6" },
         { state: "selected", slot: "Item", property: "background", value: "bg-bg-brand" },
