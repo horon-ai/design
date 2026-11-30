@@ -5,12 +5,36 @@ import { HoronText, Tabs, TabsList, TabsPanel, TabsTab } from "@horon-ai/expo";
 
 import { Backdrop } from "../backdrop";
 
+const SECTIONS = ["Overview", "Activity", "Members", "Files", "Reports", "Settings", "Billing", "Integrations"];
+
 /** Pill and underline lists in three rungs, with icons, counts and a disabled tab. */
 export default function TabsDemo() {
   const [pill, setPill] = useState("general");
   const [underline, setUnderline] = useState("general");
   return (
     <View style={styles.stack}>
+      <HoronText variant="label-sm" tone="text-secondary">
+        Overflow · more tabs than the tray holds
+      </HoronText>
+      <Tabs defaultValue="Overview">
+        <TabsList>
+          {SECTIONS.map((section) => (
+            <TabsTab key={section} value={section}>
+              {section}
+            </TabsTab>
+          ))}
+        </TabsList>
+      </Tabs>
+      <Tabs defaultValue="Overview">
+        <TabsList variant="underline">
+          {SECTIONS.map((section) => (
+            <TabsTab key={section} value={section}>
+              {section}
+            </TabsTab>
+          ))}
+        </TabsList>
+      </Tabs>
+
       <HoronText variant="label-sm" tone="text-secondary">
         Pill · controlled selection, an icon and a count
       </HoronText>

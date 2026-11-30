@@ -324,6 +324,14 @@ export const doc: ComponentDoc = {
         en: "Tabs and panels matched by value with the selection held in state. Switching slides the panel content in.",
       },
     },
+    {
+      id: "overflow",
+      title: { ko: "넘치는 목록", en: "Overflow" },
+      description: {
+        ko: "탭이 트레이보다 많을 때입니다. 숨은 쪽 가장자리가 흐려지고, 마우스를 올리면 그쪽으로 넘기는 화살표가 나타납니다. 터치에서는 밀어서 넘깁니다.",
+        en: "More tabs than the tray holds. The edge that hides tabs fades, and hovering with a mouse shows an arrow that scrolls that way. Touch scrolls by swiping.",
+      },
+    },
   ],
   accessibility: {
     pattern: { label: "WAI-ARIA Tabs Pattern", href: "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" },

@@ -590,11 +590,12 @@
 }
 
 /* A horizontal tray that can overflow: fade the edge that hides content and keep
- * keyboard focus clear of the fade. `useScrollEdges` adds `scroll-start`/`scroll-end`
- * only while content is hidden there, so a tray that fits shows no fade. */
+ * keyboard focus clear of the fade and of the mouse arrow (`ScrollTrayArrows`, 4px in,
+ * 28px wide). `useScrollEdges` adds `scroll-start`/`scroll-end` only while content is
+ * hidden there, so a tray that fits shows no fade. */
 @layer components {
   .scroll-tray {
-    scroll-padding-inline: 1rem;
+    scroll-padding-inline: 2.5rem;
     overscroll-behavior-inline: contain;
   }
 

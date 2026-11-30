@@ -4,6 +4,7 @@ import { cn } from "../lib/cn";
 import type { ControlSize } from "../lib/size";
 import { useActiveIndicator } from "../hooks/use-active-indicator";
 import { useScrollEdges } from "../hooks/use-scroll-edges";
+import { ScrollTrayArrows, scrollTrayFrameClass } from "../lib/scroll-tray";
 import { LiquidGlass } from "./liquid-glass";
 
 /** One destination in a {@link TabBar}: its stable value, the accessible name, and the icon shown in the tab. */
@@ -95,45 +96,48 @@ export function TabBar({
   const { rect, animate } = useActiveIndicator(track, '[aria-current="page"]');
   const edges = useScrollEdges(track);
   return (
-    <nav
-      ref={track}
-      aria-label={props["aria-label"] ?? "Main"}
-      className={cn(
-        // Tabs keep their fixed 56/64/72px tap size; when the row is wider than the
-        // container the track scrolls instead of squeezing the icons.
-        "scroll-tray relative flex w-fit max-w-full min-w-0 items-center gap-1 overflow-x-auto overflow-y-clip rounded-full bg-glass-regular",
-        trackClass[size],
-        edges.start && "scroll-start",
-        edges.end && "scroll-end",
-        className,
-      )}
-    >
-      {surface === "glass" ? <LiquidGlass /> : null}
-      <span
-        aria-hidden
-        className={cn("pointer-events-none absolute rounded-full bg-overlay-ink-10", animate && "motion-indicator")}
-        style={rect ? { ...rect, opacity: 1 } : { opacity: 0 }}
-      />
-      {items.map((item) => {
-        const current = item.value === value;
-        return (
-          <button
-            key={item.value}
-            type="button"
-            aria-label={item.label}
-            aria-current={current ? "page" : undefined}
-            onClick={() => onValueChange?.(item.value)}
-            className={cn(
-              "relative flex shrink-0 motion-press cursor-pointer items-center justify-center rounded-full",
-              tabClass[size],
-              current ? "text-text-primary" : "text-text-secondary hover:bg-overlay-ink-5",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand",
-            )}
-          >
-            {item.icon}
-          </button>
-        );
-      })}
-    </nav>
+    <div className={cn(scrollTrayFrameClass, "w-fit")}>
+      <nav
+        ref={track}
+        aria-label={props["aria-label"] ?? "Main"}
+        className={cn(
+          // Tabs keep their fixed 56/64/72px tap size; when the row is wider than the
+          // container the track scrolls instead of squeezing the icons.
+          "scroll-tray relative flex w-fit max-w-full min-w-0 items-center gap-1 overflow-x-auto overflow-y-clip rounded-full bg-glass-regular",
+          trackClass[size],
+          edges.start && "scroll-start",
+          edges.end && "scroll-end",
+          className,
+        )}
+      >
+        {surface === "glass" ? <LiquidGlass /> : null}
+        <span
+          aria-hidden
+          className={cn("pointer-events-none absolute rounded-full bg-overlay-ink-10", animate && "motion-indicator")}
+          style={rect ? { ...rect, opacity: 1 } : { opacity: 0 }}
+        />
+        {items.map((item) => {
+          const current = item.value === value;
+          return (
+            <button
+              key={item.value}
+              type="button"
+              aria-label={item.label}
+              aria-current={current ? "page" : undefined}
+              onClick={() => onValueChange?.(item.value)}
+              className={cn(
+                "relative flex shrink-0 motion-press cursor-pointer items-center justify-center rounded-full",
+                tabClass[size],
+                current ? "text-text-primary" : "text-text-secondary hover:bg-overlay-ink-5",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand",
+              )}
+            >
+              {item.icon}
+            </button>
+          );
+        })}
+      </nav>
+      <ScrollTrayArrows tray={track} edges={edges} />
+    </div>
   );
 }

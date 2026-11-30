@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Animated, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Animated, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { IconContext } from "phosphor-react-native";
 import { radius, spacing } from "@horon-ai/tokens";
 
@@ -19,6 +19,7 @@ import { GlassSurface } from "../lib/glass-surface";
 import { ACTIVE_ICON_WEIGHT, useIconWeight } from "../lib/icon";
 import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
+import { FadingScrollView } from "../lib/scroll-fade";
 import { DISABLED_OPACITY, type ControlSize } from "../lib/size";
 import { HoronText } from "../lib/text";
 
@@ -240,7 +241,12 @@ export function TabsList({ variant = "pill", surface = "solid", style, children 
             style,
           ]}
         >
-          {track}
+          {vertical ? (
+            track
+          ) : (
+            // The underline row scrolls like the pill tray instead of clipping tabs past the edge.
+            <FadingScrollView fadeColor={theme.color("bg-default")}>{track}</FadingScrollView>
+          )}
         </View>
       ) : (
         <View
@@ -284,14 +290,12 @@ export function TabsList({ variant = "pill", surface = "solid", style, children 
           {vertical ? (
             track
           ) : (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              bounces={false}
+            <FadingScrollView
+              fadeColor={theme.color(surface === "glass" ? "glass-regular" : "bg-surface")}
               style={styles.scroller}
             >
               {track}
-            </ScrollView>
+            </FadingScrollView>
           )}
         </View>
       )}
