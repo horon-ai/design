@@ -221,6 +221,8 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 
 `Card`처럼 비상호작용인 표면에는 focus 상태를 억지로 만들지 않습니다. `Button`에 success 변형은 없고, 성공 피드백은 `Toast`가 맡습니다.
 
+**hover 전용 동작.** 파괴적이거나 닫는 동작(삭제, 닫기, 해제)은 hover로만 드러내지 않습니다. 포인터가 그 자리에 들어오는 순간 눌려 사고가 나기 때문입니다. 이런 동작은 항상 보이게 두고 라벨 자리를 `min-width`로 확보합니다. hover에 숨겨도 되는 것은 메뉴를 여는 버튼처럼 파괴적이지 않고 눌러도 메뉴나 대화상자가 열릴 뿐인 동작입니다.
+
 ### 4.5 문서 사이트 매핑
 
 - 헤더의 텍스트 링크는 `Button variant="link"`, 테마·검색·메뉴 트리거는 `IconButton`을 씁니다.
