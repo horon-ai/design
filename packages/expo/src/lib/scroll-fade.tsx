@@ -21,6 +21,11 @@ export type FadingScrollViewProps = {
   fadeColor: string;
   /** Layout of the frame that holds the scroller and its fades. */
   style?: StyleProp<ViewStyle>;
+  /**
+   * Corner radius of the frame, which also clips the fades. A pill tray passes its round end so a fade
+   * never pokes out past the curve as a square block. @default 0
+   */
+  radius?: number;
   /** Passed to the inner scroller's content container. */
   contentContainerStyle?: StyleProp<ViewStyle>;
   /** The row that scrolls. */
@@ -53,7 +58,13 @@ function EdgeFade({ side, color }: { side: "start" | "end"; color: string }) {
  * `scroll-tray`: React Native has no mask, so a gradient in the tray's colour sits over the
  * hidden edge. Neither end fades while the row fits, and touch scrolls it by swiping.
  */
-export function FadingScrollView({ fadeColor, style, contentContainerStyle, children }: FadingScrollViewProps) {
+export function FadingScrollView({
+  fadeColor,
+  radius = 0,
+  style,
+  contentContainerStyle,
+  children,
+}: FadingScrollViewProps) {
   const [edges, setEdges] = useState<Edges>({ start: false, end: false });
   const box = useRef({ offset: 0, width: 0, content: 0 });
   const update = () => {
@@ -63,7 +74,7 @@ export function FadingScrollView({ fadeColor, style, contentContainerStyle, chil
     setEdges((previous) => (previous.start === start && previous.end === end ? previous : { start, end }));
   };
   return (
-    <View style={[styles.frame, style]}>
+    <View style={[styles.frame, radius > 0 && { borderRadius: radius, overflow: "hidden" }, style]}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

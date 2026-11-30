@@ -291,6 +291,7 @@ export function TabsList({ variant = "pill", surface = "solid", style, children 
             track
           ) : (
             <FadingScrollView
+              radius={radius.full}
               fadeColor={theme.color(surface === "glass" ? "glass-regular" : "bg-surface")}
               style={styles.scroller}
             >

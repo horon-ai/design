@@ -272,7 +272,7 @@ export function SegmentedControl({
       {fill ? (
         row
       ) : (
-        <FadingScrollView fadeColor={trayColor} contentContainerStyle={styles.scrolled}>
+        <FadingScrollView fadeColor={trayColor} radius={radius.full} contentContainerStyle={styles.scrolled}>
           {row}
         </FadingScrollView>
       )}
