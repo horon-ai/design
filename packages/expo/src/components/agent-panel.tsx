@@ -7,6 +7,7 @@ import { useHoronTheme } from "../provider";
 import { fillFromClass } from "../lib/class-color";
 import { FIELD_MAX_FONT_SCALE, useFieldText } from "../lib/field-text";
 import { useIconContext } from "../lib/icon";
+import { usePillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { useDevice } from "../hooks/use-device";
 import { DISABLED_OPACITY, TOUCH_TARGET } from "../lib/size";
@@ -87,6 +88,14 @@ export function ComposerChip({
 }: ComposerChipProps) {
   const theme = useHoronTheme();
   const iconDefaults = useIconContext({ color: theme.color("text-secondary"), size: 14 });
+  // The 16pt tile or 14pt glyph sits on the start end and the 12pt caret on the end end.
+  const insets = usePillInsets({
+    height: theme.touch ? TOUCH_TARGET : 30,
+    paddingX: spacing["2.5"],
+    start: leading === undefined ? undefined : typeof leading === "string" ? 16 : 14,
+    end: 12,
+    text: "label-sm",
+  });
   return (
     <HoronPressable
       role="button"
@@ -98,6 +107,7 @@ export function ComposerChip({
       style={({ pressed }) => [
         styles.chip,
         {
+          ...insets,
           backgroundColor: theme.color(pressed ? "overlay-ink-8" : "overlay-ink-5"),
           minHeight: theme.touch ? TOUCH_TARGET : 30,
         },
@@ -246,10 +256,7 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1.5"],
     borderRadius: radius.full,
-    paddingLeft: spacing["2"],
-    paddingRight: spacing["2.5"],
   },
   chipTile: {
     width: 16,

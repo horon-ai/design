@@ -4,6 +4,7 @@ import { Star } from "phosphor-react-native";
 import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { GlassSurface } from "../lib/glass-surface";
+import { usePillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { useHoronTheme } from "../provider";
 import { Button } from "./button";
@@ -45,6 +46,29 @@ export type MarketplaceCardProps = Omit<ViewProps, "children"> & {
 /** True when a node is plain text, which React Native can only draw inside its own `Text`. */
 function isText(value: ReactNode): boolean {
   return typeof value === "string" || typeof value === "number";
+}
+
+/** One 22pt capability pill: the caller's 12pt glyph leads and the label closes it. */
+function CapabilityChip({ icon, label }: { icon?: ReactNode; label: ReactNode }) {
+  const theme = useHoronTheme();
+  const insets = usePillInsets({
+    height: 22,
+    paddingX: spacing["2"],
+    start: icon ? 12 : undefined,
+    text: "label-sm",
+  });
+  return (
+    <View style={[styles.chip, insets, { backgroundColor: theme.color("overlay-ink-6") }]}>
+      {icon}
+      {isText(label) ? (
+        <HoronText variant="label-sm" tone="text-secondary" numberOfLines={1}>
+          {label}
+        </HoronText>
+      ) : (
+        label
+      )}
+    </View>
+  );
 }
 
 /**
@@ -124,16 +148,7 @@ export function MarketplaceCard({
       {chips && chips.length > 0 ? (
         <View style={styles.chips}>
           {chips.map((chip) => (
-            <View key={chip.id} style={[styles.chip, { backgroundColor: theme.color("overlay-ink-6") }]}>
-              {chip.icon}
-              {isText(chip.label) ? (
-                <HoronText variant="label-sm" tone="text-secondary" numberOfLines={1}>
-                  {chip.label}
-                </HoronText>
-              ) : (
-                chip.label
-              )}
-            </View>
+            <CapabilityChip key={chip.id} icon={chip.icon} label={chip.label} />
           ))}
         </View>
       ) : null}
@@ -141,11 +156,7 @@ export function MarketplaceCard({
         {score ? (
           <>
             <Star size={14} weight="fill" color={primitives["mascot-gold"]} />
-            {isText(score) ? (
-              <HoronText variant="label-sm">{score}</HoronText>
-            ) : (
-              score
-            )}
+            {isText(score) ? <HoronText variant="label-sm">{score}</HoronText> : score}
           </>
         ) : null}
         {score && installs ? (
@@ -222,9 +233,7 @@ const styles = StyleSheet.create({
     height: 22,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1"],
     borderRadius: radius.full,
-    paddingHorizontal: spacing["2"],
   },
   footer: {
     flexDirection: "row",

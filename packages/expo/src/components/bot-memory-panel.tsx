@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  Animated,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewProps,
-  type ViewStyle,
-} from "react-native";
+import { Animated, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import { BookmarkSimple, MagnifyingGlass, Plus, X } from "phosphor-react-native";
 import { radius, spacing } from "@horon-ai/tokens";
 
 import { duration, easing } from "../lib/motion";
+import { usePillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -140,6 +134,8 @@ function ToastPill({ toast, onDismiss }: { toast: BotMemoryToast; onDismiss: () 
   const theme = useHoronTheme();
   const [presence] = useState(() => new Animated.Value(theme.reducedMotion ? 1 : 0));
   const leaving = useRef(false);
+  // A 14pt bookmark opens the 32pt toast and a 12pt close mark ends it.
+  const insets = usePillInsets({ height: 32, paddingX: spacing["2.5"], start: 14, end: 12, text: "label-sm" });
 
   useEffect(() => {
     if (theme.reducedMotion) {
@@ -178,6 +174,7 @@ function ToastPill({ toast, onDismiss }: { toast: BotMemoryToast; onDismiss: () 
       role="status"
       style={[
         styles.toast,
+        insets,
         {
           backgroundColor: theme.color("accent-sky-500-16"),
           opacity: presence,
@@ -352,10 +349,14 @@ export function BotMemoryPanel({
       </View>
       {shown ? (
         <View style={styles.toastStrip}>
-          <ToastPill key={toast.title} toast={toast} onDismiss={() => {
-            setDismissedFor(toast);
-            onToastDismiss?.();
-          }} />
+          <ToastPill
+            key={toast.title}
+            toast={toast}
+            onDismiss={() => {
+              setDismissedFor(toast);
+              onToastDismiss?.();
+            }}
+          />
         </View>
       ) : null}
       <View key={filter} style={styles.groups}>
@@ -377,10 +378,7 @@ export function BotMemoryPanel({
                   <Rise
                     key={memory.id}
                     delay={delay}
-                    style={[
-                      styles.memory,
-                      memory.fresh ? { backgroundColor: theme.color("accent-sky-500-10") } : null,
-                    ]}
+                    style={[styles.memory, memory.fresh ? { backgroundColor: theme.color("accent-sky-500-10") } : null]}
                   >
                     <HoronText variant="body-sm">{memory.text}</HoronText>
                     <HoronText variant="caption" tone="text-secondary">
@@ -393,11 +391,7 @@ export function BotMemoryPanel({
           );
         })}
       </View>
-      <HoronPressable
-        role="button"
-        onPress={onAdd}
-        style={[styles.add, theme.touch && { minHeight: TOUCH_TARGET }]}
-      >
+      <HoronPressable role="button" onPress={onAdd} style={[styles.add, theme.touch && { minHeight: TOUCH_TARGET }]}>
         {({ pressed }) => (
           <>
             <Plus size={14} color={theme.color(pressed ? "text-primary" : "text-secondary")} />
@@ -472,10 +466,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["2"],
     borderRadius: radius.full,
-    paddingLeft: spacing["2.5"],
-    paddingRight: spacing["3"],
   },
   toastTitle: { flexShrink: 1, minWidth: 0 },
   toastClose: { width: 12, height: 12, flexShrink: 0, alignItems: "center", justifyContent: "center" },

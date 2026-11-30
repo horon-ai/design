@@ -15,6 +15,7 @@ import { useDevice } from "../hooks/use-device";
 import { usePlatform } from "../hooks/use-platform";
 import { duration, easing } from "../lib/motion";
 import { formatShortcut } from "../lib/platform";
+import { usePillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -43,6 +44,8 @@ export type PanelPillTabsProps = {
 
 /** Height of a pill, `h-7.5`. */
 const PILL = 30;
+/** Height of the `Mod+Enter` chip drawn on the Run button. */
+const SHORTCUT = 20;
 /** The track's inner padding, `p-[3px]`. */
 const RIM = 3;
 /** Length of the sliding selection, `motion-indicator`. */
@@ -421,6 +424,37 @@ export function BotInstructionsPanel({
   const { keyboardHints } = useDevice();
   const { os } = usePlatform();
   const chrome = theme.touch ? TOUCH_TARGET : PILL;
+  // The version pill leads with the 6pt live dot and ends with a 12pt caret when it opens a menu;
+  // the bot pill leads with its 18pt tile. Each has a pressable 44pt-under-touch form and a plain label.
+  const versionInsets = usePillInsets({
+    height: chrome,
+    paddingX: spacing["2.5"],
+    start: versionStatus ? 6 : undefined,
+    end: onVersionClick ? 12 : undefined,
+    text: "label-sm",
+  });
+  const versionFlatInsets = usePillInsets({
+    height: PILL,
+    paddingX: spacing["2.5"],
+    start: versionStatus ? 6 : undefined,
+    text: "label-sm",
+  });
+  const botInsets = usePillInsets({
+    height: chrome,
+    paddingX: spacing["2.5"],
+    start: 18,
+    end: onBotClick ? 12 : undefined,
+    text: "label-sm",
+  });
+  const botFlatInsets = usePillInsets({ height: PILL, paddingX: spacing["2.5"], start: 18, text: "label-sm" });
+  // Play leads Run and the keyboard chip closes it, so the chip's painted height is the end mark.
+  const runInsets = usePillInsets({
+    height: chrome,
+    paddingX: spacing["3"],
+    start: 14,
+    end: keyboardHints ? SHORTCUT : undefined,
+    text: "label-sm",
+  });
 
   const versionPill = (
     <View style={styles.pillContent}>
@@ -475,13 +509,16 @@ export function BotInstructionsPanel({
               onPress={onVersionClick}
               style={({ pressed }) => [
                 styles.pill,
+                versionInsets,
                 { height: chrome, backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6") },
               ]}
             >
               {versionPill}
             </HoronPressable>
           ) : (
-            <View style={[styles.pill, { height: PILL, backgroundColor: theme.color("overlay-ink-6") }]}>
+            <View
+              style={[styles.pill, versionFlatInsets, { height: PILL, backgroundColor: theme.color("overlay-ink-6") }]}
+            >
               {versionPill}
             </View>
           )
@@ -494,14 +531,14 @@ export function BotInstructionsPanel({
             onPress={onBotClick}
             style={({ pressed }) => [
               styles.pill,
-              styles.botPill,
+              botInsets,
               { height: chrome, backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6") },
             ]}
           >
             {botPillContent}
           </HoronPressable>
         ) : (
-          <View style={[styles.pill, styles.botPill, { height: PILL, backgroundColor: theme.color("overlay-ink-6") }]}>
+          <View style={[styles.pill, botFlatInsets, { height: PILL, backgroundColor: theme.color("overlay-ink-6") }]}>
             {botPillContent}
           </View>
         )}
@@ -534,7 +571,10 @@ export function BotInstructionsPanel({
             )
           ) : (
             instructions.map((line) => (
-              <View key={line.map((part) => (typeof part === "string" ? part : part.variable)).join("|")} style={styles.line}>
+              <View
+                key={line.map((part) => (typeof part === "string" ? part : part.variable)).join("|")}
+                style={styles.line}
+              >
                 {line.map((part) =>
                   typeof part === "string" ? (
                     <HoronText
@@ -610,6 +650,7 @@ export function BotInstructionsPanel({
                 }}
                 style={({ pressed }) => [
                   styles.run,
+                  runInsets,
                   {
                     height: chrome,
                     backgroundColor: theme.color(pressed ? "interactive-primary-hover" : "interactive-primary"),
@@ -666,9 +707,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexShrink: 0,
     borderRadius: radius.full,
-    paddingHorizontal: spacing["2.5"],
   },
-  botPill: { paddingLeft: spacing["1.5"] },
   pillContent: { flexDirection: "row", alignItems: "center", gap: spacing["1.5"] },
   botTile: {
     width: 18,
@@ -736,11 +775,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: spacing["1.5"],
     flexShrink: 0,
     borderRadius: radius.full,
-    paddingLeft: spacing["3.5"],
-    paddingRight: spacing["3"],
   },
   output: {
     paddingHorizontal: spacing["5"],
@@ -748,7 +784,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing["4"],
   },
   shortcut: {
-    height: 20,
+    height: SHORTCUT,
     borderRadius: radius.xs,
     borderCurve: "continuous",
     paddingHorizontal: spacing["1.5"],

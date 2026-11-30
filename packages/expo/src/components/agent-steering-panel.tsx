@@ -6,6 +6,7 @@ import { radius, spacing } from "@horon-ai/tokens";
 import { useHoronTheme } from "../provider";
 import { FIELD_MAX_FONT_SCALE, useFieldText } from "../lib/field-text";
 import { ACTIVE_ICON_WEIGHT } from "../lib/icon";
+import { usePillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { useDevice } from "../hooks/use-device";
 import { duration, easing } from "../lib/motion";
@@ -152,6 +153,14 @@ function SteeringNoteRow({
   const theme = useHoronTheme();
   const [leaving, setLeaving] = useState(false);
   const [exit] = useState(() => new Animated.Value(1));
+  // The 12pt bolt leads both pills; the applied tag is a fixed 26pt, the Now button grows under touch.
+  const nowInsets = usePillInsets({
+    height: theme.touch ? TOUCH_TARGET : 26,
+    paddingX: spacing["2"],
+    start: 12,
+    text: "label-sm",
+  });
+  const appliedInsets = usePillInsets({ height: 26, paddingX: spacing["2"], start: 12, text: "label-sm" });
 
   useEffect(() => {
     if (!leaving) return undefined;
@@ -189,7 +198,7 @@ function SteeringNoteRow({
           <View style={[styles.noteText, styles.shrink]}>{note.text}</View>
         )}
         {note.applied ? (
-          <View style={[styles.appliedPill, { backgroundColor: theme.color("interactive-primary") }]}>
+          <View style={[styles.appliedPill, appliedInsets, { backgroundColor: theme.color("interactive-primary") }]}>
             <Lightning size={12} weight="fill" color={theme.color("text-inverse")} />
             <HoronText variant="label-sm" tone="text-inverse">
               Now
@@ -203,6 +212,7 @@ function SteeringNoteRow({
               onPress={() => onApplyNow?.(note.id)}
               style={({ pressed }) => [
                 styles.nowPill,
+                nowInsets,
                 {
                   backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6"),
                   minHeight: theme.touch ? TOUCH_TARGET : 26,
@@ -572,17 +582,13 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1"],
     borderRadius: radius.full,
-    paddingHorizontal: spacing["2"],
   },
   appliedPill: {
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1"],
     borderRadius: radius.full,
-    paddingHorizontal: spacing["2"],
     height: 26,
   },
   removeButton: { flexShrink: 0, alignItems: "center", justifyContent: "center", borderRadius: radius.full },

@@ -6,6 +6,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { useHoronTheme, type ColorToken } from "../provider";
 import { DEFAULT_ICON_STROKE_WIDTH, useIconWeight } from "../lib/icon";
+import { usePillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { duration, easing } from "../lib/motion";
 import { TOUCH_TARGET } from "../lib/size";
@@ -292,6 +293,15 @@ export function AgentLanesTimeline({
     for (const task of bot.tasks) taskAt.set(task.id, { task, lane });
   });
   const height = TOP + Math.max(2, bots.length) * ROW;
+  // The 12pt caret is the only mark, so both insets come from the round ends; the button and the
+  // plain label wear different heights (44 under touch, else 30).
+  const rangeInsets = usePillInsets({
+    height: theme.touch ? TOUCH_TARGET : 30,
+    paddingX: spacing["3"],
+    end: 12,
+    text: "label-sm",
+  });
+  const rangeFlatInsets = usePillInsets({ height: 30, paddingX: spacing["3"], end: 12, text: "label-sm" });
 
   const [trackWidth, setTrackWidth] = useState(0);
   const [cursorX] = useState(() => new Animated.Value(0));
@@ -359,6 +369,7 @@ export function AgentLanesTimeline({
             onPress={onRangeClick}
             style={({ pressed }) => [
               styles.range,
+              rangeInsets,
               { backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6") },
               { minHeight: theme.touch ? TOUCH_TARGET : 30 },
             ]}
@@ -367,7 +378,7 @@ export function AgentLanesTimeline({
             <CaretDown size={12} color={theme.color("text-secondary")} />
           </HoronPressable>
         ) : (
-          <View style={[styles.range, { backgroundColor: theme.color("overlay-ink-6"), height: 30 }]}>
+          <View style={[styles.range, rangeFlatInsets, { backgroundColor: theme.color("overlay-ink-6"), height: 30 }]}>
             {isPlainText(range) ? <HoronText variant="label-sm">{range}</HoronText> : range}
             <CaretDown size={12} color={theme.color("text-secondary")} />
           </View>
@@ -645,9 +656,7 @@ const styles = StyleSheet.create({
   range: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1"],
     borderRadius: radius.full,
-    paddingHorizontal: spacing["3"],
   },
   divider: { height: 1 },
   canvas: { minWidth: 700, position: "relative" },

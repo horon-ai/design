@@ -21,6 +21,7 @@ import { useInsets } from "../lib/insets";
 import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
 import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET, touchSlop, type ControlSize } from "../lib/size";
+import { usePillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { fieldBoxClass, fieldSizeClass, fieldTextClass, type InputSurface } from "./input";
 import { inputGroupSegmentClass, useInputGroup } from "./input-group";
@@ -131,11 +132,11 @@ const ROW: Record<ComboboxSize, ViewStyle> = {
 
 const ROW_TEXT: Record<ComboboxSize, TextStyleName> = { sm: "label-sm", md: "label-md", lg: "label-lg" };
 
-/** Chips are one rung below the field, react's `chipClass`. */
-const CHIP: Record<ComboboxSize, { height: number; paddingLeft: number; paddingRight: number; gap: number }> = {
-  sm: { height: 20, paddingLeft: spacing["1.5"], paddingRight: spacing["0.5"], gap: spacing["0.5"] },
-  md: { height: 24, paddingLeft: spacing["2"], paddingRight: spacing["1"], gap: spacing["1"] },
-  lg: { height: 28, paddingLeft: spacing["2.5"], paddingRight: spacing["1"], gap: spacing["1"] },
+/** Chips are one rung below the field, react's `chipClass`; `padding` is the symmetric base the optical insets correct. */
+const CHIP: Record<ComboboxSize, { height: number; padding: number }> = {
+  sm: { height: 20, padding: spacing["1.5"] },
+  md: { height: 24, padding: spacing["2"] },
+  lg: { height: 28, padding: spacing["2.5"] },
 };
 
 const CHIP_TEXT: Record<ComboboxSize, TextStyleName> = { sm: "label-sm", md: "label-sm", lg: "label-md" };
@@ -144,7 +145,13 @@ const CHIP_ICON: Record<ComboboxSize, number> = { sm: 12, md: 14, lg: 16 };
 
 /** Multiple chips wrap, so the field grows from its rung height instead of fixing it. */
 const MULTI_FIELD: Record<ComboboxSize, ViewStyle> = {
-  sm: { minHeight: controlHeight.sm, flexWrap: "wrap", gap: spacing["1"], paddingHorizontal: spacing["2"], paddingVertical: spacing["1"] },
+  sm: {
+    minHeight: controlHeight.sm,
+    flexWrap: "wrap",
+    gap: spacing["1"],
+    paddingHorizontal: spacing["2"],
+    paddingVertical: spacing["1"],
+  },
   md: {
     minHeight: controlHeight.md,
     flexWrap: "wrap",
@@ -152,7 +159,13 @@ const MULTI_FIELD: Record<ComboboxSize, ViewStyle> = {
     paddingHorizontal: spacing["2.5"],
     paddingVertical: spacing["1.5"],
   },
-  lg: { minHeight: controlHeight.lg, flexWrap: "wrap", gap: spacing["2"], paddingHorizontal: spacing["3"], paddingVertical: spacing["2"] },
+  lg: {
+    minHeight: controlHeight.lg,
+    flexWrap: "wrap",
+    gap: spacing["2"],
+    paddingHorizontal: spacing["3"],
+    paddingVertical: spacing["2"],
+  },
 };
 
 /** One option's box on the screen, from `measureInWindow`; all values are points. */
@@ -247,9 +260,7 @@ export function Combobox(props: ComboboxProps) {
   const filtered = items.filter((item) => matches(item, needle));
 
   const painted = segment ? null : surface === "glass" ? null : fieldBoxClass[surface];
-  const borderToken: ColorToken = invalid
-    ? "border-danger"
-    : painted?.border ?? "border-default";
+  const borderToken: ColorToken = invalid ? "border-danger" : (painted?.border ?? "border-default");
 
   const measure = () => {
     anchorRef.current?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
@@ -300,7 +311,12 @@ export function Combobox(props: ComboboxProps) {
       return;
     }
     fade.setValue(0);
-    Animated.timing(fade, { toValue: 1, duration: duration.popIn, easing: easing.outQuint, useNativeDriver: true }).start();
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: duration.popIn,
+      easing: easing.outQuint,
+      useNativeDriver: true,
+    }).start();
   }, [open, theme.reducedMotion, fade]);
 
   // The popup is at least as wide as the field and never wider than the window minus its margins;
@@ -308,7 +324,10 @@ export function Combobox(props: ComboboxProps) {
   const popupWidth = segment
     ? Math.min(256, window.width - spacing["8"])
     : Math.max(anchor?.width ?? 0, panel.width, 240);
-  const estimated = Math.min(filtered.length * (TOUCH_TARGET + spacing["0.5"]) + spacing["3"] + (segment ? 48 : 0), 320);
+  const estimated = Math.min(
+    filtered.length * (TOUCH_TARGET + spacing["0.5"]) + spacing["3"] + (segment ? 48 : 0),
+    320,
+  );
   const popupHeight = panel.height > 0 ? panel.height : estimated;
   const below = (anchor?.y ?? 0) + (anchor?.height ?? 0) + spacing["1"];
   const fitsBelow = anchor ? below + popupHeight <= window.height - insets.bottom - spacing["2"] : true;
@@ -323,6 +342,13 @@ export function Combobox(props: ComboboxProps) {
 
   const fieldTextStyle = useFieldText(fieldTextClass[size]);
   const rowHeight = theme.touch ? TOUCH_TARGET : controlHeight[size];
+  // The remove button is a circle on the chip's round end: the glyph plus its 2pt ring.
+  const chipInsets = usePillInsets({
+    height: CHIP[size].height,
+    paddingX: CHIP[size].padding,
+    end: CHIP_ICON[size] + 2 * spacing["0.5"],
+    text: CHIP_TEXT[size],
+  });
 
   const fieldTrigger = ({ pressed }: PressableStateCallbackType) =>
     [
@@ -344,9 +370,7 @@ export function Combobox(props: ComboboxProps) {
         styles.chip,
         {
           height: CHIP[size].height,
-          paddingLeft: CHIP[size].paddingLeft,
-          paddingRight: CHIP[size].paddingRight,
-          gap: CHIP[size].gap,
+          ...chipInsets,
           backgroundColor: theme.color("overlay-ink-6"),
         },
       ]}
@@ -420,7 +444,9 @@ export function Combobox(props: ComboboxProps) {
               MULTI_FIELD[size],
               theme.touch && { minHeight: TOUCH_TARGET },
               { width: 240, maxWidth: "100%" },
-              painted ? { backgroundColor: theme.color(blocked ? painted.disabledBackground : painted.background) } : null,
+              painted
+                ? { backgroundColor: theme.color(blocked ? painted.disabledBackground : painted.background) }
+                : null,
               { borderColor: theme.color(borderToken) },
               surface === "glass" && blocked && { opacity: 0.6 },
               surface !== "glass" && pressed && !blocked && !invalid && { borderColor: theme.color("border-strong") },
@@ -485,13 +511,7 @@ export function Combobox(props: ComboboxProps) {
         )}
       </View>
 
-      <Modal
-        visible={open}
-        transparent
-        animationType="none"
-        statusBarTranslucent
-        onRequestClose={closePopup}
-      >
+      <Modal visible={open} transparent animationType="none" statusBarTranslucent onRequestClose={closePopup}>
         <View style={styles.modalRoot}>
           <HoronPressable
             haptic="none"

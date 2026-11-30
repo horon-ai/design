@@ -6,7 +6,8 @@ import { radius, spacing } from "@horon-ai/tokens";
 import { useHoronTheme } from "../provider";
 import { HoronPressable } from "../lib/press";
 import { easing } from "../lib/motion";
-import { controlHeight, DISABLED_OPACITY } from "../lib/size";
+import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET } from "../lib/size";
+import { usePillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { Menu, MenuContent, MenuTrigger } from "./menu";
 
@@ -35,6 +36,9 @@ export type SplitButtonProps = {
 
 /** The caret's turn while the menu is open, react's 200ms quint rotation. */
 const TURN = 200;
+
+/** The caret glyph, which sits on the round end when a menu is split off. */
+const CARET = 14;
 
 /**
  * Paper `Split button` (1VGK-0): one primary pill on `Button`'s 32pt rung (44pt
@@ -74,7 +78,15 @@ export function SplitButton({
   style,
 }: SplitButtonProps) {
   const theme = useHoronTheme();
-  const height = theme.touch ? 44 : controlHeight.sm;
+  const height = theme.touch ? TOUCH_TARGET : controlHeight.sm;
+  // The end edge is the caret when a menu is split off, otherwise the label.
+  const insets = usePillInsets({
+    height,
+    paddingX: spacing["3"],
+    start: icon === undefined ? undefined : 16,
+    end: menu === undefined ? undefined : CARET,
+    text: "label-md",
+  });
   const [open, setOpen] = useState(false);
   const [turn] = useState(() => new Animated.Value(0));
 
@@ -99,7 +111,12 @@ export function SplitButton({
 
   return (
     <View
-      style={[styles.root, { height, backgroundColor: theme.color("interactive-primary") }, disabled && { opacity: DISABLED_OPACITY }, style]}
+      style={[
+        styles.root,
+        { height, backgroundColor: theme.color("interactive-primary") },
+        disabled && { opacity: DISABLED_OPACITY },
+        style,
+      ]}
     >
       <View style={styles.row}>
         <HoronPressable
@@ -115,9 +132,9 @@ export function SplitButton({
           style={[
             styles.half,
             {
-              gap: spacing["1.5"],
-              paddingLeft: spacing["3"],
-              paddingRight: menu === undefined ? spacing["3"] : spacing["2"],
+              gap: insets.gap,
+              paddingStart: insets.paddingStart,
+              paddingEnd: menu === undefined ? insets.paddingEnd : spacing["2"],
             },
           ]}
         >
@@ -130,8 +147,8 @@ export function SplitButton({
           <Menu onOpenChange={setOpen}>
             <View style={[styles.divider, { backgroundColor: theme.color("interactive-on-primary") }]} />
             <MenuTrigger disabled={disabled} aria-label={menuLabel} accessibilityLabel={menuLabel}>
-              <Animated.View style={[styles.caret, { transform: [{ rotate }] }]}>
-                <CaretDown size={14} color={theme.color("interactive-on-primary")} />
+              <Animated.View style={[styles.caret, { paddingEnd: insets.paddingEnd, transform: [{ rotate }] }]}>
+                <CaretDown size={CARET} color={theme.color("interactive-on-primary")} />
               </Animated.View>
             </MenuTrigger>
             <MenuContent align="end">{menu}</MenuContent>
@@ -155,5 +172,5 @@ const styles = StyleSheet.create({
   half: { height: "100%", flexDirection: "row", alignItems: "center" },
   icon: { flexShrink: 0 },
   divider: { height: 18, width: 1, flexShrink: 0, opacity: 0.25 },
-  caret: { paddingLeft: spacing["2"], paddingRight: spacing["4"], height: "100%", justifyContent: "center" },
+  caret: { paddingStart: spacing["2"], height: "100%", justifyContent: "center" },
 });

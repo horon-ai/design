@@ -7,6 +7,7 @@ import { useHoronTheme, type ColorToken, type HoronTheme } from "../provider";
 import { fillFromClass } from "../lib/class-color";
 import { HoronPressable } from "../lib/press";
 import { duration, easing } from "../lib/motion";
+import { usePillInsets } from "../lib/pill";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
 import { Spinner } from "./spinner";
@@ -176,6 +177,13 @@ export function TaskRow({
 }: TaskRowProps) {
   const theme = useHoronTheme();
   const pillBackground = (pressed: boolean) => theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6");
+  // Cancel and Retry lead with a 14pt glyph; Review is the label alone.
+  const pillInsets = usePillInsets({
+    height: theme.touch ? TOUCH_TARGET : 30,
+    paddingX: spacing["3"],
+    start: status === "running" || status === "failed" ? 14 : undefined,
+    text: "label-sm",
+  });
   const messageTone: ColorToken =
     status === "failed" ? "text-danger" : status === "done" ? "text-secondary" : "text-primary";
 
@@ -312,6 +320,7 @@ export function TaskRow({
             onPress={onCancel}
             style={({ pressed }) => [
               styles.pill,
+              pillInsets,
               { backgroundColor: pillBackground(pressed) },
               theme.touch && styles.tallPill,
             ]}
@@ -327,6 +336,7 @@ export function TaskRow({
             onPress={onRetry}
             style={({ pressed }) => [
               styles.pill,
+              pillInsets,
               { backgroundColor: pillBackground(pressed) },
               theme.touch && styles.tallPill,
             ]}
@@ -342,6 +352,7 @@ export function TaskRow({
             onPress={onReview}
             style={({ pressed }) => [
               styles.pill,
+              pillInsets,
               { backgroundColor: theme.color(pressed ? "interactive-primary-hover" : "interactive-primary") },
               theme.touch && styles.tallPill,
             ]}
@@ -410,10 +421,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: spacing["1.5"],
     height: 30,
     borderRadius: radius.full,
-    paddingHorizontal: spacing["3"],
   },
   tallPill: { height: TOUCH_TARGET },
   archive: { flexShrink: 0, alignItems: "center", justifyContent: "center", borderRadius: radius.full },
