@@ -173,8 +173,8 @@ export const doc: ComponentDoc = {
       id: "current",
       title: { ko: "current", en: "current" },
       description: {
-        ko: "지금 보고 있는 행을 표시합니다. 6% 잉크 배경이 깔리고, 행 바깥 왼쪽 여백에 4px 고대비 막대가 열 가장자리와 행에서 각각 4px 떨어져 붙습니다. aria-current는 page로 붙습니다. SidebarItem과 SidebarProject 모두 받습니다.",
-        en: "Marks the row in view: a 6% ink fill, a 4px high-contrast bar in the column gutter 4px from both the edge and the row, plus aria-current=\"page\". Both SidebarItem and SidebarProject take it.",
+        ko: "지금 보고 있는 행을 표시합니다. 6% 잉크 배경이 깔리고 aria-current가 page로 붙습니다. SidebarItem과 SidebarProject 모두 받습니다.",
+        en: "Marks the row in view: a 6% ink fill and aria-current=\"page\". Both SidebarItem and SidebarProject take it.",
       },
       example: "basic",
     },

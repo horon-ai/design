@@ -1,4 +1,4 @@
-import { Children, createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import { Animated, StyleSheet, View, type GestureResponderEvent, type StyleProp, type ViewStyle } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
 import { CaretDown, CaretLeft, CaretRight, CaretUpDown, DotsThree, PlusCircle } from "phosphor-react-native";
@@ -385,35 +385,6 @@ export type SidebarItemProps = SidebarItemCommonProps & {
   "aria-label"?: string;
 };
 
-/** How far a {@link SidebarTree} pushes its rows in: the 20pt lead, the 16pt connector and the 2pt gap. */
-const TREE_INDENT = spacing["5"] + 16 + spacing["0.5"];
-
-/** The summed tree indent above a row, so its current bar can sit in the column's own gutter. */
-const TreeIndentContext = createContext(0);
-
-/**
- * The high-contrast bar beside the current row. It sits in the column's 12pt gutter, outside the
- * row's fill, with 4pt to the column edge and 4pt to the fill, so it neither blends into the bezel
- * nor merges with the fill; nested rows reach back to the same gutter.
- */
-function CurrentBar({ indent }: { indent: number }) {
-  const theme = useHoronTheme();
-  return (
-    <View
-      pointerEvents="none"
-      style={{
-        position: "absolute",
-        left: -(spacing["2"] + indent),
-        top: spacing["1.5"],
-        bottom: spacing["1.5"],
-        width: spacing["1"],
-        borderRadius: radius.full,
-        backgroundColor: theme.color("text-primary"),
-      }}
-    />
-  );
-}
-
 /**
  * Figma sidebar `Item`: 32pt row, 12pt radius, 10pt gap; the current item is 6% ink.
  * Pass `href` to announce the row as a link with the same look.
@@ -441,7 +412,6 @@ export function SidebarItem({
   children,
 }: SidebarItemProps) {
   const theme = useHoronTheme();
-  const indent = useContext(TreeIndentContext);
   const link = href !== undefined;
   return (
     <HoronPressable
@@ -475,7 +445,6 @@ export function SidebarItem({
               },
             ]}
           />
-          {current ? <CurrentBar indent={indent} /> : null}
           <View style={[styles.item, styles.fill, { gap: spacing["2.5"] }]}>
           {icon ? (
             <View style={styles.iconSlot} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -661,7 +630,6 @@ function branchesPath(count: number, row: number): string {
  * ```
  */
 export function SidebarTree({ children }: SidebarTreeProps) {
-  const indent = useContext(TreeIndentContext);
   const theme = useHoronTheme();
   const count = Children.count(children);
   const row = theme.touch ? TOUCH_ROW : ROW;
@@ -681,9 +649,7 @@ export function SidebarTree({ children }: SidebarTreeProps) {
           />
         </Svg>
       </View>
-      <View style={[styles.treeRows, { gap: spacing["0.5"] }]}>
-        <TreeIndentContext.Provider value={indent + TREE_INDENT}>{children}</TreeIndentContext.Provider>
-      </View>
+      <View style={[styles.treeRows, { gap: spacing["0.5"] }]}>{children}</View>
     </View>
   );
 }
@@ -859,7 +825,6 @@ export function SidebarProject({
   children,
 }: SidebarProjectProps) {
   const theme = useHoronTheme();
-  const indent = useContext(TreeIndentContext);
   const hasChildren = Children.count(children) > 0;
   const [inner, setInner] = useState(defaultOpen);
   const isOpen = open ?? inner;
@@ -894,7 +859,6 @@ export function SidebarProject({
           },
         ]}
       >
-        {current ? <CurrentBar indent={indent} /> : null}
         <HoronPressable
           role="button"
           accessibilityState={{ selected: current, expanded: isOpen }}

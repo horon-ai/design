@@ -345,8 +345,7 @@ export type SidebarItemProps =
     } & ButtonProps);
 
 /**
- * Figma sidebar `Item`: 32px row, 12px radius, 10px gap; the current item is 6% ink with a 4px
- * high-contrast bar in the column gutter, 4px from the column edge and 4px from the row.
+ * Figma sidebar `Item`: 32px row, 12px radius, 10px gap; the current item is 6% ink.
  * Pass `href` to render an `<a>` with the same look.
  *
  * Part of {@link Sidebar}.
@@ -356,7 +355,7 @@ export function SidebarItem({ icon, count, attention, current, className, childr
     "relative flex h-8 pointer-coarse:h-11 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-label-md text-text-primary",
     "motion-colors",
     current
-      ? "bg-overlay-ink-6 before:absolute before:top-1.5 before:bottom-1.5 before:-left-2 before:w-1 before:rounded-full before:bg-text-primary before:content-['']"
+      ? "bg-overlay-ink-6"
       : "hover:bg-overlay-ink-4",
     "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-brand",
     className,
@@ -490,12 +489,7 @@ export function SidebarTree({ children, className }: {
   const height = row / 2 + (count - 1) * (row + GAP) + 0.75;
   return (
     <div
-      className={cn(
-        // A current child row's bar reaches back past the 20px lead and the 16px connector, so it
-        // lands in the column's gutter beside the top-level bars rather than on the connector.
-        "relative flex items-start pl-5 [&_[data-slot=icon]>svg]:size-4 [&_[aria-current=page]]:before:-left-11",
-        className,
-      )}
+      className={cn("relative flex items-start pl-5 [&_[data-slot=icon]>svg]:size-4", className)}
     >
       <svg
         aria-hidden
@@ -626,7 +620,7 @@ export function SidebarProject({
           "group/project relative flex h-8 pointer-coarse:h-11 items-center rounded-md has-data-popup-open:bg-overlay-ink-6",
           "motion-colors",
           current
-            ? "bg-overlay-ink-6 before:absolute before:top-1.5 before:bottom-1.5 before:-left-2 before:w-1 before:rounded-full before:bg-text-primary before:content-['']"
+            ? "bg-overlay-ink-6"
             : "hover:bg-overlay-ink-4",
         )}
       >
