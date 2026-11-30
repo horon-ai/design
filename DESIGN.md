@@ -193,6 +193,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `Tabs` | `TabsList`, `TabsTab`(icon/count), `TabsPanel` | 선택 표시는 `motion-indicator` |
 | `Menu` | `glass`, `solid`, `paper` | `MenuContent`, `MenuItem`, `MenuTrigger` |
 | `Card` | `glass`, `frost` + `interactive`, `selected` | 카드 전체가 링크·버튼이 될 수 있음 |
+| `Breadcrumb` | `surface` glass/solid, `separator`, `truncate`, `BreadcrumbSelect` | 현재 단계는 `aria-current="page"`, 구분자는 `aria-hidden` |
 | `Badge` | `neutral`, `brand`, `danger`, `solid` + `dot` | 22px 알약 |
 | `Banner` | `info`, `danger` + `action` | regular glass, `role="status"`/`alert` |
 | `Toast` | `neutral`, `success`, `danger` | `Toaster` + `useToast` |

@@ -1,8 +1,9 @@
-import { CaretRight } from "@phosphor-icons/react";
+import { CaretDown, CaretRight } from "@phosphor-icons/react";
 import { Children, Fragment, type ComponentProps, type ReactNode } from "react";
 
 import { cn } from "../lib/cn";
 import { LiquidGlass } from "./liquid-glass";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu";
 
 /** Tray material behind a {@link Breadcrumb} trail: `glass` is the regular glass tray, `solid` the opaque one. */
 export type BreadcrumbSurface = "glass" | "solid";
@@ -11,6 +12,8 @@ export type BreadcrumbSurface = "glass" | "solid";
 export type BreadcrumbProps = Omit<ComponentProps<"nav">, "className"> & {
   /** `glass` wraps the crumbs in a regular-glass tray, `solid` in an opaque tray. Omitted keeps them bare. */
   surface?: BreadcrumbSurface;
+  /** What sits between crumbs: a node, a string such as `/`, or the default caret. */
+  separator?: ReactNode;
   /** Extra classes merged onto the navigation element. */
   className?: string;
 };
@@ -19,8 +22,9 @@ export type BreadcrumbProps = Omit<ComponentProps<"nav">, "className"> & {
  * Figma `Breadcrumb` (110:948): crumbs 6px apart with 14px carets; the last crumb is the current page.
  *
  * Renders a `<nav aria-label>` (default `"Breadcrumb"`) holding an ordered list, and inserts an
- * `aria-hidden` caret between entries. The tray is a grid box so it can shrink below its trail's
- * min-content; an over-wide trail scrolls inside it rather than truncating labels.
+ * `aria-hidden` separator between entries: a caret by default, or the `separator` node. The tray is a
+ * grid box so it can shrink below its trail's min-content; an over-wide trail scrolls inside it rather
+ * than truncating labels, unless a crumb sets `truncate`.
  *
  * @example
  * ```tsx
@@ -39,6 +43,7 @@ export type BreadcrumbProps = Omit<ComponentProps<"nav">, "className"> & {
  */
 export function Breadcrumb({
   surface,
+  separator,
   className,
   children,
   "aria-label": ariaLabel = "Breadcrumb",
@@ -65,8 +70,8 @@ export function Breadcrumb({
         {Children.map(children, (item, index) => (
           <Fragment key={index}>
             {index > 0 && (
-              <li aria-hidden className="flex shrink-0">
-                <CaretRight className="size-3.5 shrink-0 text-text-secondary" />
+              <li aria-hidden className="flex shrink-0 items-center text-text-secondary">
+                {separator ?? <CaretRight className="size-3.5 shrink-0" />}
               </li>
             )}
             <li className="flex">{item}</li>
@@ -83,6 +88,8 @@ export type BreadcrumbItemProps = Omit<ComponentProps<"a">, "className"> & {
   current?: boolean;
   /** Leading 20px ink tile, such as the workspace initial. */
   tile?: ReactNode;
+  /** Caps the label at 10rem and ends it with an ellipsis instead of scrolling the tray. */
+  truncate?: boolean;
   /** Extra classes merged onto the crumb element. */
   className?: string;
 };
@@ -91,7 +98,7 @@ export type BreadcrumbItemProps = Omit<ComponentProps<"a">, "className"> & {
  * One crumb of {@link Breadcrumb}: an anchor when `href` is set and the crumb is not current,
  * otherwise a `<span>`. The current crumb renders primary text with `aria-current="page"`.
  */
-export function BreadcrumbItem({ current, tile, href, className, children, ...props }: BreadcrumbItemProps) {
+export function BreadcrumbItem({ current, tile, truncate, href, className, children, ...props }: BreadcrumbItemProps) {
   const Element = href && !current ? "a" : "span";
   return (
     <Element
@@ -111,7 +118,66 @@ export function BreadcrumbItem({ current, tile, href, className, children, ...pr
           {tile}
         </span>
       )}
-      {children}
+      {children !== undefined && (
+        <span className={cn("min-w-0", truncate && "max-w-40 truncate")}>{children}</span>
+      )}
     </Element>
+  );
+}
+
+/** One option of a {@link BreadcrumbSelect}. */
+export type BreadcrumbSelectItem = {
+  /** Stable value reported through `onSelect`. */
+  value: string;
+  /** Visible label in the menu. */
+  label: ReactNode;
+  /** Destination; picking the option follows it. */
+  href?: string;
+};
+
+/** Props of {@link BreadcrumbSelect}. */
+export type BreadcrumbSelectProps = {
+  /** Accessible name of the trigger, because its visible text is the current value. */
+  label: string;
+  /** Current value shown as the crumb. */
+  children: ReactNode;
+  /** Options in the menu. */
+  items: BreadcrumbSelectItem[];
+  /** Runs with the picked value; an option with `href` also navigates. */
+  onSelect?: (value: string) => void;
+  /** Extra classes merged onto the trigger. */
+  className?: string;
+};
+
+/**
+ * A crumb that switches the segment it names: the current value is the trigger,
+ * and a solid menu lists the other options. Use it for a path segment the reader
+ * can change in place, such as the project or the component group.
+ */
+export function BreadcrumbSelect({ label, children, items, onSelect, className }: BreadcrumbSelectProps) {
+  return (
+    <Menu>
+      <MenuTrigger
+        aria-label={label}
+        className={cn(
+          "flex items-center gap-1.5 rounded-sm py-1 pr-1.5 pl-1.5 text-label-md whitespace-nowrap text-text-secondary no-underline motion-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-text-brand pointer-coarse:min-h-11",
+          className,
+        )}
+      >
+        <span className="max-w-40 min-w-0 truncate">{children}</span>
+        <CaretDown aria-hidden className="size-3 shrink-0" />
+      </MenuTrigger>
+      <MenuContent surface="solid" className="w-56">
+        {items.map((item) => (
+          <MenuItem
+            key={item.value}
+            onClick={() => onSelect?.(item.value)}
+            render={item.href === undefined ? undefined : <a href={item.href} />}
+          >
+            {item.label}
+          </MenuItem>
+        ))}
+      </MenuContent>
+    </Menu>
   );
 }

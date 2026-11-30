@@ -1,12 +1,13 @@
 import { Children, Fragment, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
-import { CaretRight } from "phosphor-react-native";
+import { CaretDown, CaretRight } from "phosphor-react-native";
 import { radius, spacing } from "@horon-ai/tokens";
 
 import { useHoronTheme } from "../provider";
 import { GlassSurface } from "../lib/glass-surface";
 import { HoronPressable } from "../lib/press";
 import { HoronText } from "../lib/text";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu";
 
 /** Tray material behind a {@link Breadcrumb} trail: `glass` is the regular glass tray, `solid` the opaque one. */
 export type BreadcrumbSurface = "glass" | "solid";
@@ -17,6 +18,8 @@ export type BreadcrumbProps = {
   surface?: BreadcrumbSurface;
   /** Spoken name of the trail; React read it from the `nav`'s `aria-label`. @default Breadcrumb */
   "aria-label"?: string;
+  /** What sits between crumbs: a node, or a string such as `/`. Omitted draws the caret. */
+  separator?: ReactNode;
   /** Outer layout, merged onto the tray. */
   style?: StyleProp<ViewStyle>;
   /** The crumbs, each a {@link BreadcrumbItem}; a caret separator is drawn between entries. */
@@ -48,6 +51,7 @@ export type BreadcrumbProps = {
  */
 export function Breadcrumb({
   surface,
+  separator,
   style,
   children,
   "aria-label": ariaLabel = "Breadcrumb",
@@ -84,7 +88,15 @@ export function Breadcrumb({
             <Fragment key={index}>
               {index > 0 ? (
                 <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.caret}>
-                  <CaretRight size={14} color={theme.color("text-secondary")} />
+                  {separator === undefined ? (
+                    <CaretRight size={14} color={theme.color("text-secondary")} />
+                  ) : typeof separator === "string" || typeof separator === "number" ? (
+                    <HoronText variant="label-md" tone="text-secondary">
+                      {separator}
+                    </HoronText>
+                  ) : (
+                    separator
+                  )}
                 </View>
               ) : null}
               <View style={styles.slot}>{item}</View>
@@ -110,6 +122,8 @@ export type BreadcrumbItemProps = {
   href?: string;
   /** Runs when a crumb that is not the current page is pressed. */
   onPress?: () => void;
+  /** Caps the label at 160pt and ends it with an ellipsis instead of scrolling the tray. */
+  truncate?: boolean;
   /** The crumb label. */
   children?: ReactNode;
 };
@@ -127,7 +141,7 @@ export type BreadcrumbItemProps = {
  * <BreadcrumbItem href="/projects" onPress={() => router.push("/projects")}>Projects</BreadcrumbItem>
  * ```
  */
-export function BreadcrumbItem({ current, tile, href, onPress, children }: BreadcrumbItemProps) {
+export function BreadcrumbItem({ current, tile, truncate, href, onPress, children }: BreadcrumbItemProps) {
   const theme = useHoronTheme();
   const tappable = Boolean(href) && !current;
   const ink = current ? "text-primary" : "text-secondary";
@@ -146,7 +160,12 @@ export function BreadcrumbItem({ current, tile, href, onPress, children }: Bread
         </View>
       ) : null}
       {typeof children === "string" || typeof children === "number" ? (
-        <HoronText variant="label-md" tone={ink} numberOfLines={1}>
+        <HoronText
+          variant="label-md"
+          tone={ink}
+          numberOfLines={1}
+          style={truncate ? { maxWidth: 160 } : undefined}
+        >
           {children}
         </HoronText>
       ) : (
@@ -178,6 +197,56 @@ export function BreadcrumbItem({ current, tile, href, onPress, children }: Bread
   );
 }
 
+/** One option of a {@link BreadcrumbSelect}. */
+export type BreadcrumbSelectItem = {
+  /** Stable value reported through `onSelect`. */
+  value: string;
+  /** Visible label in the menu. */
+  label: ReactNode;
+};
+
+/** Props of {@link BreadcrumbSelect}. */
+export type BreadcrumbSelectProps = {
+  /** Accessible name of the trigger, because its visible text is the current value. */
+  label: string;
+  /** Current value shown as the crumb. */
+  children: ReactNode;
+  /** Options in the menu. */
+  items: BreadcrumbSelectItem[];
+  /** Runs with the picked value. */
+  onSelect?: (value: string) => void;
+};
+
+/**
+ * A crumb that switches the segment it names: the current value is the trigger
+ * and a solid menu lists the other options. Use it for a path segment the reader
+ * can change in place.
+ */
+export function BreadcrumbSelect({ label, children, items, onSelect }: BreadcrumbSelectProps) {
+  const theme = useHoronTheme();
+  return (
+    <Menu>
+      <MenuTrigger accessibilityLabel={label} style={[styles.crumb, { gap: spacing["1.5"] }]}>
+        {typeof children === "string" || typeof children === "number" ? (
+          <HoronText variant="label-md" tone="text-secondary" numberOfLines={1}>
+            {children}
+          </HoronText>
+        ) : (
+          children
+        )}
+        <CaretDown size={12} color={theme.color("text-secondary")} />
+      </MenuTrigger>
+      <MenuContent surface="solid" style={styles.selectMenu}>
+        {items.map((item) => (
+          <MenuItem key={item.value} onClick={() => onSelect?.(item.value)}>
+            {item.label}
+          </MenuItem>
+        ))}
+      </MenuContent>
+    </Menu>
+  );
+}
+
 const styles = StyleSheet.create({
   root: { width: "100%", minWidth: 0, overflow: "hidden", borderCurve: "continuous" },
   tray: { position: "relative" },
@@ -187,5 +256,6 @@ const styles = StyleSheet.create({
   caret: { flexShrink: 0 },
   slot: { flexShrink: 0 },
   crumb: { flexDirection: "row", alignItems: "center", borderRadius: radius.sm, paddingVertical: spacing["1"], paddingHorizontal: spacing["1.5"] },
+  selectMenu: { width: 224 },
   tile: { width: 20, height: 20, alignItems: "center", justifyContent: "center", borderRadius: radius.xs },
 });
