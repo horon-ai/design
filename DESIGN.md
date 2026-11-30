@@ -195,7 +195,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `Tabs` | `TabsList`, `TabsTab`(icon/count), `TabsPanel` | 선택 표시는 `motion-indicator` |
 | `Menu` | `glass`, `solid`, `paper` | `MenuContent`, `MenuItem`, `MenuTrigger` |
 | `Card` | `glass`, `frost` + `interactive`, `selected` | 카드 전체가 링크·버튼이 될 수 있음 |
-| `Breadcrumb` | `surface` glass/solid, `separator`, `truncate`, `BreadcrumbSelect` | 현재 단계는 `aria-current="page"`, 구분자는 `aria-hidden`. `truncate` 단계는 10rem에서 자르고 웹은 폭이 모자라면 현재 단계보다 먼저 더 줄어들며, 잘린 라벨은 hover 때 전체 이름을 보여 줌 |
+| `Breadcrumb` | `surface` glass/solid, `separator`, `truncate`, `BreadcrumbSelect` | 현재 단계는 `aria-current="page"`, 구분자는 `aria-hidden`. 웹은 폭이 모자라면 가운데 단계부터 말줄임표로 줄고 첫 단계와 현재 단계는 마지막에 줄며(현재 단계는 경로 폭 절반까지 온전히 남음), 그래도 넘치면 끝으로 스크롤된 채 숨은 쪽이 흐려지고, 잘린 라벨은 hover 때 전체 이름을 보여 줌. `truncate`는 넓을 때도 10rem에서 자름 |
 | `Badge` | `neutral`, `brand`, `danger`, `solid` + `dot` | 22px 알약 |
 | `Banner` | `info`, `danger` + `action` | regular glass, `role="status"`/`alert` |
 | `Toast` | `neutral`, `success`, `danger` | `Toaster` + `useToast` |
