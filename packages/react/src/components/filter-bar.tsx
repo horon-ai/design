@@ -3,6 +3,7 @@ import { type ComponentProps, type ReactNode, useRef, useState } from "react";
 import { cn } from "../lib/cn";
 import { useActiveIndicator } from "../hooks/use-active-indicator";
 import { useScrollEdges } from "../hooks/use-scroll-edges";
+import { ScrollTrayArrows, scrollTrayFrameClass } from "../lib/scroll-tray";
 
 /** One option in a `FilterBar`. */
 export type FilterBarItem = {
@@ -77,48 +78,51 @@ export function FilterBar({
   const edges = useScrollEdges(track);
 
   return (
-    <div
-      ref={track}
-      role="radiogroup"
-      aria-label={ariaLabel}
-      className={cn(
-        "scroll-tray relative inline-flex max-w-full min-w-0 items-center gap-0.5 overflow-x-auto overflow-y-clip rounded-full bg-overlay-ink-5 p-[3px]",
-        edges.start && "scroll-start",
-        edges.end && "scroll-end",
-        className,
-      )}
-      {...props}
-    >
-      {rect && (
-        <span
-          aria-hidden
-          className={cn("absolute rounded-full bg-overlay-ink-10", animate && "motion-indicator")}
-          style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
-        />
-      )}
-      {items.map((item) => {
-        const active = item.value === selected;
-        return (
-          <button
-            key={item.value}
-            type="button"
-            role="radio"
-            aria-checked={active}
-            disabled={item.disabled}
-            onClick={() => {
-              setInner(item.value);
-              onValueChange?.(item.value);
-            }}
-            className={cn(
-              "relative flex h-7.5 pointer-coarse:h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 whitespace-nowrap motion-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand disabled:cursor-not-allowed disabled:opacity-40",
-              active ? "text-text-primary" : "text-text-secondary hover:bg-overlay-ink-5 hover:text-text-primary",
-            )}
-          >
-            <span className="text-label-md">{item.label}</span>
-            {item.count !== undefined && <span className="text-caption text-text-secondary">{item.count}</span>}
-          </button>
-        );
-      })}
+    <div className={cn(scrollTrayFrameClass, "inline-flex")}>
+      <div
+        ref={track}
+        role="radiogroup"
+        aria-label={ariaLabel}
+        className={cn(
+          "scroll-tray relative inline-flex max-w-full min-w-0 items-center gap-0.5 overflow-x-auto overflow-y-clip rounded-full bg-overlay-ink-5 p-[3px]",
+          edges.start && "scroll-start",
+          edges.end && "scroll-end",
+          className,
+        )}
+        {...props}
+      >
+        {rect && (
+          <span
+            aria-hidden
+            className={cn("absolute rounded-full bg-overlay-ink-10", animate && "motion-indicator")}
+            style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
+          />
+        )}
+        {items.map((item) => {
+          const active = item.value === selected;
+          return (
+            <button
+              key={item.value}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              disabled={item.disabled}
+              onClick={() => {
+                setInner(item.value);
+                onValueChange?.(item.value);
+              }}
+              className={cn(
+                "relative flex h-7.5 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 whitespace-nowrap motion-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11",
+                active ? "text-text-primary" : "text-text-secondary hover:bg-overlay-ink-5 hover:text-text-primary",
+              )}
+            >
+              <span className="text-label-md">{item.label}</span>
+              {item.count !== undefined && <span className="text-caption text-text-secondary">{item.count}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <ScrollTrayArrows tray={track} edges={edges} />
     </div>
   );
 }

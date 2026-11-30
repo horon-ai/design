@@ -1,6 +1,16 @@
 import { CaretDown, CaretRight } from "@phosphor-icons/react";
-import { Children, Fragment, type ComponentProps, type ReactNode } from "react";
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  useLayoutEffect,
+  useRef,
+  type ComponentProps,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 
+import { useScrollEdges } from "../hooks/use-scroll-edges";
 import { cn } from "../lib/cn";
 import { LiquidGlass } from "./liquid-glass";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu";
@@ -23,8 +33,9 @@ export type BreadcrumbProps = Omit<ComponentProps<"nav">, "className"> & {
  *
  * Renders a `<nav aria-label>` (default `"Breadcrumb"`) holding an ordered list, and inserts an
  * `aria-hidden` separator between entries: a caret by default, or the `separator` node. The tray is a
- * grid box so it can shrink below its trail's min-content; an over-wide trail scrolls inside it rather
- * than truncating labels, unless a crumb sets `truncate`.
+ * grid box so it can shrink below its trail's min-content. When the trail is short of room, the
+ * middle crumbs end in an ellipsis first and the first and current crumbs last, so no label is cut
+ * without one; hovering a cut label shows it in full.
  *
  * @example
  * ```tsx
@@ -49,6 +60,13 @@ export function Breadcrumb({
   "aria-label": ariaLabel = "Breadcrumb",
   ...props
 }: BreadcrumbProps) {
+  const trail = useRef<HTMLOListElement>(null);
+  const edges = useScrollEdges(trail);
+  // A trail too long even at its ellipses starts scrolled to its end, so the current crumb shows.
+  useLayoutEffect(() => {
+    const element = trail.current;
+    if (element !== null) element.scrollLeft = element.scrollWidth;
+  }, []);
   return (
     <nav
       aria-label={ariaLabel}
@@ -64,9 +82,16 @@ export function Breadcrumb({
       {...props}
     >
       {surface === "glass" && <LiquidGlass />}
-      {/* Crumbs are navigation targets: an over-wide trail scrolls inside the tray
-       * instead of truncating a label the reader may need to tap. */}
-      <ol className="relative flex min-w-0 items-center gap-1.5 overflow-x-auto">
+      {/* The list still scrolls as a last resort, once every label is down to its ellipsis; it then
+       * fades the edge that hides crumbs, like the other scroll trays. */}
+      <ol
+        ref={trail}
+        className={cn(
+          "scroll-tray relative flex min-w-0 items-center gap-1.5 overflow-x-auto overflow-y-clip",
+          edges.start && "scroll-start",
+          edges.end && "scroll-end",
+        )}
+      >
         {Children.map(children, (item, index) => (
           <Fragment key={index}>
             {index > 0 && (
@@ -74,12 +99,39 @@ export function Breadcrumb({
                 {separator ?? <CaretRight className="size-3.5 shrink-0" />}
               </li>
             )}
-            <li className="flex">{item}</li>
+            {/* Short of room, the middle crumbs end in an ellipsis first; only then do the first and
+             * the current crumb, so no label is ever cut without one. */}
+            <li
+              className={cn(
+                // Every crumb keeps room for its padding and an ellipsis; the current crumb keeps up to
+                // half the trail, so in a box too narrow for the whole trail it still reads.
+                "flex min-w-8",
+                isCurrent(item) && "min-w-[min(50%,max-content)]",
+                // The middle crumbs shrink ten thousand times faster, so the first and current crumbs stay
+                // whole until the middle ones are down to their ellipsis, then give way too. (A factor
+                // below 1 on the last crumbs would leave part of the overflow unshrunk.)
+                index === 0 || isCurrent(item) ? "shrink" : "shrink-[10000]",
+              )}
+            >
+              {item}
+            </li>
           </Fragment>
         ))}
       </ol>
     </nav>
   );
+}
+
+/** Whether a trail child is the current crumb. */
+function isCurrent(item: ReactNode): boolean {
+  return isValidElement<{ current?: boolean }>(item) && item.props.current === true;
+}
+
+/** Shows a cut label in full on hover: the native title appears only while the ellipsis hides text. */
+function revealCutLabel(event: PointerEvent<HTMLElement>) {
+  const label = event.currentTarget.querySelector<HTMLElement>("[data-slot=label]");
+  if (label === null) return;
+  event.currentTarget.title = label.scrollWidth > label.clientWidth ? (label.textContent ?? "") : "";
 }
 
 /** Props of {@link BreadcrumbItem}. */
@@ -88,7 +140,10 @@ export type BreadcrumbItemProps = Omit<ComponentProps<"a">, "className"> & {
   current?: boolean;
   /** Leading 20px ink tile, such as the workspace initial. */
   tile?: ReactNode;
-  /** Caps the label at 10rem and ends it with an ellipsis instead of scrolling the tray. */
+  /**
+   * Caps a long label at 10rem with an ellipsis even when the trail has room. Every crumb already
+   * ends in an ellipsis once the trail is short of room, and hovering a cut label shows it in full.
+   */
   truncate?: boolean;
   /** Extra classes merged onto the crumb element. */
   className?: string;
@@ -109,8 +164,10 @@ export function BreadcrumbItem({ current, tile, truncate, href, className, child
         Element === "a" && "pointer-coarse:min-h-11",
         current ? "text-text-primary" : "text-text-secondary",
         Element === "a" && "hover:text-text-primary focus-visible:outline-2 focus-visible:outline-text-brand",
+        "min-w-0",
         className,
       )}
+      onPointerEnter={revealCutLabel}
       {...props}
     >
       {tile && (
@@ -119,7 +176,9 @@ export function BreadcrumbItem({ current, tile, truncate, href, className, child
         </span>
       )}
       {children !== undefined && (
-        <span className={cn("min-w-0", truncate && "max-w-40 truncate")}>{children}</span>
+        <span data-slot="label" className={cn("min-w-0 truncate", truncate && "max-w-40")}>
+          {children}
+        </span>
       )}
     </Element>
   );
@@ -159,12 +218,15 @@ export function BreadcrumbSelect({ label, children, items, onSelect, className }
     <Menu>
       <MenuTrigger
         aria-label={label}
+        onPointerEnter={revealCutLabel}
         className={cn(
-          "flex items-center gap-1.5 rounded-sm py-1 pr-1.5 pl-1.5 text-label-md whitespace-nowrap text-text-secondary no-underline motion-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-text-brand pointer-coarse:min-h-11",
+          "flex min-w-0 items-center gap-1.5 rounded-sm py-1 pr-1.5 pl-1.5 text-label-md whitespace-nowrap text-text-secondary no-underline motion-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-text-brand pointer-coarse:min-h-11",
           className,
         )}
       >
-        <span className="max-w-40 min-w-0 truncate">{children}</span>
+        <span data-slot="label" className="max-w-40 min-w-0 truncate">
+          {children}
+        </span>
         <CaretDown aria-hidden className="size-3 shrink-0" />
       </MenuTrigger>
       <MenuContent surface="solid" className="w-56">

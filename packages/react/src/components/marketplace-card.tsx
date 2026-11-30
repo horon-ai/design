@@ -100,7 +100,10 @@ export function MarketplaceCard({
           {chips.map((chip) => (
             <span
               key={chip.id}
-              className="inline-flex h-5.5 items-center gap-1 rounded-full bg-overlay-ink-6 px-2 text-label-sm text-text-secondary [&_svg]:size-3"
+              className={cn(
+                "inline-flex h-5.5 items-center gap-1 rounded-full bg-overlay-ink-6 text-label-sm text-text-secondary [&_svg]:size-3 [--pill-h:1.375rem] [--pill-px:0.5rem]",
+                chip.icon !== undefined ? "pill-mark-s [--pill-mark:0.75rem] pill-text-e" : "pill-x",
+              )}
             >
               {chip.icon}
               {chip.label}

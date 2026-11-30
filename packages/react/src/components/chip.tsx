@@ -20,9 +20,9 @@ export type ChipProps = Omit<ComponentProps<typeof Toggle>, "className"> & {
 };
 
 const sizeClass: Record<ChipSize, string> = {
-  sm: "h-7 px-2.5 text-label-sm",
-  md: "h-8 px-3 text-label-md",
-  lg: "h-9 px-3.5 text-label-lg",
+  sm: "h-7 text-label-sm [--pill-h:1.75rem] [--pill-px:0.625rem] [--pill-mark:0.75rem] pill-x",
+  md: "h-8 text-label-md [--pill-h:2rem] [--pill-px:0.75rem] [--pill-mark:0.875rem] pill-x",
+  lg: "h-9 text-label-lg [--pill-h:2.25rem] [--pill-px:0.875rem] [--pill-mark:1rem] pill-x",
 };
 
 /** The slot is 0px wide until pressed, then opens to icon + the label gap (6 / 8 / 10px). */
@@ -74,8 +74,10 @@ export function Chip({ size = "md", className, children, onPressedChange, ...pro
         "group relative inline-flex shrink-0 motion-press cursor-pointer items-center justify-center rounded-full border whitespace-nowrap",
         // Text-bearing, so on a coarse pointer the pill itself grows to the touch floor rather than
         // hiding the reach in a pseudo-element a measurement cannot see.
-        "pointer-coarse:h-11",
+        "pointer-coarse:h-11 pointer-coarse:[--pill-h:2.75rem] [--pill-border:1px]",
         sizeClass[size],
+        // Pressed, the check opens at the start end, so that end switches to the mark inset.
+        "data-pressed:pill-mark-s",
         "border-border-default bg-bg-surface text-text-primary hover:not-data-disabled:bg-bg-subtle",
         "data-pressed:border-border-brand data-pressed:text-text-brand",
         "data-disabled:cursor-not-allowed data-disabled:opacity-40",

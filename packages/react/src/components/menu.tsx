@@ -66,7 +66,7 @@ export const menuPopupClass = {
   glass: "rounded-xl veil-overlay [--radius-outer:var(--radius-xl)]",
   solid: "rounded-xl bg-glass-fill-solid shadow-popover [--radius-outer:var(--radius-xl)]",
   paper:
-    "rounded-lg border border-border-default bg-bg-default shadow-[0_12px_32px_#0A142424] [--radius-outer:var(--radius-lg)]",
+    "rounded-lg border border-border-default bg-bg-default shadow-[0_12px_32px_#0A142424] [--radius-outer:var(--radius-lg)] [--radius-border:1px]",
 } as const;
 
 /**

@@ -434,30 +434,18 @@ export function SidebarItem({
       ]}
     >
       {({ pressed }) => (
-        <View
-          style={[
-            styles.item,
-            styles.fill,
-            {
-              gap: spacing["2.5"],
-              backgroundColor: current ? theme.color("overlay-ink-6") : pressed ? theme.color("overlay-ink-4") : undefined,
-            },
-          ]}
-        >
-          {current ? (
-            <View
-              pointerEvents="none"
-              style={{
-                position: "absolute",
-                left: 2,
-                top: 6,
-                bottom: 6,
-                width: 2,
-                borderRadius: 1,
-                backgroundColor: theme.color("text-primary"),
-              }}
-            />
-          ) : null}
+        <>
+          <View
+            pointerEvents="none"
+            style={[
+              StyleSheet.absoluteFill,
+              {
+                borderRadius: radius.md,
+                backgroundColor: current ? theme.color("overlay-ink-6") : pressed ? theme.color("overlay-ink-4") : undefined,
+              },
+            ]}
+          />
+          <View style={[styles.item, styles.fill, { gap: spacing["2.5"] }]}>
           {icon ? (
             <View style={styles.iconSlot} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               {icon}
@@ -486,7 +474,8 @@ export function SidebarItem({
               style={[styles.attentionDot, { backgroundColor: theme.color("text-danger") }]}
             />
           ) : null}
-        </View>
+          </View>
+        </>
       )}
     </HoronPressable>
   );
@@ -870,20 +859,6 @@ export function SidebarProject({
           },
         ]}
       >
-        {current ? (
-          <View
-            pointerEvents="none"
-            style={{
-              position: "absolute",
-              left: 2,
-              top: 6,
-              bottom: 6,
-              width: 2,
-              borderRadius: 1,
-              backgroundColor: theme.color("text-primary"),
-            }}
-          />
-        ) : null}
         <HoronPressable
           role="button"
           accessibilityState={{ selected: current, expanded: isOpen }}

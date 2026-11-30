@@ -150,7 +150,8 @@ export function Select({
             : segment
               ? cn(inputGroupSegmentClass[size], "text-left data-disabled:text-text-disabled", triggerFocusClass)
               : cn(
-                  "relative inline-flex h-8 pointer-coarse:h-11 items-center gap-1 rounded-full bg-bg-subtle px-3 text-label-md hover:not-data-disabled:bg-overlay-ink-8",
+                  "relative inline-flex h-8 pointer-coarse:h-11 items-center gap-1 rounded-full bg-bg-subtle text-label-md [--pill-h:2rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.75rem] [--pill-mark:1rem] pill-text-s hover:not-data-disabled:bg-overlay-ink-8",
+                  showIndicator ? "pill-mark-e" : "pill-text-e",
                   triggerFocusClass,
                 ),
           "group cursor-pointer text-left motion-colors data-disabled:cursor-not-allowed",
@@ -185,7 +186,9 @@ export function Select({
           <BaseSelect.Popup
             className={cn(
               "relative max-w-[calc(100vw-2rem)] min-w-(--anchor-width) motion-popup overflow-clip rounded-xl p-1.5 outline-none [--radius-outer:var(--radius-xl)] [--radius-inset:calc(var(--spacing)*1.5)]",
-              popupSurface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover",
+              popupSurface === "glass"
+                ? "veil-overlay"
+                : "border border-border-default bg-bg-surface shadow-popover [--radius-border:1px]",
             )}
           >
             <BaseSelect.List className="relative flex flex-col gap-0.5">

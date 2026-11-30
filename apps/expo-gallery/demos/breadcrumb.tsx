@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Breadcrumb, BreadcrumbItem, HoronText } from "@horon-ai/expo";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbSelect, HoronText } from "@horon-ai/expo";
 
 import { Backdrop } from "../backdrop";
 
@@ -9,6 +9,35 @@ export default function BreadcrumbDemo() {
   const [reached, setReached] = useState("Horon");
   return (
     <View style={styles.stack}>
+      <HoronText variant="label-sm" tone="text-secondary">
+        Slash separator, a select crumb and a long crumb that truncates
+      </HoronText>
+      <Breadcrumb surface="solid" separator="/">
+        <BreadcrumbItem href="/" onPress={() => setReached("Home")}>
+          Home
+        </BreadcrumbItem>
+        <BreadcrumbSelect
+          label="Switch component group"
+          items={[
+            { value: "display", label: "Display" },
+            { value: "input", label: "Input" },
+            { value: "navigation", label: "Navigation" },
+          ]}
+          onSelect={setReached}
+        >
+          Navigation
+        </BreadcrumbSelect>
+        <BreadcrumbItem current>Breadcrumb</BreadcrumbItem>
+      </Breadcrumb>
+      <Breadcrumb surface="solid">
+        <BreadcrumbItem href="/" onPress={() => setReached("Home")}>
+          Home
+        </BreadcrumbItem>
+        <BreadcrumbItem href="/projects" truncate onPress={() => setReached("Project")}>
+          A project name long enough to need an ellipsis
+        </BreadcrumbItem>
+        <BreadcrumbItem current>Settings</BreadcrumbItem>
+      </Breadcrumb>
       <HoronText variant="label-sm" tone="text-secondary">
         Bare · crumbs with a tile and a link
       </HoronText>

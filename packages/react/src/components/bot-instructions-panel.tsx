@@ -271,7 +271,10 @@ export function BotInstructionsPanel({
             <button
               type="button"
               onClick={onVersionClick}
-              className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 px-2.5 text-label-sm text-text-primary hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
+              className={cn(
+                "flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.625rem] [--pill-mark-end:0.75rem] pill-mark-e hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand",
+                versionStatus ? "pill-mark-s [--pill-mark-start:0.375rem]" : "pill-text-s",
+              )}
             >
               {version}
               {versionStatus ? (
@@ -286,7 +289,12 @@ export function BotInstructionsPanel({
               <CaretDown aria-hidden className="size-3 text-text-secondary" />
             </button>
           ) : (
-            <span className="flex h-7.5 shrink-0 items-center gap-1.5 rounded-full bg-overlay-ink-6 px-2.5 text-label-sm text-text-primary">
+            <span
+              className={cn(
+                "flex h-7.5 shrink-0 items-center gap-1.5 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary [--pill-h:1.875rem] [--pill-px:0.625rem] pill-text-e",
+                versionStatus ? "pill-mark-s [--pill-mark-start:0.375rem]" : "pill-text-s",
+              )}
+            >
               {version}
               {versionStatus ? (
                 <>
@@ -305,7 +313,7 @@ export function BotInstructionsPanel({
           <button
             type="button"
             onClick={onBotClick}
-            className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 pr-2.5 pl-1.5 text-label-sm text-text-primary hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
+            className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary pill-mark-s pill-mark-e [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-mark-start:1.125rem] [--pill-mark-end:0.75rem] hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
           >
             <span className="flex size-4.5 items-center justify-center rounded-xs bg-interactive-primary text-label-sm text-text-inverse">
               {bot.initial}
@@ -314,7 +322,7 @@ export function BotInstructionsPanel({
             <CaretDown aria-hidden className="size-3 text-text-secondary" />
           </button>
         ) : (
-          <span className="flex h-7.5 shrink-0 items-center gap-1.5 rounded-full bg-overlay-ink-6 pr-2.5 pl-1.5 text-label-sm text-text-primary">
+          <span className="flex h-7.5 shrink-0 items-center gap-1.5 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary pill-mark-s pill-text-e [--pill-h:1.875rem] [--pill-mark:1.125rem]">
             <span className="flex size-4.5 items-center justify-center rounded-xs bg-interactive-primary text-label-sm text-text-inverse">
               {bot.initial}
             </span>
@@ -419,7 +427,10 @@ export function BotInstructionsPanel({
                   setRunCount((count) => count + 1);
                   onRun?.(scenario);
                 }}
-                className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center justify-center gap-1.5 rounded-full bg-interactive-primary pr-3 pl-3.5 text-label-sm text-text-inverse hover:bg-interactive-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand"
+                className={cn(
+                  "flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center justify-center gap-1.5 rounded-full bg-interactive-primary text-label-sm text-text-inverse [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.75rem] pill-mark-s [--pill-mark-start:0.875rem] hover:bg-interactive-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand",
+                  keyboardHints ? "pill-mark-e [--pill-mark-end:1.25rem]" : "pill-text-e",
+                )}
               >
                 <Play aria-hidden className="size-3.5" />
                 Run

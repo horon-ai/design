@@ -116,7 +116,8 @@ function place(
     Math.min(Math.max(spacing["2"], value), Math.max(spacing["2"], window.width - panel.width - spacing["2"]));
   const clampTop = (value: number) => Math.min(Math.max(0, value), Math.max(0, window.height - panel.height));
 
-  if (resolved === "bottom") return { side: resolved, top: anchor.y + anchor.height + GAP, left: clampLeft(centredLeft) };
+  if (resolved === "bottom")
+    return { side: resolved, top: anchor.y + anchor.height + GAP, left: clampLeft(centredLeft) };
   if (resolved === "left") return { side: resolved, left: anchor.x - GAP - panel.width, top: clampTop(centredTop) };
   if (resolved === "right") return { side: resolved, left: anchor.x + anchor.width + GAP, top: clampTop(centredTop) };
   return { side: resolved, top: anchor.y - GAP - panel.height, left: clampLeft(centredLeft) };
@@ -125,12 +126,30 @@ function place(
 /** The arrow's offset per side: on the edge facing the trigger, centred on the bubble. */
 function arrowStyle(side: TooltipSide): StyleProp<ViewStyle> {
   if (side === "bottom")
-    return { top: -ARROW_HEIGHT, left: "50%", marginLeft: -ARROW_WIDTH / 2, transform: [{ rotate: "180deg" }] };
+    return {
+      position: "absolute",
+      top: -ARROW_HEIGHT,
+      left: "50%",
+      marginLeft: -ARROW_WIDTH / 2,
+      transform: [{ rotate: "180deg" }],
+    };
   if (side === "left")
-    return { right: -ARROW_WIDTH + 2, top: "50%", marginTop: -ARROW_HEIGHT / 2, transform: [{ rotate: "90deg" }] };
+    return {
+      position: "absolute",
+      right: -ARROW_WIDTH + 2,
+      top: "50%",
+      marginTop: -ARROW_HEIGHT / 2,
+      transform: [{ rotate: "90deg" }],
+    };
   if (side === "right")
-    return { left: -ARROW_WIDTH + 2, top: "50%", marginTop: -ARROW_HEIGHT / 2, transform: [{ rotate: "-90deg" }] };
-  return { bottom: -ARROW_HEIGHT, left: "50%", marginLeft: -ARROW_WIDTH / 2 };
+    return {
+      position: "absolute",
+      left: -ARROW_WIDTH + 2,
+      top: "50%",
+      marginTop: -ARROW_HEIGHT / 2,
+      transform: [{ rotate: "-90deg" }],
+    };
+  return { position: "absolute", bottom: -ARROW_HEIGHT, left: "50%", marginLeft: -ARROW_WIDTH / 2 };
 }
 
 /**
@@ -216,7 +235,15 @@ export function Tooltip({ children, label, side = "top", delay }: TooltipProps) 
     height: 0,
   };
   const position = open ? place(box, panel, window, side) : null;
-  const trigger = isValidElement<PressableProps>(children) ? (
+  // A disabled control takes no touches of its own, so a press on it never reached `show`. It gets a
+  // wrapper that takes the press instead, and the bubble explains why the control is off. The wrapper
+  // stays out of the accessibility tree; the same reason has to exist in text for screen readers.
+  const disabled = isValidElement<PressableProps>(children) && children.props.disabled === true;
+  const trigger = disabled ? (
+    <HoronPressable haptic="none" accessible={false} onPress={show} onLongPress={show}>
+      {children}
+    </HoronPressable>
+  ) : isValidElement<PressableProps>(children) ? (
     // `show` and `close` only read the pending timer from inside the press handler, never during render.
     // eslint-disable-next-line react/refs
     withPress(children, { onPress: show, onLongPress: show, accessibilityHint: hint })
@@ -225,8 +252,12 @@ export function Tooltip({ children, label, side = "top", delay }: TooltipProps) 
   );
 
   return (
-    <View ref={setFrame} collapsable={false}>
-      {trigger}
+    // The frame still stretches like any column child, but the measured box hugs the trigger: a
+    // stretched frame put the bubble over the middle of the row instead of over the control.
+    <View style={styles.frame}>
+      <View ref={setFrame} collapsable={false} style={styles.anchor}>
+        {trigger}
+      </View>
       {position ? (
         <Modal
           transparent
@@ -310,6 +341,8 @@ export function TooltipProvider({
 }
 
 const styles = StyleSheet.create({
+  frame: { flexDirection: "row" },
+  anchor: { flexShrink: 1, maxWidth: "100%" },
   host: { flex: 1 },
   bubble: {
     position: "absolute",

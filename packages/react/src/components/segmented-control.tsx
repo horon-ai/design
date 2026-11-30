@@ -6,6 +6,7 @@ import { cn } from "../lib/cn";
 import type { ControlSize } from "../lib/size";
 import { useActiveIndicator } from "../hooks/use-active-indicator";
 import { useScrollEdges } from "../hooks/use-scroll-edges";
+import { ScrollTrayArrows, scrollTrayFrameClass } from "../lib/scroll-tray";
 import { LiquidGlass } from "./liquid-glass";
 
 /** `tab` keeps Paper's page-tab rung beside the three control sizes. */
@@ -137,7 +138,7 @@ export function SegmentedControl({
   const track = useRef<HTMLDivElement>(null);
   const { rect, animate } = useActiveIndicator(track, "[data-pressed]");
   const edges = useScrollEdges(track);
-  return (
+  const control = (
     <ToggleGroup
       ref={track}
       value={value === undefined ? undefined : [value]}
@@ -148,7 +149,7 @@ export function SegmentedControl({
       className={cn(
         // Segments keep the padding their rung gives them; when the set is wider
         // than the container the track scrolls instead of spilling the pills.
-        "scroll-tray relative flex max-w-full min-w-0 items-center gap-0.5 rounded-full",
+        "scroll-tray relative flex w-full max-w-full min-w-0 items-center gap-0.5 rounded-full",
         trackClass[size],
         surfaceClass[surface],
         "overflow-x-auto overflow-y-clip",
@@ -193,5 +194,13 @@ export function SegmentedControl({
         </Toggle>
       ))}
     </ToggleGroup>
+  );
+  // Filled segments share the row and never overflow, so only a hugging set gets the arrows' frame.
+  if (fill) return control;
+  return (
+    <div className={scrollTrayFrameClass}>
+      {control}
+      <ScrollTrayArrows tray={track} edges={edges} />
+    </div>
   );
 }

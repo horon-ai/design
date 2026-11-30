@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Animated, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Animated, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { radius } from "@horon-ai/tokens";
 
 import { useHoronTheme } from "../provider";
 import { HoronPressable } from "../lib/press";
+import { FadingScrollView } from "../lib/scroll-fade";
 import { useActiveIndicator } from "../hooks/use-active-indicator";
 import { GlassSurface } from "../lib/glass-surface";
 import { easing } from "../lib/motion";
@@ -237,6 +238,18 @@ export function SegmentedControl({
     </View>
   );
 
+  const trayColor = theme.color(
+    surface === "solid"
+      ? "bg-surface"
+      : surface === "inset"
+        ? "overlay-ink-5"
+        : surface === "inset-faint"
+          ? "overlay-ink-4"
+          : surface === "subtle"
+            ? "bg-subtle"
+            : "glass-regular",
+  );
+
   return (
     <View
       role="tablist"
@@ -246,17 +259,7 @@ export function SegmentedControl({
         {
           padding: rung.padding,
           minHeight: (theme.touch ? 44 : rung.track) + rung.padding * 2,
-          backgroundColor: theme.color(
-            surface === "solid"
-              ? "bg-surface"
-              : surface === "inset"
-                ? "overlay-ink-5"
-                : surface === "inset-faint"
-                  ? "overlay-ink-4"
-                  : surface === "subtle"
-                    ? "bg-subtle"
-                    : "glass-regular",
-          ),
+          backgroundColor: trayColor,
           borderWidth: surface === "solid" ? 1 : 0,
           borderColor: surface === "solid" ? theme.color("border-default") : undefined,
         },
@@ -269,9 +272,9 @@ export function SegmentedControl({
       {fill ? (
         row
       ) : (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scrolled}>
+        <FadingScrollView fadeColor={trayColor} radius={radius.full} contentContainerStyle={styles.scrolled}>
           {row}
-        </ScrollView>
+        </FadingScrollView>
       )}
     </View>
   );

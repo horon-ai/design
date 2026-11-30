@@ -32,8 +32,8 @@ export const doc: ComponentDoc = {
         name: "Trail",
         slot: "ol",
         description: {
-          ko: "단계를 순서대로 담는 목록입니다. 트레이보다 넓어지면 라벨을 자르지 않고 안쪽에서 가로로 스크롤합니다.",
-          en: "The ordered list of steps. When it outgrows the tray it scrolls sideways inside instead of truncating labels.",
+          ko: "단계를 순서대로 담는 목록입니다. 트레이보다 넓어지면 가운데 단계부터 말줄임표로 줄고 첫 단계와 현재 단계는 마지막에 줄어듭니다. 잘린 라벨에 마우스를 올리면 전체 이름이 보입니다. 그래도 넘치면 끝으로 스크롤된 채 숨은 쪽 가장자리가 흐려집니다.",
+          en: "The ordered list of steps. When it outgrows the tray, the middle steps end in an ellipsis first and the first and current steps last; hovering a cut label shows it in full. If it still overflows, it starts scrolled to its end with the hidden edge faded.",
         },
       },
       {
@@ -146,8 +146,8 @@ export const doc: ComponentDoc = {
       id: "short-labels",
       title: { ko: "라벨은 짧은 이름으로", en: "Keep labels to short names" },
       body: {
-        ko: "단계 라벨은 화면 이름이나 문서 이름처럼 짧은 명사로 적습니다. 긴 이름이 꼭 필요하면 `truncate`로 10rem에서 말줄임하고, 자른 이름의 전체 값은 문서 제목이나 링크 제목으로 남깁니다. 그렇게 하지 않으면 경로가 스크롤되어 읽는 사람이 직접 넘겨야 합니다.",
-        en: "Label a step with the short name of the screen or document. When a long name is unavoidable, set `truncate` to end it with an ellipsis at 10rem and keep the full value in the page title or a link title; otherwise the trail scrolls and the reader has to drag it.",
+        ko: "단계 라벨은 화면 이름이나 문서 이름처럼 짧은 명사로 적습니다. 경로 폭이 모자라면 라벨이 말줄임표로 줄고 잘린 라벨에 마우스를 올리면 전체 이름이 보이지만, 넓은 화면에서도 긴 이름을 10rem에서 끊으려면 `truncate`를 붙입니다. 전체 값은 문서 제목에도 남깁니다.",
+        en: "Label a step with the short name of the screen or document. When a long name is unavoidable, labels already end in an ellipsis when the trail is short of room, and hovering a cut label shows it in full; set `truncate` to cap a long name at 10rem even on a wide screen. Keep the full value in the page title as well.",
       },
       example: "tile",
     },
@@ -211,8 +211,8 @@ export const doc: ComponentDoc = {
       id: "trail",
       title: { ko: "긴 경로", en: "Long trail" },
       description: {
-        ko: "좁은 폭에 다섯 단계를 넣은 예입니다. 라벨은 잘리지 않고 트레이 안에서 가로로 스크롤합니다.",
-        en: "Five steps in a narrow box. Labels are not truncated; the trail scrolls sideways inside the tray.",
+        ko: "좁은 폭에 다섯 단계를 넣은 예입니다. 가운데 단계부터 말줄임표로 줄고, 그래도 넘치면 경로가 끝으로 스크롤된 채 숨은 시작 쪽이 흐려집니다. 현재 단계는 경로 폭의 절반까지 온전히 남습니다.",
+        en: "Five steps in a narrow box. The middle steps end in an ellipsis first; if the trail still overflows it starts scrolled to its end with the hidden start faded. The current step keeps up to half the trail whole.",
       },
     },
     {

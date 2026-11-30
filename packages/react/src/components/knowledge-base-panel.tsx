@@ -141,7 +141,7 @@ export function KnowledgeBasePanel({
         <button
           type="button"
           onClick={onAddSource}
-          className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 pr-2.5 pl-3 text-label-sm text-text-primary hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
+          className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary pill-mark-s pill-mark-e [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-mark-start:0.875rem] [--pill-mark-end:0.75rem] hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
         >
           <Plus aria-hidden className="size-3.5" />
           Add source

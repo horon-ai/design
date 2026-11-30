@@ -218,13 +218,13 @@ export function AgentLanesTimeline({
           <button
             type="button"
             onClick={onRangeClick}
-            className="flex h-7.5 pointer-coarse:h-11 motion-press cursor-pointer items-center gap-1 rounded-full bg-overlay-ink-6 px-3 text-label-sm text-text-primary hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
+            className="flex h-7.5 pointer-coarse:h-11 motion-press cursor-pointer items-center gap-1 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary pill-text-s pill-mark-e [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.75rem] [--pill-mark:0.75rem] hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
           >
             {range}
             <CaretDown aria-hidden className="size-3 text-text-secondary" />
           </button>
         ) : (
-          <span className="flex h-7.5 items-center gap-1 rounded-full bg-overlay-ink-6 px-3 text-label-sm text-text-primary">
+          <span className="flex h-7.5 items-center gap-1 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary pill-text-s pill-mark-e [--pill-h:1.875rem] [--pill-px:0.75rem] [--pill-mark:0.75rem]">
             {range}
             <CaretDown aria-hidden className="size-3 text-text-secondary" />
           </span>

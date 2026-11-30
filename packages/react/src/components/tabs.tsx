@@ -3,6 +3,7 @@ import { type ComponentProps, createContext, type ReactNode, useContext, useRef 
 
 import { cn } from "../lib/cn";
 import { useScrollEdges } from "../hooks/use-scroll-edges";
+import { ScrollTrayArrows, scrollTrayFrameClass } from "../lib/scroll-tray";
 import type { ControlSize } from "../lib/size";
 import { LiquidGlass } from "./liquid-glass";
 
@@ -105,48 +106,55 @@ export function TabsList({
   if (variant === "underline") {
     return (
       <TabsVariantContext.Provider value="underline">
-        <BaseTabs.List
-          ref={list}
-          className={cn(
-            "scroll-tray relative flex w-full items-center gap-6 overflow-x-auto overflow-y-clip border-b border-border-default",
-            edgeClass,
-            className,
-          )}
-          {...props}
-        >
-          <BaseTabs.Indicator className="absolute -bottom-px left-(--active-tab-left) h-0.5 w-(--active-tab-width) bg-text-primary motion-indicator" />
-          {children}
-        </BaseTabs.List>
+        <div className={cn(scrollTrayFrameClass, "w-full")}>
+          <BaseTabs.List
+            ref={list}
+            className={cn(
+              "scroll-tray relative flex w-full items-center gap-6 overflow-x-auto overflow-y-clip border-b border-border-default",
+              edgeClass,
+              className,
+            )}
+            {...props}
+          >
+            <BaseTabs.Indicator className="absolute -bottom-px left-(--active-tab-left) h-0.5 w-(--active-tab-width) bg-text-primary motion-indicator" />
+            {children}
+          </BaseTabs.List>
+          <ScrollTrayArrows tray={list} edges={edges} />
+        </div>
       </TabsVariantContext.Provider>
     );
   }
   return (
-    <BaseTabs.List
-      ref={list}
-      className={cn(
-        // The tray hugs its tabs and caps at the container; tabs keep their label
-        // padding and type, so an over-wide set scrolls rather than squeezing.
-        "scroll-tray relative flex w-full max-w-fit min-w-0 items-center gap-0.5 overflow-x-auto overflow-y-clip rounded-full",
-        listClass[size],
-        surface === "glass" ? "bg-glass-regular" : "border border-border-default bg-bg-surface",
-        edgeClass,
-        className,
-      )}
-      {...props}
-    >
-      {surface === "glass" && <LiquidGlass />}
-      <BaseTabs.Indicator
+    // The frame hugs the tray like the tray hugs its tabs, so a centred list stays centred.
+    <div className={cn(scrollTrayFrameClass, "w-fit")}>
+      <BaseTabs.List
+        ref={list}
         className={cn(
-          "absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) overflow-clip rounded-full motion-indicator",
-          surface === "glass"
-            ? "bg-glass-thick shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:bg-overlay-ink-10"
-            : "bg-overlay-ink-10",
+          // The tray hugs its tabs and caps at the container; tabs keep their label
+          // padding and type, so an over-wide set scrolls rather than squeezing.
+          "scroll-tray relative flex w-full max-w-fit min-w-0 items-center gap-0.5 overflow-x-auto overflow-y-clip rounded-full",
+          listClass[size],
+          surface === "glass" ? "bg-glass-regular" : "border border-border-default bg-bg-surface",
+          edgeClass,
+          className,
         )}
+        {...props}
       >
         {surface === "glass" && <LiquidGlass />}
-      </BaseTabs.Indicator>
-      {children}
-    </BaseTabs.List>
+        <BaseTabs.Indicator
+          className={cn(
+            "absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) overflow-clip rounded-full motion-indicator",
+            surface === "glass"
+              ? "bg-glass-thick shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:bg-overlay-ink-10"
+              : "bg-overlay-ink-10",
+          )}
+        >
+          {surface === "glass" && <LiquidGlass />}
+        </BaseTabs.Indicator>
+        {children}
+      </BaseTabs.List>
+      <ScrollTrayArrows tray={list} edges={edges} />
+    </div>
   );
 }
 

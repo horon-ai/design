@@ -43,7 +43,7 @@ import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
 import { innerRadius } from "../lib/radius";
 import { DISABLED_OPACITY } from "../lib/size";
-import { HoronText } from "../lib/text";
+import { HoronText, wrapTextChildren } from "../lib/text";
 
 /** The mounted node a `View` ref points at, which is what `measureInWindow` is called on. */
 type ViewInstance = HostInstance;
@@ -200,9 +200,18 @@ export function MenuTrigger({
     frame?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
   };
 
-  const press = { onPress: toggle, accessibilityLabel: name, accessibilityState: { disabled: !!disabled, expanded: open } };
+  const press = {
+    onPress: toggle,
+    accessibilityLabel: name,
+    accessibilityState: { disabled: !!disabled, expanded: open },
+  };
   return (
-    <View ref={setFrame} style={[disabled && { opacity: DISABLED_OPACITY }, style]} collapsable={false} accessible={false}>
+    <View
+      ref={setFrame}
+      style={[disabled && { opacity: DISABLED_OPACITY }, style]}
+      collapsable={false}
+      accessible={false}
+    >
       {isValidElement<PressableProps>(render) ? (
         withPress(render, press, children)
       ) : (
@@ -284,8 +293,7 @@ function place(
   const resolved = !fits[requested] && fits[opposite[requested]] ? opposite[requested] : requested;
 
   if (resolved === "top" || resolved === "bottom") {
-    const top =
-      resolved === "bottom" ? anchor.y + anchor.height + sideOffset : anchor.y - sideOffset - panel.height;
+    const top = resolved === "bottom" ? anchor.y + anchor.height + sideOffset : anchor.y - sideOffset - panel.height;
     const aligned =
       align === "center"
         ? anchor.x + anchor.width / 2 - panel.width / 2
@@ -294,7 +302,10 @@ function place(
           : anchor.x;
     return {
       top,
-      left: Math.min(Math.max(spacing["4"], aligned + alignOffset), Math.max(spacing["4"], window.width - panel.width - spacing["4"])),
+      left: Math.min(
+        Math.max(spacing["4"], aligned + alignOffset),
+        Math.max(spacing["4"], window.width - panel.width - spacing["4"]),
+      ),
     };
   }
   const left = resolved === "right" ? anchor.x + anchor.width + sideOffset : anchor.x - sideOffset - panel.width;
@@ -418,7 +429,12 @@ export function MenuContent({
           ]}
         >
           {surface === "glass" ? (
-            <GlassSurface material="veil" radius={geometry.corner} style={StyleSheet.absoluteFill} pointerEvents="none" />
+            <GlassSurface
+              material="veil"
+              radius={geometry.corner}
+              style={StyleSheet.absoluteFill}
+              pointerEvents="none"
+            />
           ) : null}
           <SurfaceContext.Provider value={surface}>
             <View style={styles.rows}>{children}</View>
@@ -501,13 +517,9 @@ export function MenuItem({
         styles.item,
         {
           paddingHorizontal: SURFACE[surface].rowInset,
-          borderRadius: innerRadius(SURFACE[surface].corner, spacing["1.5"]),
+          borderRadius: innerRadius(SURFACE[surface].corner, spacing["1.5"], { border: surface === "paper" ? 1 : 0 }),
           minHeight: description ? 48 : 44,
-          backgroundColor: selected
-            ? theme.color("bg-brand")
-            : pressed
-              ? theme.color("overlay-ink-6")
-              : undefined,
+          backgroundColor: selected ? theme.color("bg-brand") : pressed ? theme.color("overlay-ink-6") : undefined,
         },
         disabled && { opacity: DISABLED_OPACITY },
         style,
@@ -528,7 +540,12 @@ export function MenuItem({
           </HoronText>
         ) : null}
       </View>
-      {trailing ? <View style={styles.itemTrailing}>{trailing}</View> : null}
+      {trailing ? (
+        // A shortcut hint such as "⌘," is a bare string; react's caption span, here a caption text.
+        <View style={styles.itemTrailing}>
+          {wrapTextChildren(trailing, { variant: "caption", tone: "text-secondary" })}
+        </View>
+      ) : null}
     </HoronPressable>
   );
 }

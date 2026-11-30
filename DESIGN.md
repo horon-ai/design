@@ -58,6 +58,8 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 
 문서는 **편안한 밀도**를 기준으로 합니다. 본문 문단 사이는 `--paragraph-body-md`(0.75em), 섹션 사이는 4rem, 컴포넌트 데모 주변은 1.5rem입니다. 컨트롤 높이는 32px(sm), 40px(md), 48px(lg) 세 단계입니다. React Native(Expo)에는 의사 요소도 미디어 쿼리도 없어서, 44px 터치 타깃을 호스트가 선언하는 `touch` rung으로 옮깁니다. `HoronProvider`의 `touch`(기본 켜짐)가 작은 컨트롤에 `hitSlop`을 붙여 손가락 타깃만 44pt로 맞추고 그려지는 크기는 그대로이며, 끄면 데스크톱 rung이 그대로입니다. 웹(React)은 브라우저가 매체를 알려주므로 `pointer: coarse`(터치)에서 `pointer-coarse:` 변형으로 44px을 확보합니다. 글자가 있는 컨트롤은 실제 높이가 44px로 오르고, 그리기 크기가 고정된 컨트롤(스위치 트랙, 체크박스 상자, 라디오 원, 달력 화살표)은 `touch-slop` 클래스가 의사 요소로 도달 영역만 넓힙니다.
 
+**알약 끝단.** 반지름이 높이의 절반인 알약은 둥근 끝이 네모 상자의 모서리를 평균 `반지름 × (1 − π/4)`만큼 깎아내므로 같은 패딩이면 좁아 보입니다. 그래서 웹(`@horon-ai/react`)도 앱(`@horon-ai/expo`의 `lib/pill.ts`)과 같은 광학 보정을 씁니다. 아이콘·캐럿·체크가 놓인 끝은 `(높이 − 표식)/2`로 표식 중심을 둥근 끝의 중심에 맞추고, 글자가 놓인 끝은 기준 패딩에 `높이 × 0.1073`(=`높이/2 × (1 − π/4)`)을 더합니다. 테두리는 높이 안쪽에 그려지므로 양 끝에서 그 두께를 뺍니다. 두 끝만 움직이고 표식과 라벨 사이 간격은 컴포넌트의 토큰 값을 그대로 두며, 방향은 항상 `start`/`end` 논리 속성입니다. 이 보정은 알약 끝단에서만 간격 스케일을 의도적으로 벗어납니다. 웹은 `pill-x`(양 끝 글자), `pill-text-s`·`pill-text-e`(한쪽만 글자), `pill-mark-s`·`pill-mark-e`(한쪽이 표식) 유틸리티를 쓰고 호스트가 `--pill-h`, `--pill-px`, `--pill-mark`, `--pill-border`를 설정합니다.
+
 ### 2.3 반경
 
 | 토큰 | 값 | 쓰는 곳 |
@@ -72,7 +74,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 
 주의: `--radius-2xl`(16px)이 `--radius-xl`(20px)보다 작습니다. 이름 순서가 아니라 값으로 고릅니다. 카드·다이얼로그는 `rounded-xl`, 입력·사이드바 행은 `rounded-md`, 알약형 컨트롤은 `rounded-full`입니다.
 
-**동심 반경.** 둥근 상자 안에서 모서리에 붙는 자식은 안쪽 반경을 `바깥 반경 − 테두리 − 패딩`으로 계산합니다. 웹은 `rounded-inner` 유틸리티(`--radius-outer`와 `--radius-inset`를 호스트가 설정), Expo는 `innerRadius(outer, inset)`가 같은 값을 냅니다. 메뉴·셀렉트·콤보박스 행이 팝업 안쪽에 6px 들어가므로 20px 팝업에는 14px, 14px 팝업에는 8px를 씁니다. 계산값이 0 이하이면 자식은 각지게 두고, 자식이 모서리에 닿지 않으면 자기 반경을 그대로 유지합니다.
+**동심 반경.** 둥근 상자 안에서 모서리에 붙는 자식은 안쪽 반경을 `바깥 반경 − 테두리 − 패딩`으로 계산합니다. 바깥 반경은 바깥 테두리선에서 시작하므로 1px 테두리도 빼야 두 곡선의 중심이 맞습니다. 다만 안쪽 반경은 바깥 반경의 절반 아래로 내리지 않습니다. 그보다 작아지면 두 모서리가 한 쌍으로 읽히지 않기 때문입니다. 간격(테두리 + 패딩)이 바깥 반경보다 커지면 자식은 자기 반경으로 서서히 돌아가고, 바깥 반경의 두 배에서 완전히 자기 반경이 됩니다. 웹은 `rounded-inner` 유틸리티(호스트가 `--radius-outer`, `--radius-border`, `--radius-inset`를 설정)가 앞의 두 구간을 계산하고, 간격이 바깥 반경보다 큰 자식은 이 유틸리티 대신 자기 반경을 씁니다. Expo는 `innerRadius(outer, inset, { border, own })`가 세 구간을 모두 계산합니다. 메뉴·셀렉트·콤보박스 행은 팝업 안쪽에 6px 들어가므로 테두리 없는 20px 팝업(glass 메뉴·셀렉트)에는 14px, 1px 테두리가 있는 20px 팝업(solid 셀렉트·콤보박스)에는 13px, 테두리 있는 14px paper 메뉴에는 7px를 씁니다.
 
 ### 2.4 깊이와 그림자
 
@@ -159,7 +161,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 
 - **아이콘.** `@phosphor-icons/react`를 기본 세트로 쓰고, Horon 고유 표식은 `HoronIcon`(라인 팔콘 눈, `currentColor`, `size` prop)을 씁니다. 다른 아이콘 세트를 섞지 않습니다.
 - **워드마크.** `HoronWordmark`는 `currentColor` 벡터이고 기본 높이 11.5px입니다. 워드마크 자리에 글자로 "Horon"을 다시 조판하지 않습니다.
-- **외부 링크.** `target="_blank"`인 링크는 `ExternalLinkMark`를 붙입니다. Phosphor `ArrowUpRight` 14px 아이콘과 화면 읽기 전용 문구("새 창에서 열림" / "opens in a new window")를 함께 두어, 아이콘이 유일한 단서가 되지 않게 합니다.
+- **외부 링크.** `target="_blank"`인 링크는 `ExternalLinkMark`를 붙입니다. Phosphor `ArrowUpRight` 14px 아이콘과 화면 읽기 전용 문구("새 창에서 열림" / "opens in a new window")를 함께 두어, 아이콘이 유일한 단서가 되지 않게 합니다. 화살표는 혼자 다음 줄로 넘어가지 않습니다. 단어 결합자(U+2060)로 시작하는 `nowrap` 묶음에 넣어 링크 문구의 마지막 단어와 함께 줄바꿈되게 하고, 링크 문구와 표시 사이에 공백을 두지 않습니다.
 - **마스코트.** 둥근 매 한 캐릭터입니다. `assets/horon-mascot-*.png` 26컷, 1254×1254 RGBA 투명 배경. 팔레트는 `--color-mascot-ink`(#1c1a17), `--color-mascot-cream`(#fbf7f0), `--color-mascot-gold`(#e0921f)입니다. 문서 사이트는 `apps/site/public/mascots/*.webp`로 변환한 파일을 씁니다. 몸이 잉크색이라 밝은 바탕에만 두고, 다크 모드에서는 `--color-sky-100` 판(`dark:bg-sky-100`) 위에 둡니다.
 - **메타 이미지.** `og.png`(1200×630, Paper Cover 구성: 워드마크, 슬로건 세 줄, 하늘색 원 위의 main 컷), `icon.png`(256), `icon-512.png`, `apple-icon.png`(180), `favicon.ico`.
 - **라이선스.** Pretendard는 SIL Open Font License 1.1, Geist Mono는 SIL Open Font License 1.1입니다. 마스코트는 저장소가 소유한 브랜드 자산이며 `assets/README.md`에 제작 경위가 있습니다. 저장소 밖 사용 조건은 루트 `LICENSE`의 PolyForm Strict License 1.0.0이 정합니다. 비상업적 사용만 허용하고 수정·재배포·상업적 이용은 금지합니다. 아이콘 글리프는 `@phosphor-icons/core`(MIT, Copyright (c) 2023 Phosphor Icons)에서 생성하며 생성 파일 머리말에 그 고지를 둡니다.
@@ -193,7 +195,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `Tabs` | `TabsList`, `TabsTab`(icon/count), `TabsPanel` | 선택 표시는 `motion-indicator` |
 | `Menu` | `glass`, `solid`, `paper` | `MenuContent`, `MenuItem`, `MenuTrigger` |
 | `Card` | `glass`, `frost` + `interactive`, `selected` | 카드 전체가 링크·버튼이 될 수 있음 |
-| `Breadcrumb` | `surface` glass/solid, `separator`, `truncate`, `BreadcrumbSelect` | 현재 단계는 `aria-current="page"`, 구분자는 `aria-hidden` |
+| `Breadcrumb` | `surface` glass/solid, `separator`, `truncate`, `BreadcrumbSelect` | 현재 단계는 `aria-current="page"`, 구분자는 `aria-hidden`. 웹은 폭이 모자라면 가운데 단계부터 말줄임표로 줄고 첫 단계와 현재 단계는 마지막에 줄며(현재 단계는 경로 폭 절반까지 온전히 남음), 그래도 넘치면 끝으로 스크롤된 채 숨은 쪽이 흐려지고, 잘린 라벨은 hover 때 전체 이름을 보여 줌. `truncate`는 넓을 때도 10rem에서 자름 |
 | `Badge` | `neutral`, `brand`, `danger`, `solid` + `dot` | 22px 알약 |
 | `Banner` | `info`, `danger` + `action` | regular glass, `role="status"`/`alert` |
 | `Toast` | `neutral`, `success`, `danger` | `Toaster` + `useToast` |
@@ -215,8 +217,8 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | hover | 버튼, 링크, 행, 메뉴 항목, 입력 | `motion-colors`, overlay 또는 hover 토큰 |
 | pressed/active | 버튼, 칩, 세그먼트, 탭 | `motion-press`, `bg-interactive-primary-pressed`, `data-pressed` |
 | focus-visible | 모든 포커스 가능 요소 | 2px 실선 링과 2px 오프셋, `outline-text-brand` |
-| disabled | 버튼, 입력, 선택 컨트롤 | `data-disabled:opacity-40`, `cursor-not-allowed`; 사유는 툴팁과 화면 문장으로 함께 알림 |
-| selected/current | 칩, 탭, 세그먼트, 사이드바, 카드 | `data-pressed`, `data-active`, `aria-current="page"`, `data-selected`; 사이드바 현재 행은 6% 잉크 배경에 2px 고대비 막대(`text-primary`)를 왼쪽에 겹쳐 저시력 사용자도 위치를 찾게 함 |
+| disabled | 버튼, 입력, 선택 컨트롤 | `data-disabled:opacity-40`, `cursor-not-allowed`; 사유는 툴팁(웹은 hover, Expo는 누르기)과 화면 문장으로 함께 알림 |
+| selected/current | 칩, 탭, 세그먼트, 사이드바, 카드 | `data-pressed`, `data-active`, `aria-current="page"`, `data-selected` |
 | invalid/error | 입력, 필드 | `data-invalid`, `border-border-danger`, `aria-invalid` |
 | loading | 데이터 표시, 제출 버튼 | `Skeleton`, `Spinner`, 버튼 비활성 |
 | empty | 목록, 검색 결과, 데모 없음 | `EmptyState` + 마스코트 |
@@ -260,7 +262,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `lg`–`xl` (1024–1279) | 동일 | 240px 고정, sticky | 숨김 | 남은 폭, 최대 900px |
 | `≥ xl` (1280+) | 동일 | 240px 고정, sticky | 200px 고정, sticky | 남은 폭, 최대 900px |
 
-- **모바일 우선.** 320px에서 가로 스크롤이 생기지 않아야 합니다. 표와 `CodePanel`은 자체적으로 가로 스크롤하고 페이지를 밀지 않습니다. 넘치는 가로 트레이(Tabs·SegmentedControl·FilterBar·TabBar)는 숨은 쪽 가장자리를 1.5rem 페이드하고(`scroll-tray`), `scroll-padding-inline: 1rem`으로 키보드 포커스가 페이드 아래에 숨지 않게 합니다.
+- **모바일 우선.** 320px에서 가로 스크롤이 생기지 않아야 합니다. 표와 `CodePanel`은 자체적으로 가로 스크롤하고 페이지를 밀지 않습니다. 넘치는 가로 트레이(Tabs·SegmentedControl·FilterBar·TabBar)는 숨은 쪽 가장자리를 1.5rem 페이드합니다(`scroll-tray`). 스크롤바를 숨겼으므로 마우스(`pointer: fine`)로 트레이 위에 올리면 숨은 쪽에만 28px 화살표 버튼이 나타나 트레이 폭의 80%씩 넘깁니다. 화살표는 터치에서는 그리지 않고(밀어서 넘김), 보조기술에서 숨기며 탭 순서에도 넣지 않습니다. 키보드 포커스는 `scroll-padding-inline: 2.5rem`으로 페이드와 화살표 아래에 숨지 않습니다. Expo는 마스크가 없어 트레이 색 그라데이션으로 같은 가장자리를 흐리고(Tabs·SegmentedControl), 밑줄 탭 목록도 잘리지 않고 가로로 스크롤합니다.
 - **터치.** `pointer: coarse`에서 모든 인터랙티브 컨트롤은 최소 44×44px 도달 영역을 갖습니다. 글자가 있는 컨트롤(탭, 칩, 메뉴 항목, 입력, 선택, 알약 버튼, 사이드바 행)은 `pointer-coarse:h-11`처럼 실제 높이가 오릅니다. 그리기 크기가 고정된 컨트롤(스위치 트랙, 체크박스 상자, 라디오 원, 달력 화살표, 칩 삭제 버튼)은 `touch-slop` 클래스가 의사 요소로 도달 영역만 넓히고, `::after`를 이미 쓰는 요소에는 쓰지 않습니다. 달력 날짜 칸처럼 7열이 좁은 카드에 갇히는 곳은 높이 44px를 지키고 폭은 그리드가 허용하는 만큼만 씁니다. 마우스 밀도(`pointer: fine`)는 세 단계(32/40/48px) 그대로입니다. Expo 포트는 의사 요소와 미디어 쿼리가 없으므로 `touch` rung으로 같은 기준을 지키며, 판단 기준은 동일합니다.
 - **200% 확대.** 320px 폭 기준 200% 확대에서도 읽기 순서(제목 → 리드 → 본문 → 목차)가 유지되고, 고정 헤더가 본문을 가리지 않아야 합니다.
 - **키보드.** 헤더 → 사이드바 → 본문 → 목차 순서로 포커스가 이동하고, 모든 포커스에 2px 브랜드 링이 보입니다.

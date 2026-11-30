@@ -120,7 +120,7 @@ function SteeringNoteRow({
             type="button"
             tabIndex={note.applied ? -1 : undefined}
             onClick={() => onApplyNow?.(note.id)}
-            className="flex h-6.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1 rounded-full bg-overlay-ink-6 px-2 text-label-sm text-text-primary hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
+            className="flex h-6.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary pill-mark-s pill-text-e [--pill-h:1.625rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.5rem] [--pill-mark:0.75rem] hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
           >
             <Lightning aria-hidden className="size-3" />
             Now
@@ -136,7 +136,7 @@ function SteeringNoteRow({
           </button>
         </span>
         <span
-          className="flex h-6.5 items-center gap-1 rounded-full bg-interactive-primary px-2 text-label-sm text-text-inverse"
+          className="flex h-6.5 items-center gap-1 rounded-full bg-interactive-primary text-label-sm text-text-inverse pill-mark-s pill-text-e [--pill-h:1.625rem] [--pill-px:0.5rem] [--pill-mark:0.75rem]"
           data-hidden={!note.applied || undefined}
           aria-hidden={!note.applied || undefined}
         >

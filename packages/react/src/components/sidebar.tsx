@@ -355,7 +355,7 @@ export function SidebarItem({ icon, count, attention, current, className, childr
     "relative flex h-8 pointer-coarse:h-11 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-label-md text-text-primary",
     "motion-colors",
     current
-      ? "bg-overlay-ink-6 before:absolute before:top-1.5 before:bottom-1.5 before:left-0.5 before:w-0.5 before:rounded-full before:bg-text-primary before:content-['']"
+      ? "bg-overlay-ink-6"
       : "hover:bg-overlay-ink-4",
     "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-brand",
     className,
@@ -488,7 +488,9 @@ export function SidebarTree({ children, className }: {
   const row = coarse ? TOUCH_ROW : ROW;
   const height = row / 2 + (count - 1) * (row + GAP) + 0.75;
   return (
-    <div className={cn("relative flex items-start pl-5 [&_[data-slot=icon]>svg]:size-4", className)}>
+    <div
+      className={cn("relative flex items-start pl-5 [&_[data-slot=icon]>svg]:size-4", className)}
+    >
       <svg
         aria-hidden
         width="16"
@@ -618,7 +620,7 @@ export function SidebarProject({
           "group/project relative flex h-8 pointer-coarse:h-11 items-center rounded-md has-data-popup-open:bg-overlay-ink-6",
           "motion-colors",
           current
-            ? "bg-overlay-ink-6 before:absolute before:top-1.5 before:bottom-1.5 before:left-0.5 before:w-0.5 before:rounded-full before:bg-text-primary before:content-['']"
+            ? "bg-overlay-ink-6"
             : "hover:bg-overlay-ink-4",
         )}
       >

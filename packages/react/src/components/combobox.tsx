@@ -96,9 +96,9 @@ const itemClass: Record<ComboboxSize, string> = {
 };
 
 const chipClass: Record<ComboboxSize, string> = {
-  sm: "h-5 gap-0.5 pr-0.5 pl-1.5 text-label-sm [&_svg]:size-3",
-  md: "h-6 gap-1 pr-1 pl-2 text-label-sm [&_svg]:size-3.5",
-  lg: "h-7 gap-1 pr-1 pl-2.5 text-label-md [&_svg]:size-4",
+  sm: "h-5 gap-0.5 text-label-sm [&_svg]:size-3 [--pill-h:1.25rem] [--pill-px:0.375rem] [--pill-mark:1rem] pill-text-s pill-mark-e",
+  md: "h-6 gap-1 text-label-sm [&_svg]:size-3.5 [--pill-h:1.5rem] [--pill-px:0.5rem] [--pill-mark:1.125rem] pill-text-s pill-mark-e",
+  lg: "h-7 gap-1 text-label-md [&_svg]:size-4 [--pill-h:1.75rem] [--pill-px:0.625rem] [--pill-mark:1.25rem] pill-text-s pill-mark-e",
 };
 
 /** Multiple chips wrap, so the field grows from its rung height instead of fixing it. */
@@ -112,7 +112,7 @@ const multiFieldClass: Record<ComboboxSize, string> = {
 const popupClass =
   "relative max-h-80 min-w-(--anchor-width) max-w-[calc(100vw-2rem)] motion-popup overflow-clip rounded-xl p-1.5 outline-none [--radius-outer:var(--radius-xl)] [--radius-inset:calc(var(--spacing)*1.5)]";
 const popupSurfaceClass = (surface: InputSurface) =>
-  surface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover";
+  surface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover [--radius-border:1px]";
 
 const findItem = (items: readonly ComboboxItemData[], value: string | null | undefined) =>
   value == null ? null : (items.find((item) => item.value === value) ?? null);

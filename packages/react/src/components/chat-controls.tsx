@@ -70,7 +70,13 @@ export function NewMessagesPill({ surface = "solid", className, children, ...pro
   return (
     <button
       type="button"
-      className={cn(controlBase, surfaceClass[surface], "h-10 pointer-coarse:h-11 gap-1.5 pr-4 pl-3.5 text-label-md", className)}
+      className={cn(
+        controlBase,
+        surfaceClass[surface],
+        "h-10 pointer-coarse:h-11 gap-1.5 text-label-md pill-mark-s pill-text-e [--pill-h:2.5rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:1rem] [--pill-mark:1rem]",
+        surface === "solid" && "[--pill-border:1px]",
+        className,
+      )}
       {...props}
     >
       {surface === "glass" && <LiquidGlass />}

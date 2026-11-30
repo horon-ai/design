@@ -17,6 +17,7 @@ import { GlassSurface } from "../lib/glass-surface";
 import { useInsets } from "../lib/insets";
 import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
+import { innerRadius } from "../lib/radius";
 import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET, touchSlop, type ControlSize } from "../lib/size";
 import { pillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
@@ -490,6 +491,7 @@ export function Select({
                       onPress={() => choose(item)}
                       style={({ pressed }) => [
                         styles.row,
+                        { borderRadius: innerRadius(radius.xl, spacing["1.5"], { border: popupSurface === "glass" ? 0 : 1 }) },
                         ROW[size],
                         theme.touch && { minHeight: TOUCH_TARGET },
                         {
@@ -533,6 +535,6 @@ const styles = StyleSheet.create({
   },
   list: { flexDirection: "column" },
   listContent: { padding: spacing["1.5"], gap: spacing["0.5"] },
-  row: { flexDirection: "row", alignItems: "center", borderRadius: radius.md },
+  row: { flexDirection: "row", alignItems: "center" },
   rowLabel: { flex: 1, minWidth: 0 },
 });

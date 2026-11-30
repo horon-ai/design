@@ -55,7 +55,10 @@ const botTile: Record<TaskStatus, string> = {
 };
 
 const pill =
-  "motion-press flex h-7.5 pointer-coarse:h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-label-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand";
+  "motion-press flex h-7.5 pointer-coarse:h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full text-label-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.75rem] pill-text-e";
+
+/** Running and Cancel / Failed and Retry lead with the 14px mark; Review is the label alone. */
+const pillMark = "pill-mark-s [--pill-mark:0.875rem]";
 
 /**
  * Figma `Task row` (Agent tasks 112:939): a flat subtle row, 16px radius, with Running / Review / Failed / Done.
@@ -164,7 +167,7 @@ export function TaskRow({
           <button
             type="button"
             onClick={onCancel}
-            className={cn(pill, "animate-pop-in bg-overlay-ink-6 text-text-primary")}
+            className={cn(pill, pillMark, "animate-pop-in bg-overlay-ink-6 text-text-primary")}
           >
             <Stop aria-hidden className="size-3.5" />
             Cancel
@@ -174,7 +177,7 @@ export function TaskRow({
           <button
             type="button"
             onClick={onRetry}
-            className={cn(pill, "animate-pop-in bg-overlay-ink-6 text-text-primary")}
+            className={cn(pill, pillMark, "animate-pop-in bg-overlay-ink-6 text-text-primary")}
           >
             <ArrowClockwise aria-hidden className="size-3.5" />
             Retry
@@ -184,7 +187,7 @@ export function TaskRow({
           <button
             type="button"
             onClick={onReview}
-            className={cn(pill, "animate-pop-in bg-interactive-primary text-text-inverse")}
+            className={cn(pill, "pill-text-s animate-pop-in bg-interactive-primary text-text-inverse")}
           >
             Review
           </button>

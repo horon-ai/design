@@ -224,7 +224,7 @@ export function BotMemoryPanel({
                 }
               }}
               className={cn(
-                "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full bg-accent-sky-500-16 pr-3 pl-2.5",
+                "inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full bg-accent-sky-500-16 pill-mark-s pill-mark-e [--pill-h:2rem] [--pill-mark-start:0.875rem] [--pill-mark-end:0.75rem]",
                 leaving ? "animate-pop-out" : "animate-pop-in",
               )}
             >
