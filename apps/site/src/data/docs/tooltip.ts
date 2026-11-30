@@ -161,6 +161,14 @@ export const doc: ComponentDoc = {
         en: "A glass toolbar wrapped in a provider. Moving between buttons does not restart the delay.",
       },
     },
+    {
+      id: "disabled",
+      title: { ko: "비활성 사유", en: "Why it is off" },
+      description: {
+        ko: "비활성 버튼은 포인터 이벤트를 받지 않아 툴팁이 열리지 않습니다. Tooltip이 감싸는 span을 트리거로 써서, 왜 꺼져 있는지 hover로 알려 줍니다.",
+        en: "A disabled button fires no pointer events, so its tooltip never opened. Tooltip uses a wrapping span as the trigger and explains on hover why the control is off.",
+      },
+    },
   ],
   accessibility: {
     pattern: {
@@ -179,6 +187,10 @@ export const doc: ComponentDoc = {
       {
         ko: "말풍선 안에는 포커스 가능한 요소를 두지 않습니다. 안에 버튼을 넣으면 말풍선이 닫히는 순간 그 버튼에 닿을 수 없습니다.",
         en: "Do not put focusable elements inside the bubble; once it closes, nothing can reach them.",
+      },
+      {
+        ko: "비활성 컨트롤의 사유를 툴팁으로만 알리지 않습니다. 비활성 요소는 포커스를 받지 않아 키보드 사용자는 그 말풍선을 열 수 없으므로, 같은 사유를 화면의 문장이나 설명으로도 남깁니다.",
+        en: "Never make a tooltip the only place a disabled control's reason appears. A disabled element takes no focus, so keyboard readers cannot open that bubble; keep the same reason in visible text or a description.",
       },
       {
         ko: "말풍선은 잉크 바탕에 흰 글자를 씁니다. 두 색을 임의로 바꾸면 대비가 흔들리므로 그대로 씁니다. 동작 줄이기를 켜면 나타남과 사라짐이 즉시 끝납니다.",

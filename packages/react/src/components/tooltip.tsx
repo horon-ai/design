@@ -1,5 +1,5 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import type { ReactElement, ReactNode } from "react";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
 
 /**
  * Props for {@link Tooltip}.
@@ -22,6 +22,10 @@ export type TooltipProps = {
  * is portaled to the body at `z-50`, 6px from the trigger with an arrow that follows the chosen side,
  * and it opens on hover and on keyboard focus.
  *
+ * A disabled child gets an `inline-flex` wrapper as the trigger, because a disabled control fires no
+ * pointer events of its own; the bubble then explains why the control is off. The wrapper adds no tab
+ * stop, so the same reason has to exist in text for keyboard readers.
+ *
  * @example
  * ```tsx
  * import { Tooltip } from "@horon-ai/react";
@@ -39,9 +43,18 @@ export type TooltipProps = {
  * ```
  */
 export function Tooltip({ children, label, side = "top", delay }: TooltipProps) {
+  const props: unknown = isValidElement(children) ? children.props : null;
+  const disabled =
+    typeof props === "object" && props !== null && "disabled" in props && props.disabled === true;
   return (
     <BaseTooltip.Root>
-      <BaseTooltip.Trigger delay={delay} render={children} />
+      {disabled ? (
+        <BaseTooltip.Trigger delay={delay} render={<span className="inline-flex cursor-not-allowed [&>*]:pointer-events-none" />}>
+          {children}
+        </BaseTooltip.Trigger>
+      ) : (
+        <BaseTooltip.Trigger delay={delay} render={children} />
+      )}
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner side={side} sideOffset={6} className="z-50">
           <BaseTooltip.Popup className="flex max-w-64 motion-popup rounded-sm bg-interactive-primary px-2.5 py-1.5 text-label-sm text-balance text-interactive-on-primary duration-150">
