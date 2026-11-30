@@ -284,7 +284,7 @@ export const doc: ComponentDoc = {
         { state: "all", slot: "Popup", property: "width", value: "min-w-(--anchor-width)" },
         { state: "all", slot: "Popup", property: "motion", value: "motion-popup" },
         { state: "all", slot: "Popup", property: "list max height", value: "256px" },
-        { state: "all", slot: "Item", property: "radius", value: "rounded-md" },
+        { state: "all", slot: "Item", property: "radius", value: "rounded-inner (20 − 6)" },
         { state: "highlighted", slot: "Item", property: "background", value: "bg-overlay-ink-6" },
         { state: "selected", slot: "Item", property: "background", value: "bg-overlay-ink-6" },
         { state: "selected", slot: "Item", property: "indicator", value: "Check" },

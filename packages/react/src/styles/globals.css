@@ -577,6 +577,49 @@
   }
 }
 
+/* A child that shares its parent's corner: inner = outer - gap, never negative.
+ * The host sets --radius-outer (its own radius) and --radius-inset (its padding). */
+@utility rounded-inner {
+  border-radius: max(0px, calc(var(--radius-outer, var(--radius-xl)) - var(--radius-inset, 0px)));
+}
+
+/* A horizontal tray that can overflow: fade the edge that hides content and keep
+ * keyboard focus clear of the fade. `useScrollEdges` adds `scroll-start`/`scroll-end`
+ * only while content is hidden there, so a tray that fits shows no fade. */
+@layer components {
+  .scroll-tray {
+    scroll-padding-inline: 1rem;
+    overscroll-behavior-inline: contain;
+  }
+
+  .scroll-tray.scroll-start {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 1.5rem);
+    mask-image: linear-gradient(to right, transparent, black 1.5rem);
+  }
+
+  .scroll-tray.scroll-end {
+    -webkit-mask-image: linear-gradient(to left, transparent, black 1.5rem);
+    mask-image: linear-gradient(to left, transparent, black 1.5rem);
+  }
+
+  .scroll-tray.scroll-start.scroll-end {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 1.5rem,
+      black calc(100% - 1.5rem),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 1.5rem,
+      black calc(100% - 1.5rem),
+      transparent
+    );
+  }
+}
+
 /* Paper sidebar ground: #EEF3F8 under the Horon photo (bottom-anchored cover) and a 55% white veil. */
 @utility bg-sidebar-photo {
   background-color: #eef3f8;

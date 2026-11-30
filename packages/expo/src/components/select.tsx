@@ -18,6 +18,7 @@ import { useInsets } from "../lib/insets";
 import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
 import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET, touchSlop, type ControlSize } from "../lib/size";
+import { pillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { fieldSizeClass, fieldTextClass, type InputSurface } from "./input";
 import { inputGroupSegmentClass, useInputGroup } from "./input-group";
@@ -263,6 +264,11 @@ export function Select({
   const size = segment && group ? group.size : ownSize;
   const popupSurface = segment && group ? group.surface : surface;
   const disabled = ownDisabled ?? (segment ? group?.disabled : undefined) ?? false;
+  const chipInsets = pillInsets({
+    height: theme.touch ? TOUCH_TARGET : CHIP_HEIGHT,
+    paddingX: spacing["3"],
+    end: showIndicator ? CARET[size] : undefined,
+  });
 
   const [internalValue, setInternalValue] = useState<string | null>(defaultValue);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
@@ -335,7 +341,12 @@ export function Select({
     if (!open) return;
     fade.setValue(theme.reducedMotion ? 1 : 0);
     if (theme.reducedMotion) return;
-    Animated.timing(fade, { toValue: 1, duration: duration.popIn, easing: easing.outQuint, useNativeDriver: true }).start();
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: duration.popIn,
+      easing: easing.outQuint,
+      useNativeDriver: true,
+    }).start();
   }, [open, theme.reducedMotion, fade]);
 
   // The field box paints its fill and hairline itself; a glass field leaves both to the veil.
@@ -356,59 +367,63 @@ export function Select({
         onLayout={measure}
         style={[styles.anchor, segment ? styles.anchorStretch : styles.anchorTop]}
       >
-      <HoronPressable
-        role="combobox"
-        accessibilityLabel={ariaLabel}
-        accessibilityState={{ disabled, expanded: open }}
-        disabled={disabled}
-        haptic="selection"
-        onPress={() => {
-          if (disabled) return;
-          measure();
-          requestOpen(!open, "trigger-press");
-        }}
-        hitSlop={theme.touch ? touchSlop(true, field ? controlHeight[size] : CHIP_HEIGHT) : undefined}
-        style={({ pressed }) => [
-          styles.trigger,
-          field && styles.fieldTrigger,
-          field && fieldSizeClass[size],
-          fieldPaint,
-          field && surface === "glass" && disabled && { opacity: 0.6 },
-          field && surface !== "glass" && pressed && !disabled && !invalid && { borderColor: theme.color("border-strong") },
-          segment && inputGroupSegmentClass[size].container,
-          segment && { backgroundColor: theme.color("overlay-ink-4") },
-          !field && !segment && styles.chip,
-          !field &&
-            !segment && {
-              minHeight: CHIP_HEIGHT,
-              backgroundColor: theme.color(pressed && !disabled ? "overlay-ink-8" : "bg-subtle"),
-              opacity: disabled ? DISABLED_OPACITY : 1,
-            },
-          !field && !segment && theme.touch && { minHeight: TOUCH_TARGET },
-          disabled && (field || segment) && { opacity: DISABLED_OPACITY },
-          style,
-        ]}
-      >
-        {({ pressed }) => (
-          <>
-            {field && surface === "glass" ? (
-              <GlassSurface material="veil" radius={radius.md} pressed={pressed} style={StyleSheet.absoluteFill} />
-            ) : null}
-            <View style={styles.triggerText}>
-              <Slot
-                value={shown}
-                variant={segment ? inputGroupSegmentClass[size].text : field ? fieldTextClass[size] : "label-md"}
-                tone={disabled ? "text-disabled" : isPlaceholder ? "text-placeholder" : "text-primary"}
-              />
-            </View>
-            {showIndicator ? (
-              <View style={[styles.caret, { transform: [{ rotate: open ? "180deg" : "0deg" }] }]}>
-                <CaretDown size={CARET[size]} color={theme.color("text-secondary")} />
+        <HoronPressable
+          role="combobox"
+          accessibilityLabel={ariaLabel}
+          accessibilityState={{ disabled, expanded: open }}
+          disabled={disabled}
+          haptic="selection"
+          onPress={() => {
+            if (disabled) return;
+            measure();
+            requestOpen(!open, "trigger-press");
+          }}
+          hitSlop={theme.touch ? touchSlop(true, field ? controlHeight[size] : CHIP_HEIGHT) : undefined}
+          style={({ pressed }) => [
+            styles.trigger,
+            field && styles.fieldTrigger,
+            field && fieldSizeClass[size],
+            fieldPaint,
+            field && surface === "glass" && disabled && { opacity: 0.6 },
+            field &&
+              surface !== "glass" &&
+              pressed &&
+              !disabled &&
+              !invalid && { borderColor: theme.color("border-strong") },
+            segment && inputGroupSegmentClass[size].container,
+            segment && { backgroundColor: theme.color("overlay-ink-4") },
+            !field && !segment && styles.chip,
+            !field &&
+              !segment && {
+                ...chipInsets,
+                minHeight: theme.touch ? TOUCH_TARGET : CHIP_HEIGHT,
+                backgroundColor: theme.color(pressed && !disabled ? "overlay-ink-8" : "bg-subtle"),
+                opacity: disabled ? DISABLED_OPACITY : 1,
+              },
+            disabled && (field || segment) && { opacity: DISABLED_OPACITY },
+            style,
+          ]}
+        >
+          {({ pressed }) => (
+            <>
+              {field && surface === "glass" ? (
+                <GlassSurface material="veil" radius={radius.md} pressed={pressed} style={StyleSheet.absoluteFill} />
+              ) : null}
+              <View style={styles.triggerText}>
+                <Slot
+                  value={shown}
+                  variant={segment ? inputGroupSegmentClass[size].text : field ? fieldTextClass[size] : "label-md"}
+                  tone={disabled ? "text-disabled" : isPlaceholder ? "text-placeholder" : "text-primary"}
+                />
               </View>
-            ) : null}
-          </>
-        )}
-      </HoronPressable>
+              {showIndicator ? (
+                <View style={[styles.caret, { transform: [{ rotate: open ? "180deg" : "0deg" }] }]}>
+                  <CaretDown size={CARET[size]} color={theme.color("text-secondary")} />
+                </View>
+              ) : null}
+            </>
+          )}
+        </HoronPressable>
       </View>
 
       <Modal
@@ -506,7 +521,7 @@ const styles = StyleSheet.create({
   anchorStretch: { alignSelf: "stretch" },
   trigger: { flexDirection: "row", alignItems: "center", borderRadius: radius.md, borderCurve: "continuous" },
   fieldTrigger: { width: 240, maxWidth: "100%" },
-  chip: { gap: spacing["1"], paddingHorizontal: spacing["3"], borderRadius: radius.full },
+  chip: { gap: spacing["1"], borderRadius: radius.full },
   triggerText: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center" },
   caret: { flexShrink: 0, alignItems: "center", justifyContent: "center" },
   modalRoot: { flex: 1 },

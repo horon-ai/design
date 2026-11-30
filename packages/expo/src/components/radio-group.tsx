@@ -238,7 +238,7 @@ export function Radio({
                       : "interactive-primary"
                     : pressed && !dimmed
                       ? "text-secondary"
-                      : "border-strong",
+                      : "border-control",
                 ),
                 backgroundColor: theme.color(
                   isSelected

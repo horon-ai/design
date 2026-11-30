@@ -184,7 +184,7 @@ export function Select({
         <BaseSelect.Positioner sideOffset={4} alignItemWithTrigger={false} className="z-50 outline-none">
           <BaseSelect.Popup
             className={cn(
-              "relative max-w-[calc(100vw-2rem)] min-w-(--anchor-width) motion-popup overflow-clip rounded-xl p-1.5 outline-none",
+              "relative max-w-[calc(100vw-2rem)] min-w-(--anchor-width) motion-popup overflow-clip rounded-xl p-1.5 outline-none [--radius-outer:var(--radius-xl)] [--radius-inset:calc(var(--spacing)*1.5)]",
               popupSurface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover",
             )}
           >
@@ -195,7 +195,7 @@ export function Select({
                   value={item.value}
                   disabled={item.disabled}
                   className={cn(
-                    "flex cursor-pointer items-center rounded-md text-text-primary motion-colors outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-40 data-highlighted:bg-overlay-ink-6 data-selected:bg-overlay-ink-6",
+                    "flex cursor-pointer items-center rounded-inner text-text-primary motion-colors outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-40 data-highlighted:bg-overlay-ink-6 data-selected:bg-overlay-ink-6",
                     itemClass[size],
                   )}
                 >

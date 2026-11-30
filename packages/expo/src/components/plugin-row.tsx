@@ -4,6 +4,7 @@ import { ArrowUp, Check, DotsThree } from "phosphor-react-native";
 import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { ACTIVE_ICON_WEIGHT } from "../lib/icon";
+import { pillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { useHoronTheme } from "../provider";
 import { Button } from "./button";
@@ -70,6 +71,28 @@ const STACK_AT = 460;
 /** True when a node is plain text, which React Native can only draw inside its own `Text`. */
 function isText(value: ReactNode): boolean {
   return typeof value === "string" || typeof value === "number";
+}
+
+/** One 22pt capability pill: the caller's 11pt glyph leads and the label closes it. */
+function CapabilityChip({ icon, label }: { icon?: ReactNode; label: ReactNode }) {
+  const theme = useHoronTheme();
+  const insets = pillInsets({
+    height: 22,
+    paddingX: spacing["2"],
+    start: icon ? 11 : undefined,
+  });
+  return (
+    <View style={[styles.chip, insets, { backgroundColor: theme.color("overlay-ink-6") }]}>
+      {icon}
+      {isText(label) ? (
+        <HoronText variant="label-sm" tone="text-secondary" numberOfLines={1}>
+          {label}
+        </HoronText>
+      ) : (
+        label
+      )}
+    </View>
+  );
 }
 
 /**
@@ -147,67 +170,58 @@ export function PluginRow({
           </HoronText>
         </View>
         <View style={styles.body}>
-        <View style={styles.titleRow}>
-          {isText(name) ? (
-            <HoronText variant="label-md" numberOfLines={1} style={styles.name}>
-              {name}
-            </HoronText>
-          ) : (
-            <View style={styles.name}>{name}</View>
-          )}
-          {version ? (
-            isText(version) ? (
-              <HoronText tone="text-secondary" style={mono} numberOfLines={1}>
-                {version}
+          <View style={styles.titleRow}>
+            {isText(name) ? (
+              <HoronText variant="label-md" numberOfLines={1} style={styles.name}>
+                {name}
               </HoronText>
             ) : (
-              version
-            )
-          ) : null}
-          {updateBadge ? (
-            isText(updateBadge) ? (
-              <View style={[styles.badge, { backgroundColor: theme.color("accent-sky-500-18") }]}>
-                <HoronText variant="label-sm" tone="text-brand" numberOfLines={1}>
-                  {updateBadge}
-                </HoronText>
-              </View>
-            ) : (
-              updateBadge
-            )
-          ) : null}
-        </View>
-        {author ? (
-          <View style={styles.author}>
-            {isText(author) ? (
-              <HoronText variant="label-sm" tone="text-secondary">
-                {author}
-              </HoronText>
-            ) : (
-              author
+              <View style={styles.name}>{name}</View>
             )}
-            {verified ? (
-              <View role="img" accessibilityLabel="Verified" style={styles.verified}>
-                <Check size={8} weight={ACTIVE_ICON_WEIGHT} color={primitives["neutral-50"]} />
-              </View>
+            {version ? (
+              isText(version) ? (
+                <HoronText tone="text-secondary" style={mono} numberOfLines={1}>
+                  {version}
+                </HoronText>
+              ) : (
+                version
+              )
+            ) : null}
+            {updateBadge ? (
+              isText(updateBadge) ? (
+                <View style={[styles.badge, { backgroundColor: theme.color("accent-sky-500-18") }]}>
+                  <HoronText variant="label-sm" tone="text-brand" numberOfLines={1}>
+                    {updateBadge}
+                  </HoronText>
+                </View>
+              ) : (
+                updateBadge
+              )
             ) : null}
           </View>
-        ) : null}
-        {chips && chips.length > 0 ? (
-          <View style={styles.chips}>
-            {chips.map((chip) => (
-              <View key={chip.id} style={[styles.chip, { backgroundColor: theme.color("overlay-ink-6") }]}>
-                {chip.icon}
-                {isText(chip.label) ? (
-                  <HoronText variant="label-sm" tone="text-secondary" numberOfLines={1}>
-                    {chip.label}
-                  </HoronText>
-                ) : (
-                  chip.label
-                )}
-              </View>
-            ))}
-          </View>
-        ) : null}
+          {author ? (
+            <View style={styles.author}>
+              {isText(author) ? (
+                <HoronText variant="label-sm" tone="text-secondary">
+                  {author}
+                </HoronText>
+              ) : (
+                author
+              )}
+              {verified ? (
+                <View role="img" accessibilityLabel="Verified" style={styles.verified}>
+                  <Check size={8} weight={ACTIVE_ICON_WEIGHT} color={primitives["neutral-50"]} />
+                </View>
+              ) : null}
+            </View>
+          ) : null}
+          {chips && chips.length > 0 ? (
+            <View style={styles.chips}>
+              {chips.map((chip) => (
+                <CapabilityChip key={chip.id} icon={chip.icon} label={chip.label} />
+              ))}
+            </View>
+          ) : null}
         </View>
       </View>
       <View style={[styles.actions, stacked ? styles.actionsStacked : styles.actionsInline]}>
@@ -280,12 +294,11 @@ const styles = StyleSheet.create({
   },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing["1.5"] },
   chip: {
+    gap: spacing["1"],
     height: 22,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1"],
     borderRadius: radius.full,
-    paddingHorizontal: spacing["2"],
   },
   actions: { flexShrink: 0, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing["2"] },
   actionsInline: { marginLeft: "auto" },

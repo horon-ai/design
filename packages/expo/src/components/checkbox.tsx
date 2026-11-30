@@ -152,7 +152,7 @@ export function Checkbox({
                       : "interactive-primary"
                     : pressed && !disabled
                       ? "text-secondary"
-                      : "border-strong",
+                      : "border-control",
                 ),
                 backgroundColor: theme.color(
                   filled

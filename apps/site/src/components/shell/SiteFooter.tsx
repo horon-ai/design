@@ -4,6 +4,7 @@ import { externalLinks, foundationsNav, primaryNav } from "@/data/nav";
 import { siteHref } from "@/lib/urls";
 import type { Localized } from "@/i18n";
 
+import { ExternalLinkMark } from "../i18n/ExternalLinkMark";
 import { shellMessages as m } from "./messages";
 
 /**
@@ -35,6 +36,7 @@ function FooterLink({ link }: { link: { href: string; label: Localized } }) {
       rel={external ? "noreferrer" : undefined}
     >
       <LocalizedText entry={link.label} />
+      {external && <ExternalLinkMark label={m.newWindow} />}
     </Button>
   );
 }
@@ -133,6 +135,7 @@ export function SiteFooter({ year }: SiteFooterProps) {
             className="w-fit px-0 font-mono text-caption tracking-[0.04em] text-text-secondary hover:text-text-primary"
           >
             <LocalizedText entry={m.footerLicense} />
+            <ExternalLinkMark label={m.newWindow} />
           </Button>
         </div>
       </div>

@@ -146,8 +146,8 @@ export const doc: ComponentDoc = {
       id: "short-labels",
       title: { ko: "라벨은 짧은 이름으로", en: "Keep labels to short names" },
       body: {
-        ko: "단계 라벨은 화면 이름이나 문서 이름처럼 짧은 명사로 적습니다. 경로는 자르지 않고 스크롤하기 때문에 긴 라벨은 트레이 밖으로 밀려나 읽는 사람이 직접 넘겨야 합니다.",
-        en: "Label a step with the short name of the screen or document. The trail scrolls rather than truncating, so a long label pushes the rest out of the tray and the reader has to scroll.",
+        ko: "단계 라벨은 화면 이름이나 문서 이름처럼 짧은 명사로 적습니다. 긴 이름이 꼭 필요하면 `truncate`로 10rem에서 말줄임하고, 자른 이름의 전체 값은 문서 제목이나 링크 제목으로 남깁니다. 그렇게 하지 않으면 경로가 스크롤되어 읽는 사람이 직접 넘겨야 합니다.",
+        en: "Label a step with the short name of the screen or document. When a long name is unavoidable, set `truncate` to end it with an ellipsis at 10rem and keep the full value in the page title or a link title; otherwise the trail scrolls and the reader has to drag it.",
       },
       example: "tile",
     },
@@ -213,6 +213,14 @@ export const doc: ComponentDoc = {
       description: {
         ko: "좁은 폭에 다섯 단계를 넣은 예입니다. 라벨은 잘리지 않고 트레이 안에서 가로로 스크롤합니다.",
         en: "Five steps in a narrow box. Labels are not truncated; the trail scrolls sideways inside the tray.",
+      },
+    },
+    {
+      id: "variants",
+      title: { ko: "구분자·자름·선택", en: "Separator, truncation, select" },
+      description: {
+        ko: "구분자를 슬래시로 바꾼 경로, 긴 라벨을 말줄임으로 자른 경로, 단계를 메뉴에서 바꾸는 BreadcrumbSelect를 함께 두었습니다.",
+        en: "A slash-separated trail, a crumb truncated with an ellipsis, and a BreadcrumbSelect that switches the segment from a menu.",
       },
     },
   ],

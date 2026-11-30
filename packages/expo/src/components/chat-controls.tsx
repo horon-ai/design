@@ -1,12 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import {
-  Animated,
-  StyleSheet,
-  View,
-  type PressableProps,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
+import { Animated, StyleSheet, View, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
 import { CaretDown } from "phosphor-react-native";
 import { radius, spacing } from "@horon-ai/tokens";
 
@@ -14,6 +7,7 @@ import { useHoronTheme } from "../provider";
 import { HoronPressable } from "../lib/press";
 import { easing } from "../lib/motion";
 import { GlassSurface } from "../lib/glass-surface";
+import { pillInsets } from "../lib/pill";
 import { DISABLED_OPACITY, TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
 
@@ -118,8 +112,15 @@ export function NewMessagesPill({
   ...props
 }: Omit<ControlButtonProps, "aria-label"> & { children?: ReactNode }) {
   const theme = useHoronTheme();
-  const face = [styles.pillFace, { paddingLeft: spacing["3.5"], paddingRight: spacing["4"], gap: spacing["1.5"] }];
   const height = theme.touch ? TOUCH_TARGET : 40;
+  // The 16pt caret opens the pill and the label closes it; only the solid face draws a border.
+  const insets = pillInsets({
+    height,
+    paddingX: spacing["4"],
+    start: 16,
+    border: surface === "glass" ? 0 : 1,
+  });
+  const face = [styles.pillFace, { gap: spacing["1.5"], ...insets }];
   return (
     <HoronPressable
       {...props}
@@ -132,13 +133,7 @@ export function NewMessagesPill({
     >
       {({ pressed }) =>
         surface === "glass" ? (
-          <GlassSurface
-            tier="clear"
-            radius={radius.full}
-            interactive={!disabled}
-            pressed={pressed}
-            style={face}
-          >
+          <GlassSurface tier="clear" radius={radius.full} interactive={!disabled} pressed={pressed} style={face}>
             <CaretDown size={16} color={theme.color("text-primary")} />
             <HoronText variant="label-md" numberOfLines={1}>
               {children}
@@ -192,7 +187,6 @@ export type VoiceInputProps = {
    * @default "solid"
    */
   surface?: ChatControlSurface;
-
 };
 
 /** One bar of the {@link VoiceInput} waveform: its Figma height and its stable key. */

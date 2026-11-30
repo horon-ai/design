@@ -5,6 +5,7 @@ import { type ReactNode, useRef } from "react";
 import { cn } from "../lib/cn";
 import type { ControlSize } from "../lib/size";
 import { useActiveIndicator } from "../hooks/use-active-indicator";
+import { useScrollEdges } from "../hooks/use-scroll-edges";
 import { LiquidGlass } from "./liquid-glass";
 
 /** `tab` keeps Paper's page-tab rung beside the three control sizes. */
@@ -135,6 +136,7 @@ export function SegmentedControl({
 }: SegmentedControlProps) {
   const track = useRef<HTMLDivElement>(null);
   const { rect, animate } = useActiveIndicator(track, "[data-pressed]");
+  const edges = useScrollEdges(track);
   return (
     <ToggleGroup
       ref={track}
@@ -146,10 +148,12 @@ export function SegmentedControl({
       className={cn(
         // Segments keep the padding their rung gives them; when the set is wider
         // than the container the track scrolls instead of spilling the pills.
-        "relative flex max-w-full min-w-0 items-center gap-0.5 rounded-full",
+        "scroll-tray relative flex max-w-full min-w-0 items-center gap-0.5 rounded-full",
         trackClass[size],
         surfaceClass[surface],
         "overflow-x-auto overflow-y-clip",
+        edges.start && "scroll-start",
+        edges.end && "scroll-end",
         className,
       )}
       aria-label={props["aria-label"]}

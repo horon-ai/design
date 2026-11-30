@@ -37,6 +37,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | 브랜드 글자 | `--color-text-brand` (`text-text-brand`) | 링크 밑줄, 브랜드 라벨, 포커스 링 |
 | 위험 | `--color-text-danger` (`text-text-danger`), `--color-bg-danger` (`bg-bg-danger`), `--color-border-danger` (`border-border-danger`) | 오류 문구, 위험 배너 |
 | 기본 테두리 | `--color-border-default` (`border-border-default`), `--color-border-strong` (`border-border-strong`) | 구분선, 입력 테두리 |
+| 컨트롤 경계 | `--color-border-control` (`border-border-control`) | 체크박스·라디오·스위치의 미선택 테두리 |
 | 포커스 | `--color-border-focus` (`border-border-focus`), `outline-text-brand` | 키보드 포커스 |
 | 상호작용 | `--color-interactive-primary` (`bg-interactive-primary`), `--color-interactive-primary-hover`, `--color-interactive-primary-pressed`, `--color-interactive-on-primary` (`text-interactive-on-primary`) | Primary 버튼 |
 | 상태 | `--color-status-live` (`bg-status-live`), `--color-accent-sky-500-18`, `--color-accent-red-500-14` | 라이브 점, 브랜드·위험 배지 바탕 |
@@ -46,6 +47,8 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | 코드 | `--color-syntax-key` (`text-syntax-key`), `--color-syntax-string`, `--color-syntax-number`, `--color-syntax-punctuation` | `CodePanel` 토큰 강조 |
 
 **대비.** 토큰 값으로 WCAG 대비를 계산했습니다. 라이트 모드에서 `text-primary`/`bg-default`는 17.77:1, `text-secondary`/`bg-default`는 6.22:1, `text-brand`/`bg-default`는 6.60:1, `text-danger`/`bg-danger`는 6.48:1입니다. 다크 모드에서 같은 조합은 18.73:1, 9.12:1, 12.03:1, 9.47:1입니다. 본문·보조 문구·링크는 모두 WCAG AA 본문 기준(4.5:1)을 넘습니다. 비활성 글자(`--color-text-disabled`)는 정보를 전달하지 않는 상태 표시에만 씁니다.
+
+**컨트롤 경계.** WCAG 1.4.11은 체크박스·라디오·스위치처럼 상태를 가진 컨트롤의 경계에 3:1을 요구합니다. `border-strong`(라이트 `#d3d4d6`)은 흰 바탕에서 1.48:1이라 이 기준에 못 미치므로, 채움색을 진하게 만드는 대신 경계 전용 토큰 `--color-border-control`(`#7e8082`)을 따로 둡니다. `bg-surface` 대비 라이트 3.96:1, 다크 4.48:1입니다. 구분선·입력 테두리는 `border-default`·`border-strong`을 그대로 씁니다.
 
 **금지.** hex·rgba 리터럴, `style={{ color }}`, 임의의 색 클래스(`bg-[#...]`)를 쓰지 않습니다. 색이 필요하면 토큰을 추가하고 `theme.css`를 다시 생성합니다.
 
@@ -67,7 +70,9 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `--radius-2xl` (`rounded-2xl`) | 16px | 스켈레톤 카드, 중간 표면 |
 | `--radius-full` (`rounded-full`) | 9999px | 버튼, 칩, 배지, 세그먼트, 아바타 |
 
-주의: `--radius-2xl`(16px)이 `--radius-xl`(20px)보다 작습니다. 이름 순서가 아니라 값으로 고릅니다. 카드·다이얼로그는 `rounded-xl`, 입력·메뉴 행은 `rounded-md`, 알약형 컨트롤은 `rounded-full`입니다.
+주의: `--radius-2xl`(16px)이 `--radius-xl`(20px)보다 작습니다. 이름 순서가 아니라 값으로 고릅니다. 카드·다이얼로그는 `rounded-xl`, 입력·사이드바 행은 `rounded-md`, 알약형 컨트롤은 `rounded-full`입니다.
+
+**동심 반경.** 둥근 상자 안에서 모서리에 붙는 자식은 안쪽 반경을 `바깥 반경 − 테두리 − 패딩`으로 계산합니다. 웹은 `rounded-inner` 유틸리티(`--radius-outer`와 `--radius-inset`를 호스트가 설정), Expo는 `innerRadius(outer, inset)`가 같은 값을 냅니다. 메뉴·셀렉트·콤보박스 행이 팝업 안쪽에 6px 들어가므로 20px 팝업에는 14px, 14px 팝업에는 8px를 씁니다. 계산값이 0 이하이면 자식은 각지게 두고, 자식이 모서리에 닿지 않으면 자기 반경을 그대로 유지합니다.
 
 ### 2.4 깊이와 그림자
 
@@ -154,6 +159,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 
 - **아이콘.** `@phosphor-icons/react`를 기본 세트로 쓰고, Horon 고유 표식은 `HoronIcon`(라인 팔콘 눈, `currentColor`, `size` prop)을 씁니다. 다른 아이콘 세트를 섞지 않습니다.
 - **워드마크.** `HoronWordmark`는 `currentColor` 벡터이고 기본 높이 11.5px입니다. 워드마크 자리에 글자로 "Horon"을 다시 조판하지 않습니다.
+- **외부 링크.** `target="_blank"`인 링크는 `ExternalLinkMark`를 붙입니다. Phosphor `ArrowUpRight` 14px 아이콘과 화면 읽기 전용 문구("새 창에서 열림" / "opens in a new window")를 함께 두어, 아이콘이 유일한 단서가 되지 않게 합니다.
 - **마스코트.** 둥근 매 한 캐릭터입니다. `assets/horon-mascot-*.png` 26컷, 1254×1254 RGBA 투명 배경. 팔레트는 `--color-mascot-ink`(#1c1a17), `--color-mascot-cream`(#fbf7f0), `--color-mascot-gold`(#e0921f)입니다. 문서 사이트는 `apps/site/public/mascots/*.webp`로 변환한 파일을 씁니다. 몸이 잉크색이라 밝은 바탕에만 두고, 다크 모드에서는 `--color-sky-100` 판(`dark:bg-sky-100`) 위에 둡니다.
 - **메타 이미지.** `og.png`(1200×630, Paper Cover 구성: 워드마크, 슬로건 세 줄, 하늘색 원 위의 main 컷), `icon.png`(256), `icon-512.png`, `apple-icon.png`(180), `favicon.ico`.
 - **라이선스.** Pretendard는 SIL Open Font License 1.1, Geist Mono는 SIL Open Font License 1.1입니다. 마스코트는 저장소가 소유한 브랜드 자산이며 `assets/README.md`에 제작 경위가 있습니다. 저장소 밖 사용 조건은 루트 `LICENSE`의 PolyForm Strict License 1.0.0이 정합니다. 비상업적 사용만 허용하고 수정·재배포·상업적 이용은 금지합니다. 아이콘 글리프는 `@phosphor-icons/core`(MIT, Copyright (c) 2023 Phosphor Icons)에서 생성하며 생성 파일 머리말에 그 고지를 둡니다.
@@ -187,6 +193,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `Tabs` | `TabsList`, `TabsTab`(icon/count), `TabsPanel` | 선택 표시는 `motion-indicator` |
 | `Menu` | `glass`, `solid`, `paper` | `MenuContent`, `MenuItem`, `MenuTrigger` |
 | `Card` | `glass`, `frost` + `interactive`, `selected` | 카드 전체가 링크·버튼이 될 수 있음 |
+| `Breadcrumb` | `surface` glass/solid, `separator`, `truncate`, `BreadcrumbSelect` | 현재 단계는 `aria-current="page"`, 구분자는 `aria-hidden` |
 | `Badge` | `neutral`, `brand`, `danger`, `solid` + `dot` | 22px 알약 |
 | `Banner` | `info`, `danger` + `action` | regular glass, `role="status"`/`alert` |
 | `Toast` | `neutral`, `success`, `danger` | `Toaster` + `useToast` |
@@ -208,14 +215,16 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | hover | 버튼, 링크, 행, 메뉴 항목, 입력 | `motion-colors`, overlay 또는 hover 토큰 |
 | pressed/active | 버튼, 칩, 세그먼트, 탭 | `motion-press`, `bg-interactive-primary-pressed`, `data-pressed` |
 | focus-visible | 모든 포커스 가능 요소 | 2px 실선 링과 2px 오프셋, `outline-text-brand` |
-| disabled | 버튼, 입력, 선택 컨트롤 | `data-disabled:opacity-40`, `cursor-not-allowed` |
-| selected/current | 칩, 탭, 세그먼트, 사이드바, 카드 | `data-pressed`, `data-active`, `aria-current="page"`, `data-selected` |
+| disabled | 버튼, 입력, 선택 컨트롤 | `data-disabled:opacity-40`, `cursor-not-allowed`; 사유는 툴팁과 화면 문장으로 함께 알림 |
+| selected/current | 칩, 탭, 세그먼트, 사이드바, 카드 | `data-pressed`, `data-active`, `aria-current="page"`, `data-selected`; 사이드바 현재 행은 6% 잉크 배경에 2px 고대비 막대(`text-primary`)를 왼쪽에 겹쳐 저시력 사용자도 위치를 찾게 함 |
 | invalid/error | 입력, 필드 | `data-invalid`, `border-border-danger`, `aria-invalid` |
 | loading | 데이터 표시, 제출 버튼 | `Skeleton`, `Spinner`, 버튼 비활성 |
 | empty | 목록, 검색 결과, 데모 없음 | `EmptyState` + 마스코트 |
 | success | 토스트, 배너 성공 메시지 | `Toast` `success`, `Banner`는 info/danger만 |
 
 `Card`처럼 비상호작용인 표면에는 focus 상태를 억지로 만들지 않습니다. `Button`에 success 변형은 없고, 성공 피드백은 `Toast`가 맡습니다.
+
+**hover 전용 동작.** 파괴적이거나 닫는 동작(삭제, 닫기, 해제)은 hover로만 드러내지 않습니다. 포인터가 그 자리에 들어오는 순간 눌려 사고가 나기 때문입니다. 이런 동작은 항상 보이게 두고 라벨 자리를 `min-width`로 확보합니다. hover에 숨겨도 되는 것은 메뉴를 여는 버튼처럼 파괴적이지 않고 눌러도 메뉴나 대화상자가 열릴 뿐인 동작입니다.
 
 ### 4.5 문서 사이트 매핑
 
@@ -251,7 +260,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `lg`–`xl` (1024–1279) | 동일 | 240px 고정, sticky | 숨김 | 남은 폭, 최대 900px |
 | `≥ xl` (1280+) | 동일 | 240px 고정, sticky | 200px 고정, sticky | 남은 폭, 최대 900px |
 
-- **모바일 우선.** 320px에서 가로 스크롤이 생기지 않아야 합니다. 표와 `CodePanel`은 자체적으로 가로 스크롤하고 페이지를 밀지 않습니다.
+- **모바일 우선.** 320px에서 가로 스크롤이 생기지 않아야 합니다. 표와 `CodePanel`은 자체적으로 가로 스크롤하고 페이지를 밀지 않습니다. 넘치는 가로 트레이(Tabs·SegmentedControl·FilterBar·TabBar)는 숨은 쪽 가장자리를 1.5rem 페이드하고(`scroll-tray`), `scroll-padding-inline: 1rem`으로 키보드 포커스가 페이드 아래에 숨지 않게 합니다.
 - **터치.** `pointer: coarse`에서 모든 인터랙티브 컨트롤은 최소 44×44px 도달 영역을 갖습니다. 글자가 있는 컨트롤(탭, 칩, 메뉴 항목, 입력, 선택, 알약 버튼, 사이드바 행)은 `pointer-coarse:h-11`처럼 실제 높이가 오릅니다. 그리기 크기가 고정된 컨트롤(스위치 트랙, 체크박스 상자, 라디오 원, 달력 화살표, 칩 삭제 버튼)은 `touch-slop` 클래스가 의사 요소로 도달 영역만 넓히고, `::after`를 이미 쓰는 요소에는 쓰지 않습니다. 달력 날짜 칸처럼 7열이 좁은 카드에 갇히는 곳은 높이 44px를 지키고 폭은 그리드가 허용하는 만큼만 씁니다. 마우스 밀도(`pointer: fine`)는 세 단계(32/40/48px) 그대로입니다. Expo 포트는 의사 요소와 미디어 쿼리가 없으므로 `touch` rung으로 같은 기준을 지키며, 판단 기준은 동일합니다.
 - **200% 확대.** 320px 폭 기준 200% 확대에서도 읽기 순서(제목 → 리드 → 본문 → 목차)가 유지되고, 고정 헤더가 본문을 가리지 않아야 합니다.
 - **키보드.** 헤더 → 사이드바 → 본문 → 목차 순서로 포커스가 이동하고, 모든 포커스에 2px 브랜드 링이 보입니다.

@@ -16,8 +16,8 @@ export const doc: ComponentDoc = {
         name: "Track",
         slot: "Root",
         description: {
-          ko: "손잡이가 움직이는 둥근 트랙입니다. 꺼져 있으면 border-strong, 켜져 있으면 브랜드 색입니다.",
-          en: "The rounded track the thumb travels along: border-strong when off, the brand color when on.",
+          ko: "손잡이가 움직이는 둥근 트랙입니다. 꺼져 있으면 border-control, 켜져 있으면 브랜드 색입니다.",
+          en: "The rounded track the thumb travels along: border-control when off, the brand color when on.",
         },
       },
       {

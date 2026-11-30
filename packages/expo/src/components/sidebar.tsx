@@ -444,6 +444,20 @@ export function SidebarItem({
             },
           ]}
         >
+          {current ? (
+            <View
+              pointerEvents="none"
+              style={{
+                position: "absolute",
+                left: 2,
+                top: 6,
+                bottom: 6,
+                width: 2,
+                borderRadius: 1,
+                backgroundColor: theme.color("text-primary"),
+              }}
+            />
+          ) : null}
           {icon ? (
             <View style={styles.iconSlot} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               {icon}
@@ -856,6 +870,20 @@ export function SidebarProject({
           },
         ]}
       >
+        {current ? (
+          <View
+            pointerEvents="none"
+            style={{
+              position: "absolute",
+              left: 2,
+              top: 6,
+              bottom: 6,
+              width: 2,
+              borderRadius: 1,
+              backgroundColor: theme.color("text-primary"),
+            }}
+          />
+        ) : null}
         <HoronPressable
           role="button"
           accessibilityState={{ selected: current, expanded: isOpen }}

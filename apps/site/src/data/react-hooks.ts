@@ -482,4 +482,57 @@ function Reveal({ children }: { children: ReactNode }) {
 }`,
     exampleFile: "reveal.tsx",
   },
+  {
+    slug: "use-scroll-edges",
+    name: "useScrollEdges",
+    summary: {
+      ko: "가로로 스크롤되는 트레이의 양 끝에 숨은 내용이 있는지 알려 줍니다.",
+      en: "Report whether a horizontally scrolling tray hides content past either end.",
+    },
+    signature: `export type ScrollEdges = {
+  start: boolean;
+  end: boolean;
+};
+
+export function useScrollEdges(ref: RefObject<HTMLElement | null>): ScrollEdges`,
+    params: [
+      {
+        name: "ref",
+        type: "RefObject<HTMLElement | null>",
+        description: {
+          ko: "overflow-x가 auto인 스크롤 요소의 ref입니다.",
+          en: "Ref to the element that owns overflow-x: auto.",
+        },
+      },
+    ],
+    returns: {
+      ko: "start와 end 두 플래그를 돌려줍니다. 내용이 다 들어가면 둘 다 false입니다.",
+      en: "The start and end flags; both false when the content fits.",
+    },
+    notes: [
+      {
+        ko: "마운트할 때, 스크롤할 때, 크기가 바뀔 때 다시 잽니다. 값이 같으면 상태를 갱신하지 않습니다.",
+        en: "Measures on mount, on scroll and on resize, and skips the state update when the flags did not change.",
+      },
+      {
+        ko: "globals.css의 scroll-tray 유틸리티가 이 플래그를 가장자리 마스크로 바꾸고, scroll-padding-inline으로 키보드 포커스가 페이드 아래에 숨지 않게 합니다.",
+        en: "The scroll-tray utility in globals.css turns the flags into an edge mask and keeps scroll-padding-inline clear of it for keyboard focus.",
+      },
+    ],
+    example: `import { useRef } from "react";
+
+import { cn, useScrollEdges } from "@horon-ai/react";
+
+function Tray() {
+  const track = useRef<HTMLDivElement>(null);
+  const edges = useScrollEdges(track);
+  return (
+    <div
+      ref={track}
+      className={cn("scroll-tray overflow-x-auto", edges.start && "scroll-start", edges.end && "scroll-end")}
+    />
+  );
+}`,
+    exampleFile: "use-scroll-edges.tsx",
+  },
 ];

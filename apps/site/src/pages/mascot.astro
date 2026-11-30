@@ -3,6 +3,8 @@ import { Button, HoronWordmark } from "@horon-ai/react";
 import { Fragment } from "react";
 
 import T from "@/components/i18n/T.astro";
+import { ExternalLinkMark } from "@/components/i18n/ExternalLinkMark";
+import { shellMessages } from "@/components/shell/messages";
 import {
   coreMascots,
   mascotImageUrl,
@@ -134,6 +136,7 @@ const rules = [m.rule1, m.rule2, m.rule3, m.rule4, m.rule5];
                 </span>
                 <Button variant="link" href={mascotSourceUrl(mascot.slug)} target="_blank" rel="noreferrer">
                   <T m={m.download} />
+                  <ExternalLinkMark label={shellMessages.newWindow} />
                 </Button>
               </figcaption>
             </figure>

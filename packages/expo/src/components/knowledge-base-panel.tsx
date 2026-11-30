@@ -6,6 +6,7 @@ import { radius, spacing } from "@horon-ai/tokens";
 import { useMediaQuery } from "../hooks/use-media-query";
 import { HoronPressable } from "../lib/press";
 import { pickFiles, type FileDropFile } from "../lib/pick-files";
+import { pillInsets } from "../lib/pill";
 import { TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
 import { useHoronTheme } from "../provider";
@@ -117,6 +118,13 @@ export function KnowledgeBasePanel({
   const selectedId = value ?? inner;
   const wide = useMediaQuery("(min-width: 640px)");
   const chrome = theme.touch ? TOUCH_TARGET : 30;
+  // A 14pt plus opens Add source and a 12pt caret closes it.
+  const addSourceInsets = pillInsets({
+    height: chrome,
+    paddingX: spacing["3"],
+    start: 14,
+    end: 12,
+  });
 
   const select = (id: string) => {
     setInner(id);
@@ -174,6 +182,7 @@ export function KnowledgeBasePanel({
           onPress={onAddSource}
           style={({ pressed }) => [
             styles.addSource,
+            addSourceInsets,
             { height: chrome, backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6") },
           ]}
         >
@@ -256,11 +265,7 @@ export function KnowledgeBasePanel({
         >
           <UploadSimple size={18} color={theme.color("text-secondary")} />
           <View style={styles.dropCopy}>
-            {isText(dropTitle) ? (
-              <HoronText variant="label-md">{dropTitle}</HoronText>
-            ) : (
-              dropTitle
-            )}
+            {isText(dropTitle) ? <HoronText variant="label-md">{dropTitle}</HoronText> : dropTitle}
             {isText(dropHint) ? (
               <HoronText variant="caption" tone="text-secondary">
                 {dropHint}
@@ -298,13 +303,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
   },
   addSource: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1.5"],
     borderRadius: radius.full,
-    paddingLeft: spacing["3"],
-    paddingRight: spacing["2.5"],
   },
   tabRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing["2"] },
   tabLabel: { flexDirection: "row", alignItems: "center", gap: spacing["1.5"] },

@@ -166,7 +166,7 @@ export function Switch({
                       : "interactive-secondary-hover"
                     : isChecked
                       ? "interactive-primary"
-                      : "border-strong",
+                      : "border-control",
                 ),
               },
             ]}

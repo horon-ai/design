@@ -110,7 +110,7 @@ const multiFieldClass: Record<ComboboxSize, string> = {
 
 /** The popup follows the field's surface (a segment takes its group's): glass is the veil, every solid kind is solid. */
 const popupClass =
-  "relative max-h-80 min-w-(--anchor-width) max-w-[calc(100vw-2rem)] motion-popup overflow-clip rounded-xl p-1.5 outline-none";
+  "relative max-h-80 min-w-(--anchor-width) max-w-[calc(100vw-2rem)] motion-popup overflow-clip rounded-xl p-1.5 outline-none [--radius-outer:var(--radius-xl)] [--radius-inset:calc(var(--spacing)*1.5)]";
 const popupSurfaceClass = (surface: InputSurface) =>
   surface === "glass" ? "veil-overlay" : "border border-border-default bg-bg-surface shadow-popover";
 
@@ -207,7 +207,7 @@ export function Combobox(props: ComboboxProps) {
                 value={item}
                 disabled={item.disabled}
                 className={cn(
-                  "flex shrink-0 cursor-pointer items-center rounded-md text-text-primary motion-colors outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-40 data-highlighted:bg-overlay-ink-6 data-selected:bg-overlay-ink-6",
+                  "flex shrink-0 cursor-pointer items-center rounded-inner text-text-primary motion-colors outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-40 data-highlighted:bg-overlay-ink-6 data-selected:bg-overlay-ink-6",
                   itemClass[size],
                 )}
               >

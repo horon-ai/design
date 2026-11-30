@@ -6,6 +6,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 import { useHoronTheme, type ColorToken } from "../provider";
 import { duration, easing } from "../lib/motion";
 import { FIELD_MAX_FONT_SCALE, useFieldText } from "../lib/field-text";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -83,7 +84,6 @@ export type ResearchRunPanelProps = Omit<ViewProps, "title"> & {
   followUpPlaceholder?: string;
   /** Fires with the raw input value on submit; the field is cleared afterwards. */
   onFollowUp?: (value: string) => void;
-
 };
 
 /** The 1.5pt rail the query rows hang from, as a token colour. */
@@ -121,11 +121,7 @@ function QueryRow({ query, index }: { query: ResearchQuery; index: number }) {
         },
       ]}
     >
-      {searching ? (
-        <Spinner size={14} />
-      ) : (
-        <Check size={14} color={theme.color("text-secondary")} />
-      )}
+      {searching ? <Spinner size={14} /> : <Check size={14} color={theme.color("text-secondary")} />}
       <HoronText
         variant="body-sm"
         tone={searching ? "text-secondary" : "text-primary"}
@@ -174,9 +170,7 @@ function BlinkingCaret() {
   }, [blink, theme.reducedMotion]);
 
   return (
-    <Animated.View
-      style={[styles.caretBar, { opacity: blink, backgroundColor: theme.color("interactive-primary") }]}
-    />
+    <Animated.View style={[styles.caretBar, { opacity: blink, backgroundColor: theme.color("interactive-primary") }]} />
   );
 }
 
@@ -228,6 +222,24 @@ export function ResearchRunPanel({
   ...props
 }: ResearchRunPanelProps) {
   const theme = useHoronTheme();
+  // New research ends with a 14pt plus; the sources pill leads with the 28pt avatar stack and, when
+  // actionable, ends with a 12pt caret. Each has a touch form and a plain 30/36pt form.
+  const newButtonInsets = pillInsets({
+    height: theme.touch ? TOUCH_TARGET : 30,
+    paddingX: spacing["3.5"],
+    end: 14,
+  });
+  const sourcesInsets = pillInsets({
+    height: theme.touch ? TOUCH_TARGET : 36,
+    paddingX: spacing["3"],
+    start: 28,
+    end: onOpenSources ? 12 : undefined,
+  });
+  const sourcesFlatInsets = pillInsets({
+    height: 36,
+    paddingX: spacing["3"],
+    start: 28,
+  });
   const fieldText = useFieldText("body-sm");
   const [draft, setDraft] = useState("");
   const [focused, setFocused] = useState(false);
@@ -293,10 +305,7 @@ export function ResearchRunPanel({
   return (
     <View
       {...props}
-      style={[
-        styles.panel,
-        { borderColor: theme.color("border-default"), backgroundColor: theme.color("bg-surface") },
-      ]}
+      style={[styles.panel, { borderColor: theme.color("border-default"), backgroundColor: theme.color("bg-surface") }]}
     >
       <View style={styles.header}>
         <MagnifyingGlass size={16} color={theme.color("text-primary")} />
@@ -309,6 +318,7 @@ export function ResearchRunPanel({
           onPress={onNewResearch}
           style={({ pressed }) => [
             styles.newButton,
+            newButtonInsets,
             theme.touch && { height: TOUCH_TARGET },
             {
               backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6"),
@@ -359,6 +369,7 @@ export function ResearchRunPanel({
                 onPress={onOpenSources}
                 style={({ pressed }) => [
                   styles.sources,
+                  sourcesInsets,
                   theme.touch && { height: TOUCH_TARGET },
                   { backgroundColor: theme.color(pressed ? "overlay-ink-8" : "overlay-ink-5") },
                 ]}
@@ -370,7 +381,7 @@ export function ResearchRunPanel({
                 <CaretDown size={12} color={theme.color("text-secondary")} />
               </HoronPressable>
             ) : (
-              <View style={[styles.sources, { backgroundColor: theme.color("overlay-ink-5") }]}>
+              <View style={[styles.sources, sourcesFlatInsets, { backgroundColor: theme.color("overlay-ink-5") }]}>
                 {avatars}
                 <HoronText variant="label-md" style={styles.sourcesLabel}>
                   {sourcesLabel}
@@ -381,12 +392,7 @@ export function ResearchRunPanel({
         )}
       </View>
       <View style={styles.composer}>
-        <View
-          style={[
-            styles.followUp,
-            { backgroundColor: theme.color(focused ? "overlay-ink-8" : "overlay-ink-5") },
-          ]}
-        >
+        <View style={[styles.followUp, { backgroundColor: theme.color(focused ? "overlay-ink-8" : "overlay-ink-5") }]}>
           <TextInput
             value={draft}
             onChangeText={setDraft}
@@ -451,14 +457,12 @@ const styles = StyleSheet.create({
   },
   title: { flex: 1, minWidth: 0 },
   newButton: {
+    gap: spacing["1.5"],
     height: 30,
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1.5"],
     borderRadius: radius.full,
-    paddingLeft: spacing["3.5"],
-    paddingRight: spacing["3"],
   },
   divider: { height: 1 },
   body: {
@@ -500,14 +504,12 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   sources: {
+    gap: spacing["2"],
     height: 36,
     alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["2"],
     borderRadius: radius.full,
-    paddingLeft: spacing["1"],
-    paddingRight: spacing["3"],
   },
   sourcesLabel: { fontVariant: ["tabular-nums"] },
   composer: {

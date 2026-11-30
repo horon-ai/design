@@ -14,6 +14,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { ACTIVE_ICON_WEIGHT } from "../lib/icon";
 import { duration, easing } from "../lib/motion";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { DISABLED_OPACITY, TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -159,7 +160,10 @@ function Divider({ vertical }: { vertical?: boolean }) {
   return (
     <View
       role="separator"
-      style={[vertical ? styles.dividerVertical : styles.dividerHorizontal, { backgroundColor: theme.color("overlay-ink-8") }]}
+      style={[
+        vertical ? styles.dividerVertical : styles.dividerHorizontal,
+        { backgroundColor: theme.color("overlay-ink-8") },
+      ]}
     />
   );
 }
@@ -253,15 +257,15 @@ export function DocumentExtractPanel({
   const [width, setWidth] = useState(0);
   const split = width >= SPLIT_AT;
   const chrome = theme.touch ? TOUCH_TARGET : 30;
+  // A 14pt scan mark opens the Extract button and the label closes it.
+  const extractInsets = pillInsets({ height: chrome, paddingX: spacing["3"], start: 14 });
   // React grows the zoom buttons to the 44pt touch target on coarse pointers and lets the track follow.
   const step = theme.touch ? TOUCH_TARGET : 24;
   const zoomHeight = step + 6;
 
   const flat = useMemo(() => groups.flatMap((group) => group.fields), [groups]);
   const total = flat.length;
-  const toCheck = flat.filter(
-    (field) => !isTable(field) && field.status === "check" && !resolved.has(field.id),
-  ).length;
+  const toCheck = flat.filter((field) => !isTable(field) && field.status === "check" && !resolved.has(field.id)).length;
   const filled = total - toCheck;
 
   const json = useMemo(() => {
@@ -293,11 +297,7 @@ export function DocumentExtractPanel({
               <FilePdf size={16} color={theme.color("text-danger")} />
             </View>
             {onOpenFile ? (
-              <HoronPressable
-                role="button"
-                onPress={onOpenFile}
-                style={styles.fileButton}
-              >
+              <HoronPressable role="button" onPress={onOpenFile} style={styles.fileButton}>
                 <HoronText variant="label-md" numberOfLines={1} style={styles.fileName}>
                   {fileName}
                 </HoronText>
@@ -403,6 +403,7 @@ export function DocumentExtractPanel({
               }}
               style={({ pressed }) => [
                 styles.extract,
+                extractInsets,
                 {
                   height: chrome,
                   backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6"),
@@ -497,9 +498,7 @@ export function DocumentExtractPanel({
                             role="button"
                             disabled={!needsCheck}
                             aria-label={needsCheck ? `Confirm ${field.label}` : undefined}
-                            onPress={() =>
-                              setResolved((previous) => new Set(previous).add(field.id))
-                            }
+                            onPress={() => setResolved((previous) => new Set(previous).add(field.id))}
                             style={[
                               styles.value,
                               {
@@ -567,7 +566,10 @@ export function DocumentExtractPanel({
             return (
               <View
                 key={field.id}
-                style={[styles.footerDot, { backgroundColor: unresolved ? primitives["red-500"] : primitives["sky-500"] }]}
+                style={[
+                  styles.footerDot,
+                  { backgroundColor: unresolved ? primitives["red-500"] : primitives["sky-500"] },
+                ]}
               />
             );
           })}
@@ -676,14 +678,12 @@ const styles = StyleSheet.create({
     paddingRight: spacing["3.5"],
   },
   extract: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: spacing["1.5"],
     borderRadius: radius.full,
-    paddingLeft: spacing["3.5"],
-    paddingRight: spacing["3"],
   },
   viewport: {
     minHeight: 480,

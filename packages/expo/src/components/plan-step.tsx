@@ -6,6 +6,7 @@ import { radius, spacing } from "@horon-ai/tokens";
 import { useHoronTheme, type ColorToken } from "../provider";
 import { HoronPressable } from "../lib/press";
 import { duration, easing } from "../lib/motion";
+import { pillInsets } from "../lib/pill";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
 import { Spinner } from "./spinner";
@@ -139,6 +140,12 @@ export function PlanStep({
   const theme = useHoronTheme();
   const paint = marker[status];
   const failed = status === "failed";
+  // A 14pt clockwise arrow opens Retry from here and the label closes it.
+  const retryInsets = pillInsets({
+    height: theme.touch ? TOUCH_TARGET : 30,
+    paddingX: spacing["3"],
+    start: 14,
+  });
 
   return (
     <View style={[styles.row, style]}>
@@ -245,6 +252,7 @@ export function PlanStep({
                 onPress={onRetry}
                 style={({ pressed }) => [
                   styles.retry,
+                  retryInsets,
                   {
                     backgroundColor: theme.color(pressed ? "overlay-ink-10" : "overlay-ink-6"),
                     minHeight: theme.touch ? TOUCH_TARGET : 30,
@@ -290,12 +298,11 @@ const styles = StyleSheet.create({
   tool: { borderRadius: radius.xs, paddingHorizontal: spacing["2"], paddingVertical: 2 },
   error: { marginTop: spacing["1.5"], flexDirection: "column", gap: spacing["1.5"] },
   retry: {
+    gap: spacing["1.5"],
     width: "auto",
     alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing["1.5"],
     borderRadius: radius.full,
-    paddingHorizontal: spacing["3"],
   },
 });

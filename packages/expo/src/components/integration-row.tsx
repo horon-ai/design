@@ -5,6 +5,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { GlassSurface } from "../lib/glass-surface";
 import { useIconContext } from "../lib/icon";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -110,6 +111,12 @@ export function IntegrationRow({
   const [width, setWidth] = useState(0);
   // React wraps the action at this width; React Native cannot rely on Yoga wrapping, so stack it.
   const stacked = width > 0 && width < STACK_AT;
+  // Only the not-connected button leads with the 14pt plug; Reconnect is the label alone.
+  const buttonInsets = pillInsets({
+    height: theme.touch ? TOUCH_TARGET : 30,
+    paddingX: spacing["3"],
+    start: status === "not-connected" ? 14 : undefined,
+  });
 
   const content = (
     <>
@@ -118,26 +125,26 @@ export function IntegrationRow({
           <IconContext.Provider value={glyphContext}>{icon}</IconContext.Provider>
         </View>
         <View style={styles.identity}>
-        {isText(name) ? (
-          <HoronText variant="label-md" numberOfLines={1}>
-            {name}
-          </HoronText>
-        ) : (
-          name
-        )}
-        {detail ? (
-          isText(detail) ? (
-            <HoronText
-              variant="caption"
-              tone={status === "reconnect" ? "text-danger" : "text-secondary"}
-              numberOfLines={1}
-            >
-              {detail}
+          {isText(name) ? (
+            <HoronText variant="label-md" numberOfLines={1}>
+              {name}
             </HoronText>
           ) : (
-            detail
-          )
-        ) : null}
+            name
+          )}
+          {detail ? (
+            isText(detail) ? (
+              <HoronText
+                variant="caption"
+                tone={status === "reconnect" ? "text-danger" : "text-secondary"}
+                numberOfLines={1}
+              >
+                {detail}
+              </HoronText>
+            ) : (
+              detail
+            )
+          ) : null}
         </View>
       </View>
       {status === "connected" ? (
@@ -160,6 +167,7 @@ export function IntegrationRow({
           onPress={onAction}
           style={({ pressed }) => [
             styles.button,
+            buttonInsets,
             stacked ? styles.actionStacked : styles.actionInline,
             {
               height: theme.touch ? TOUCH_TARGET : 30,
@@ -265,13 +273,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing["3"],
   },
   button: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: spacing["1.5"],
     borderRadius: radius.full,
-    paddingHorizontal: spacing["3"],
   },
   dot: { width: 6, height: 6, borderRadius: radius.full },
   actionInline: { marginLeft: "auto" },
