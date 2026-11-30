@@ -4,6 +4,8 @@
  * notes a caller has to preserve, and the keyboard table.
  */
 import T from "@/components/i18n/T.astro";
+import { ExternalLinkMark } from "@/components/i18n/ExternalLinkMark";
+import { shellMessages } from "@/components/shell/messages";
 import { componentPageMessages as m } from "@/i18n/messages/components-page";
 import type { ComponentDoc } from "@/lib/component-docs";
 
@@ -24,6 +26,7 @@ const { pattern, notes, keyboard } = doc.accessibility;
           <T m={m.patternPrefix} />
           <a href={pattern.href} target="_blank" rel="noreferrer">
             {pattern.label}
+            <ExternalLinkMark label={shellMessages.newWindow} />
           </a>
         </p>
       )

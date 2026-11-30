@@ -89,4 +89,8 @@ export const shellMessages = defineMessages({
     ko: "라이선스",
     en: "License",
   },
+  newWindow: {
+    ko: "새 창에서 열림",
+    en: "opens in a new window",
+  },
 });

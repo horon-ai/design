@@ -6,6 +6,8 @@ import { siteHref } from "@/lib/urls";
 import { pick } from "@/i18n";
 import { useLocale } from "@/i18n/react";
 
+import { ExternalLinkMark } from "../i18n/ExternalLinkMark";
+
 import { LocaleMenuItems, LocaleSwitch } from "./LocaleSwitch";
 import { shellMessages as m } from "./messages";
 import { SearchPalette } from "./SearchPalette";
@@ -60,6 +62,7 @@ function MobileMenu({ pathname }: SiteHeaderBarProps) {
         {externalLinks.map((link) => (
           <MenuItem key={link.href} render={<a href={link.href} target="_blank" rel="noreferrer" />}>
             {pick(link.label, locale)}
+            <ExternalLinkMark label={m.newWindow} />
           </MenuItem>
         ))}
         <MenuSeparator />
