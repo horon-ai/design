@@ -257,7 +257,7 @@ export function ToolCall({
                 <button
                   type="button"
                   onClick={onRetry}
-                  className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full border border-border-default bg-bg-surface px-2.5 text-label-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand"
+                  className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full border border-border-default bg-bg-surface text-label-sm text-text-primary pill-mark-s pill-text-e [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.625rem] [--pill-mark:0.875rem] [--pill-border:1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand"
                 >
                   <ArrowClockwise aria-hidden className="size-3.5" />
                   Retry

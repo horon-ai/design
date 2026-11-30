@@ -62,7 +62,12 @@ export function ComposerChip({ leading, tileClassName, className, children, ...p
     <button
       type="button"
       className={cn(
-        "flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-5 pr-2.5 pl-2 text-label-sm text-text-primary focus-visible:outline-2 focus-visible:outline-text-brand",
+        "flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-5 text-label-sm text-text-primary [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.625rem] pill-text-e focus-visible:outline-2 focus-visible:outline-text-brand",
+        leading === undefined
+          ? "pill-text-s"
+          : typeof leading === "string"
+            ? "pill-mark-s [--pill-mark:1rem]"
+            : "pill-mark-s [--pill-mark:0.875rem]",
         className,
       )}
       {...props}

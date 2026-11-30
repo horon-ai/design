@@ -166,7 +166,7 @@ export function ResearchRunPanel({
         <button
           type="button"
           onClick={onNewResearch}
-          className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 pr-3 pl-3.5 text-label-sm text-text-primary hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
+          className="flex h-7.5 pointer-coarse:h-11 shrink-0 motion-press cursor-pointer items-center gap-1.5 rounded-full bg-overlay-ink-6 text-label-sm text-text-primary pill-text-s pill-mark-e [--pill-h:1.875rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.875rem] [--pill-mark:0.875rem] hover:bg-overlay-ink-10 focus-visible:outline-2 focus-visible:outline-text-brand"
         >
           {newLabel}
           <Plus aria-hidden className="size-3.5" />
@@ -251,14 +251,14 @@ export function ResearchRunPanel({
               <button
                 type="button"
                 onClick={onOpenSources}
-                className="flex h-9 pointer-coarse:h-11 w-fit motion-press cursor-pointer items-center gap-2 rounded-full bg-overlay-ink-5 pr-3 pl-1 hover:bg-overlay-ink-8 focus-visible:outline-2 focus-visible:outline-text-brand"
+                className="flex h-9 pointer-coarse:h-11 w-fit motion-press cursor-pointer items-center gap-2 rounded-full bg-overlay-ink-5 pill-mark-s pill-mark-e [--pill-h:2.25rem] pointer-coarse:[--pill-h:2.75rem] [--pill-mark-start:1.75rem] [--pill-mark-end:0.75rem] hover:bg-overlay-ink-8 focus-visible:outline-2 focus-visible:outline-text-brand"
               >
                 {avatarStack}
                 <span className="text-label-md text-text-primary tabular-nums">{sourcesLabel}</span>
                 <CaretDown aria-hidden className="size-3 text-text-secondary" />
               </button>
             ) : (
-              <div className="flex h-9 w-fit items-center gap-2 rounded-full bg-overlay-ink-5 pr-3 pl-1">
+              <div className="flex h-9 w-fit items-center gap-2 rounded-full bg-overlay-ink-5 pill-mark-s pill-text-e [--pill-h:2.25rem] [--pill-mark:1.75rem]">
                 {avatarStack}
                 <span className="text-label-md text-text-primary tabular-nums">{sourcesLabel}</span>
               </div>

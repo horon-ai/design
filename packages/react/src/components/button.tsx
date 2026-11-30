@@ -55,9 +55,9 @@ type ButtonAnchorProps = Pick<ComponentProps<"a">, "href" | "target" | "rel" | "
 export type ButtonProps = ButtonCommonProps & ButtonAnchorProps & Omit<ComponentProps<typeof BaseButton>, "className">;
 
 const sizeClass: Record<ButtonSize, string> = {
-  sm: "h-8 gap-1.5 px-3 text-label-md [&_svg]:size-4",
-  md: "h-10 gap-2 px-4 text-label-lg [&_svg]:size-4",
-  lg: "h-12 gap-2 px-5 text-label-lg [&_svg]:size-5",
+  sm: "h-8 gap-1.5 text-label-md [&_svg]:size-4 [--pill-h:2rem] [--pill-px:0.75rem] [--pill-mark:1rem] pill-x",
+  md: "h-10 gap-2 text-label-lg [&_svg]:size-4 [--pill-h:2.5rem] [--pill-px:1rem] [--pill-mark:1rem] pill-x",
+  lg: "h-12 gap-2 text-label-lg [&_svg]:size-5 [--pill-h:3rem] [--pill-px:1.25rem] [--pill-mark:1.25rem] pill-x",
 };
 
 const variantClass: Record<ButtonVariant, string> = {
@@ -66,7 +66,7 @@ const variantClass: Record<ButtonVariant, string> = {
   glass:
     "bg-glass-clear text-text-primary hover:not-data-disabled:bg-glass-clear-hover active:not-data-disabled:bg-glass-clear-pressed",
   solid:
-    "border border-border-default bg-bg-surface text-text-primary hover:not-data-disabled:bg-bg-subtle active:not-data-disabled:bg-interactive-secondary-hover",
+    "[--pill-border:1px] border border-border-default bg-bg-surface text-text-primary hover:not-data-disabled:bg-bg-subtle active:not-data-disabled:bg-interactive-secondary-hover",
   danger:
     "bg-interactive-danger text-interactive-on-danger hover:not-data-disabled:bg-interactive-danger-hover active:not-data-disabled:bg-interactive-danger",
   link: "h-auto gap-1.5 rounded-sm px-1 text-label-sm text-text-secondary motion-colors pointer-coarse:min-h-11 pointer-coarse:items-center hover:not-data-disabled:text-text-primary aria-[current=page]:text-text-primary aria-[current=true]:text-text-primary [&_svg]:size-3.5",
@@ -112,6 +112,8 @@ export function Button({
     variant === "link" ? "" : "motion-press rounded-full",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand data-disabled:cursor-not-allowed data-disabled:opacity-40",
     variant !== "link" && sizeClass[size],
+    // The leading icon sits on the round start end, so its centre lands on the end's centre.
+    variant !== "link" && icon !== undefined && "pill-mark-s",
     // Paper's small buttons are 32px tall. Paint the 44px reach without moving the control;
     // the reach is an invisible box, so it never needs clipping.
     variant !== "link" &&

@@ -96,9 +96,9 @@ const itemClass: Record<ComboboxSize, string> = {
 };
 
 const chipClass: Record<ComboboxSize, string> = {
-  sm: "h-5 gap-0.5 pr-0.5 pl-1.5 text-label-sm [&_svg]:size-3",
-  md: "h-6 gap-1 pr-1 pl-2 text-label-sm [&_svg]:size-3.5",
-  lg: "h-7 gap-1 pr-1 pl-2.5 text-label-md [&_svg]:size-4",
+  sm: "h-5 gap-0.5 text-label-sm [&_svg]:size-3 [--pill-h:1.25rem] [--pill-px:0.375rem] [--pill-mark:1rem] pill-text-s pill-mark-e",
+  md: "h-6 gap-1 text-label-sm [&_svg]:size-3.5 [--pill-h:1.5rem] [--pill-px:0.5rem] [--pill-mark:1.125rem] pill-text-s pill-mark-e",
+  lg: "h-7 gap-1 text-label-md [&_svg]:size-4 [--pill-h:1.75rem] [--pill-px:0.625rem] [--pill-mark:1.25rem] pill-text-s pill-mark-e",
 };
 
 /** Multiple chips wrap, so the field grows from its rung height instead of fixing it. */

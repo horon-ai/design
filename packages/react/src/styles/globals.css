@@ -399,6 +399,40 @@
   text-box: trim-both cap alphabetic;
 }
 
+/* Optical pill insets: the web half of `@horon-ai/expo`'s `lib/pill.ts`, so app and web pills match
+ * (DESIGN.md 2.2). A pill's radius is half its painted height, so a round end shaves a mean
+ * `radius * (1 - π/4)` off the corner a square box would have and equal padding reads lopsided.
+ * The host sets `--pill-h` (painted height), `--pill-px` (the symmetric padding the rung starts from),
+ * `--pill-border` (a border drawn inside the height, default 0) and, for a mark end, `--pill-mark`
+ * (mark size), with `--pill-mark-start`/`--pill-mark-end` overriding one side.
+ * - Text end: `--pill-px` + `--pill-h` * 0.1073009183 (= H/2 * (1 - π/4)) - `--pill-border`.
+ * - Mark end: (`--pill-h` - mark) / 2 - `--pill-border`, so the mark's centre sits on the end's centre.
+ * Only the two ends move; the gap between a mark and its label stays the component's own. Logical
+ * sides, never left/right. */
+@utility pill-x {
+  padding-inline: calc(var(--pill-px, 0px) + var(--pill-h, 0px) * 0.1073009183 - var(--pill-border, 0px));
+}
+
+@utility pill-text-s {
+  padding-inline-start: calc(var(--pill-px, 0px) + var(--pill-h, 0px) * 0.1073009183 - var(--pill-border, 0px));
+}
+
+@utility pill-text-e {
+  padding-inline-end: calc(var(--pill-px, 0px) + var(--pill-h, 0px) * 0.1073009183 - var(--pill-border, 0px));
+}
+
+@utility pill-mark-s {
+  padding-inline-start: calc(
+    (var(--pill-h, 0px) - var(--pill-mark-start, var(--pill-mark, 0px))) / 2 - var(--pill-border, 0px)
+  );
+}
+
+@utility pill-mark-e {
+  padding-inline-end: calc(
+    (var(--pill-h, 0px) - var(--pill-mark-end, var(--pill-mark, 0px))) / 2 - var(--pill-border, 0px)
+  );
+}
+
 /* Panel, lane and row entrance; stagger with animation-delay: calc(var(--i) * 30ms). */
 @utility motion-rise {
   animation: tab-panel-in 220ms var(--ease-out-quint) both;

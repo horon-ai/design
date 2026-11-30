@@ -232,8 +232,8 @@ export const doc: ComponentDoc = {
       id: "trigger-variants",
       title: { ko: "트리거 변형", en: "Trigger variants" },
       note: {
-        ko: "field 행은 size에 따라 값이 달라지고, chip과 segment 행은 고정값입니다.",
-        en: "Field rows follow size; chip and segment rows are fixed.",
+        ko: "field 행은 size에 따라 값이 달라지고, chip과 segment 행은 고정값입니다. chip 트리거의 padding-x는 광학 보정값(시작 / 끝, px)입니다.",
+        en: "Field rows follow size; chip and segment rows are fixed. The chip trigger's padding-x is optical (start / end, px).",
       },
       rows: [
         { state: "Field", slot: "Trigger", property: "background", value: "bg-bg-surface" },
@@ -245,7 +245,7 @@ export const doc: ComponentDoc = {
         { state: "Field · selected", slot: "Value", property: "text color", value: "text-text-primary" },
         { state: "Chip", slot: "Trigger", property: "background", value: "bg-bg-subtle" },
         { state: "Chip", slot: "Trigger", property: "height", value: "32px" },
-        { state: "Chip", slot: "Trigger", property: "padding-x", value: "12px" },
+        { state: "Chip", slot: "Trigger", property: "padding-x", value: "optical 15.43 / 8" },
         { state: "Chip", slot: "Trigger", property: "radius", value: "rounded-full" },
         { state: "Chip", slot: "Trigger", property: "gap", value: "4px" },
         { state: "Chip", slot: "Trigger", property: "font", value: "text-label-md" },

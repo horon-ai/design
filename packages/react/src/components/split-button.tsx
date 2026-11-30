@@ -67,6 +67,7 @@ export function SplitButton({
     <div
       className={cn(
         "inline-flex h-8 pointer-coarse:h-11 shrink-0 items-center rounded-full bg-interactive-primary text-label-md text-interactive-on-primary",
+        "[--pill-h:2rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.75rem]",
         // The press and the disabled dim belong to the pill, not to one half: the fill is the container's,
         // so shrinking a half alone moves the label inside a fixed pill.
         "transition-[scale,background-color,opacity] duration-150 ease-out-quint",
@@ -77,7 +78,13 @@ export function SplitButton({
     >
       <BaseButton
         disabled={disabled}
-        className={cn(halfClass, "gap-1.5 [&_svg]:size-4", menu ? "rounded-l-full pr-2 pl-3" : "rounded-full px-3")}
+        className={cn(
+          halfClass,
+          "gap-1.5 [&_svg]:size-4",
+          menu
+            ? cn("rounded-l-full pr-2", icon !== undefined ? "pill-mark-s [--pill-mark:1rem]" : "pill-text-s")
+            : cn("rounded-full", icon !== undefined ? "pill-mark-s pill-text-e [--pill-mark:1rem]" : "pill-x"),
+        )}
         {...props}
       >
         {icon && <span className="flex shrink-0">{icon}</span>}
@@ -90,7 +97,7 @@ export function SplitButton({
             <MenuTrigger
               disabled={disabled}
               aria-label={menuLabel}
-              className={cn(halfClass, "group rounded-r-full pr-4 pl-2")}
+              className={cn(halfClass, "group rounded-r-full pl-2 pill-mark-e [--pill-mark:0.875rem]")}
             >
               <CaretDown
                 aria-hidden

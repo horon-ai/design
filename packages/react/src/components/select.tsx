@@ -150,7 +150,8 @@ export function Select({
             : segment
               ? cn(inputGroupSegmentClass[size], "text-left data-disabled:text-text-disabled", triggerFocusClass)
               : cn(
-                  "relative inline-flex h-8 pointer-coarse:h-11 items-center gap-1 rounded-full bg-bg-subtle px-3 text-label-md hover:not-data-disabled:bg-overlay-ink-8",
+                  "relative inline-flex h-8 pointer-coarse:h-11 items-center gap-1 rounded-full bg-bg-subtle text-label-md [--pill-h:2rem] pointer-coarse:[--pill-h:2.75rem] [--pill-px:0.75rem] [--pill-mark:1rem] pill-text-s hover:not-data-disabled:bg-overlay-ink-8",
+                  showIndicator ? "pill-mark-e" : "pill-text-e",
                   triggerFocusClass,
                 ),
           "group cursor-pointer text-left motion-colors data-disabled:cursor-not-allowed",
