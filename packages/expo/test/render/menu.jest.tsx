@@ -71,3 +71,18 @@ test("a controlled menu reports every request instead of opening itself", async 
   expect(seen).toEqual([true]);
   expect(screen.queryByText("Settings")).toBeNull();
 });
+
+test("a string shortcut hint shows beside its row", async () => {
+  await render(
+    <HoronProvider scheme="light">
+      <Menu>
+        <MenuTrigger>Account</MenuTrigger>
+        <MenuContent>
+          <MenuItem trailing="⌘,">Settings</MenuItem>
+        </MenuContent>
+      </Menu>
+    </HoronProvider>,
+  );
+  await fireEvent.press(screen.getByRole("button", { name: "Account" }));
+  expect(screen.getByText("⌘,")).toBeTruthy();
+});
