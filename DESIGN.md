@@ -198,7 +198,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | `Banner` | `info`, `danger` + `action` | regular glass, `role="status"`/`alert` |
 | `Toast` | `neutral`, `success`, `danger` | `Toaster` + `useToast` |
 | `Dialog` | `glass`, `solid` | 제목·설명·닫기 필수 |
-| `Sidebar` | `glass`, `photo` + `resizable` | `SidebarHeader`, `SidebarItem`, `SidebarGroup`, `SidebarTree`, `SidebarAccount` |
+| `Sidebar` | `glass`, `photo` + `resizable` | `SidebarHeader`, `SidebarItem`, `SidebarGroup`, `SidebarTree`, `SidebarAccount`; 리사이즈 선은 경계에서 4px 들여 위아래 8px 띄움 |
 | `EmptyState` | `illustration`, `title`, `description`, `action` | 140px 마스코트 |
 | `Skeleton` | `block`, `pill` + `SkeletonCard` `row`, `card`, `text` | `aria-hidden`, `SkeletonCard`는 `role="status"` |
 | `Tooltip` | `top`, `bottom`, `left`, `right` | ink bubble, 8px 반경 |

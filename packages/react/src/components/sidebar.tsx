@@ -214,7 +214,7 @@ export function Sidebar({
         >
           <span
             aria-hidden
-            className="absolute inset-y-0 right-0 w-0.5 transition-colors duration-150 group-hover/resize:bg-overlay-ink-16 group-focus-visible/resize:bg-text-brand group-data-dragging/resize:bg-text-brand"
+            className="absolute inset-y-2 right-1 w-0.5 rounded-full transition-colors duration-150 group-hover/resize:bg-overlay-ink-16 group-focus-visible/resize:bg-text-brand group-data-dragging/resize:bg-text-brand"
           />
         </div>
       )}

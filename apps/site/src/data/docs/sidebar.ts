@@ -112,8 +112,8 @@ export const doc: ComponentDoc = {
         name: "ResizeHandle",
         slot: "separator",
         description: {
-          ko: "resizable일 때 오른쪽 가장자리에 붙는 8px 손잡이입니다. md 이상에서만 보이고 키보드로도 너비를 바꿉니다.",
-          en: "An 8px handle on the right edge when resizable. It shows from the md breakpoint up and also resizes from the keyboard.",
+          ko: "resizable일 때 오른쪽 가장자리에 붙는 8px 손잡이입니다. 선은 경계에서 4px 들여 위아래 8px 띄워 스크롤바나 베젤에 묻히지 않게 합니다. md 이상에서만 보이고 키보드로도 너비를 바꿉니다.",
+          en: "An 8px handle on the right edge when resizable. Its rail sits 4px in from the edge and 8px clear of the top and bottom, so it never blends into a scrollbar or the bezel. It shows from the md breakpoint up and also resizes from the keyboard.",
         },
       },
     ],
