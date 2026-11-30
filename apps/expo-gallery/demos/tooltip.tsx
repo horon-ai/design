@@ -27,6 +27,9 @@ export default function TooltipDemo() {
       <Tooltip label="A tooltip also wraps a whole button" side="top">
         <Button variant="solid">Hover me</Button>
       </Tooltip>
+      <Tooltip label="Add a recipient first" side="bottom">
+        <Button disabled>Send</Button>
+      </Tooltip>
     </View>
   );
 }

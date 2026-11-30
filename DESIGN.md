@@ -215,7 +215,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | hover | 버튼, 링크, 행, 메뉴 항목, 입력 | `motion-colors`, overlay 또는 hover 토큰 |
 | pressed/active | 버튼, 칩, 세그먼트, 탭 | `motion-press`, `bg-interactive-primary-pressed`, `data-pressed` |
 | focus-visible | 모든 포커스 가능 요소 | 2px 실선 링과 2px 오프셋, `outline-text-brand` |
-| disabled | 버튼, 입력, 선택 컨트롤 | `data-disabled:opacity-40`, `cursor-not-allowed`; 사유는 툴팁과 화면 문장으로 함께 알림 |
+| disabled | 버튼, 입력, 선택 컨트롤 | `data-disabled:opacity-40`, `cursor-not-allowed`; 사유는 툴팁(웹은 hover, Expo는 누르기)과 화면 문장으로 함께 알림 |
 | selected/current | 칩, 탭, 세그먼트, 사이드바, 카드 | `data-pressed`, `data-active`, `aria-current="page"`, `data-selected`; 사이드바 현재 행은 6% 잉크 배경과 함께 4px 고대비 막대(`text-primary`)를 행 바깥 왼쪽 여백에 둠. 막대는 열 가장자리와 행 배경에서 각각 4px 떨어져 베젤·스크롤바·배경에 묻히지 않고, 트리 안의 행도 같은 여백 열에 막대를 둠 |
 | invalid/error | 입력, 필드 | `data-invalid`, `border-border-danger`, `aria-invalid` |
 | loading | 데이터 표시, 제출 버튼 | `Skeleton`, `Spinner`, 버튼 비활성 |

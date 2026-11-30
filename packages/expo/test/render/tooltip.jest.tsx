@@ -2,6 +2,7 @@ import { Text } from "react-native";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { expect, test } from "@jest/globals";
 
+import { Button } from "../../src/components/button";
 import { Tooltip } from "../../src/components/tooltip";
 import { HoronProvider } from "../../src/provider";
 
@@ -40,4 +41,17 @@ test("the trigger carries the label as its accessibility hint for a reader who n
   );
   const trigger = screen.getByRole("button", { name: "Share" });
   expect(trigger.props.accessibilityHint).toBe("Sends the link to the channel");
+});
+
+test("pressing a disabled control still opens the bubble that explains why it is off", async () => {
+  await render(
+    <HoronProvider scheme="light">
+      <Tooltip label="Add a recipient first" delay={0}>
+        <Button disabled>Send</Button>
+      </Tooltip>
+    </HoronProvider>,
+  );
+
+  await fireEvent.press(screen.getByText("Send"));
+  await waitFor(() => expect(screen.getByText("Add a recipient first")).toBeTruthy());
 });

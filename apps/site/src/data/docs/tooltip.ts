@@ -165,8 +165,8 @@ export const doc: ComponentDoc = {
       id: "disabled",
       title: { ko: "비활성 사유", en: "Why it is off" },
       description: {
-        ko: "비활성 버튼은 포인터 이벤트를 받지 않아 툴팁이 열리지 않습니다. Tooltip이 감싸는 span을 트리거로 써서, 왜 꺼져 있는지 hover로 알려 줍니다.",
-        en: "A disabled button fires no pointer events, so its tooltip never opened. Tooltip uses a wrapping span as the trigger and explains on hover why the control is off.",
+        ko: "비활성 버튼은 포인터 이벤트를 받지 않아 툴팁이 열리지 않습니다. Tooltip이 감싸는 span을 트리거로 써서, 왜 꺼져 있는지 hover로 알려 줍니다. Expo에서도 비활성 컨트롤을 누르면 같은 말풍선이 열립니다.",
+        en: "A disabled button fires no pointer events, so its tooltip never opened. Tooltip uses a wrapping span as the trigger and explains on hover why the control is off. In Expo, pressing the disabled control opens the same bubble.",
       },
     },
   ],

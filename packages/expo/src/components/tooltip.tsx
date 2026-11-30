@@ -216,7 +216,15 @@ export function Tooltip({ children, label, side = "top", delay }: TooltipProps) 
     height: 0,
   };
   const position = open ? place(box, panel, window, side) : null;
-  const trigger = isValidElement<PressableProps>(children) ? (
+  // A disabled control takes no touches of its own, so a press on it never reached `show`. It gets a
+  // wrapper that takes the press instead, and the bubble explains why the control is off. The wrapper
+  // stays out of the accessibility tree; the same reason has to exist in text for screen readers.
+  const disabled = isValidElement<PressableProps>(children) && children.props.disabled === true;
+  const trigger = disabled ? (
+    <HoronPressable haptic="none" accessible={false} onPress={show} onLongPress={show}>
+      {children}
+    </HoronPressable>
+  ) : isValidElement<PressableProps>(children) ? (
     // `show` and `close` only read the pending timer from inside the press handler, never during render.
     // eslint-disable-next-line react/refs
     withPress(children, { onPress: show, onLongPress: show, accessibilityHint: hint })
