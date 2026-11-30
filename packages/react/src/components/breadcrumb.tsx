@@ -1,5 +1,5 @@
 import { CaretDown, CaretRight } from "@phosphor-icons/react";
-import { Children, Fragment, type ComponentProps, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, type ComponentProps, type PointerEvent, type ReactNode } from "react";
 
 import { cn } from "../lib/cn";
 import { LiquidGlass } from "./liquid-glass";
@@ -74,12 +74,25 @@ export function Breadcrumb({
                 {separator ?? <CaretRight className="size-3.5 shrink-0" />}
               </li>
             )}
-            <li className="flex">{item}</li>
+            {/* A truncating crumb's item may shrink, so it gives way before the trail has to scroll. */}
+            <li className={cn("flex", truncates(item) && "min-w-0")}>{item}</li>
           </Fragment>
         ))}
       </ol>
     </nav>
   );
+}
+
+/** Whether a trail child is a crumb that set `truncate`. */
+function truncates(item: ReactNode): boolean {
+  return isValidElement<{ truncate?: boolean }>(item) && item.props.truncate === true;
+}
+
+/** Shows a cut label in full on hover: the native title appears only while the ellipsis hides text. */
+function revealCutLabel(event: PointerEvent<HTMLElement>) {
+  const label = event.currentTarget.querySelector<HTMLElement>("[data-slot=label]");
+  if (label === null) return;
+  event.currentTarget.title = label.scrollWidth > label.clientWidth ? (label.textContent ?? "") : "";
 }
 
 /** Props of {@link BreadcrumbItem}. */
@@ -88,7 +101,11 @@ export type BreadcrumbItemProps = Omit<ComponentProps<"a">, "className"> & {
   current?: boolean;
   /** Leading 20px ink tile, such as the workspace initial. */
   tile?: ReactNode;
-  /** Caps the label at 10rem and ends it with an ellipsis instead of scrolling the tray. */
+  /**
+   * Ends a long label with an ellipsis instead of scrolling the tray: it caps at 10rem and, when
+   * the trail is short of room, shrinks further before the trail scrolls. Hovering a cut label
+   * shows it in full.
+   */
   truncate?: boolean;
   /** Extra classes merged onto the crumb element. */
   className?: string;
@@ -109,8 +126,10 @@ export function BreadcrumbItem({ current, tile, truncate, href, className, child
         Element === "a" && "pointer-coarse:min-h-11",
         current ? "text-text-primary" : "text-text-secondary",
         Element === "a" && "hover:text-text-primary focus-visible:outline-2 focus-visible:outline-text-brand",
+        truncate && "min-w-0",
         className,
       )}
+      onPointerEnter={truncate ? revealCutLabel : undefined}
       {...props}
     >
       {tile && (
@@ -119,7 +138,9 @@ export function BreadcrumbItem({ current, tile, truncate, href, className, child
         </span>
       )}
       {children !== undefined && (
-        <span className={cn("min-w-0", truncate && "max-w-40 truncate")}>{children}</span>
+        <span data-slot="label" className={cn("min-w-0", truncate && "max-w-40 truncate")}>
+          {children}
+        </span>
       )}
     </Element>
   );

@@ -146,8 +146,8 @@ export const doc: ComponentDoc = {
       id: "short-labels",
       title: { ko: "라벨은 짧은 이름으로", en: "Keep labels to short names" },
       body: {
-        ko: "단계 라벨은 화면 이름이나 문서 이름처럼 짧은 명사로 적습니다. 긴 이름이 꼭 필요하면 `truncate`로 10rem에서 말줄임하고, 자른 이름의 전체 값은 문서 제목이나 링크 제목으로 남깁니다. 그렇게 하지 않으면 경로가 스크롤되어 읽는 사람이 직접 넘겨야 합니다.",
-        en: "Label a step with the short name of the screen or document. When a long name is unavoidable, set `truncate` to end it with an ellipsis at 10rem and keep the full value in the page title or a link title; otherwise the trail scrolls and the reader has to drag it.",
+        ko: "단계 라벨은 화면 이름이나 문서 이름처럼 짧은 명사로 적습니다. 긴 이름이 꼭 필요하면 `truncate`를 붙입니다. 라벨은 10rem에서 말줄임되고, 경로 폭이 모자라면 현재 단계는 그대로 두고 그 단계부터 더 줄어듭니다. 잘린 라벨에 마우스를 올리면 전체 이름이 보이며, 전체 값은 문서 제목에도 남깁니다. 그렇게 하지 않으면 경로가 스크롤되어 읽는 사람이 직접 넘겨야 합니다.",
+        en: "Label a step with the short name of the screen or document. When a long name is unavoidable, set `truncate`: the label ends with an ellipsis at 10rem and, when the trail is short of room, shrinks further while the current step keeps its width. Hovering a cut label shows it in full; keep the full value in the page title as well; otherwise the trail scrolls and the reader has to drag it.",
       },
       example: "tile",
     },
