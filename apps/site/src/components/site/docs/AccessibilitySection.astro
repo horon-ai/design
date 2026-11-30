@@ -25,8 +25,7 @@ const { pattern, notes, keyboard } = doc.accessibility;
         <p class="text-body-sm">
           <T m={m.patternPrefix} />
           <a href={pattern.href} target="_blank" rel="noreferrer">
-            {pattern.label}
-            <ExternalLinkMark label={shellMessages.newWindow} />
+            {pattern.label}<ExternalLinkMark label={shellMessages.newWindow} />
           </a>
         </p>
       )
