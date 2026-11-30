@@ -18,7 +18,7 @@ import { useInsets } from "../lib/insets";
 import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
 import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET, touchSlop, type ControlSize } from "../lib/size";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { fieldSizeClass, fieldTextClass, type InputSurface } from "./input";
 import { inputGroupSegmentClass, useInputGroup } from "./input-group";
@@ -264,11 +264,10 @@ export function Select({
   const size = segment && group ? group.size : ownSize;
   const popupSurface = segment && group ? group.surface : surface;
   const disabled = ownDisabled ?? (segment ? group?.disabled : undefined) ?? false;
-  const chipInsets = usePillInsets({
+  const chipInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : CHIP_HEIGHT,
     paddingX: spacing["3"],
     end: showIndicator ? CARET[size] : undefined,
-    text: "label-md",
   });
 
   const [internalValue, setInternalValue] = useState<string | null>(defaultValue);
@@ -522,7 +521,7 @@ const styles = StyleSheet.create({
   anchorStretch: { alignSelf: "stretch" },
   trigger: { flexDirection: "row", alignItems: "center", borderRadius: radius.md, borderCurve: "continuous" },
   fieldTrigger: { width: 240, maxWidth: "100%" },
-  chip: { borderRadius: radius.full },
+  chip: { gap: spacing["1"], borderRadius: radius.full },
   triggerText: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center" },
   caret: { flexShrink: 0, alignItems: "center", justifyContent: "center" },
   modalRoot: { flex: 1 },

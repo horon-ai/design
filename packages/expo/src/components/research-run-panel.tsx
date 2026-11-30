@@ -6,7 +6,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 import { useHoronTheme, type ColorToken } from "../provider";
 import { duration, easing } from "../lib/motion";
 import { FIELD_MAX_FONT_SCALE, useFieldText } from "../lib/field-text";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -224,24 +224,21 @@ export function ResearchRunPanel({
   const theme = useHoronTheme();
   // New research ends with a 14pt plus; the sources pill leads with the 28pt avatar stack and, when
   // actionable, ends with a 12pt caret. Each has a touch form and a plain 30/36pt form.
-  const newButtonInsets = usePillInsets({
+  const newButtonInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 30,
     paddingX: spacing["3.5"],
     end: 14,
-    text: "label-sm",
   });
-  const sourcesInsets = usePillInsets({
+  const sourcesInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 36,
     paddingX: spacing["3"],
     start: 28,
     end: onOpenSources ? 12 : undefined,
-    text: "label-md",
   });
-  const sourcesFlatInsets = usePillInsets({
+  const sourcesFlatInsets = pillInsets({
     height: 36,
     paddingX: spacing["3"],
     start: 28,
-    text: "label-md",
   });
   const fieldText = useFieldText("body-sm");
   const [draft, setDraft] = useState("");
@@ -460,6 +457,7 @@ const styles = StyleSheet.create({
   },
   title: { flex: 1, minWidth: 0 },
   newButton: {
+    gap: spacing["1.5"],
     height: 30,
     flexShrink: 0,
     flexDirection: "row",
@@ -506,6 +504,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   sources: {
+    gap: spacing["2"],
     height: 36,
     alignSelf: "flex-start",
     flexDirection: "row",

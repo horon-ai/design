@@ -7,7 +7,7 @@ import { useHoronTheme, type ColorToken } from "../provider";
 import { GlassSurface } from "../lib/glass-surface";
 import { useIconContext } from "../lib/icon";
 import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET, touchSlop } from "../lib/size";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { wrapTextChildren } from "../lib/text";
 
@@ -62,7 +62,7 @@ const PAINT: Record<Exclude<ButtonVariant, "glass" | "link">, Paint> = {
   danger: { fill: "interactive-danger", pressed: "interactive-danger-hover", label: "interactive-on-danger" },
 };
 
-/** The symmetric padding each rung starts from; {@link usePillInsets} turns it into optical insets. */
+/** The symmetric padding each rung starts from; {@link pillInsets} turns it into optical insets. */
 const PADDING = { sm: spacing["3"], md: spacing["4"], lg: spacing["5"] } as const;
 const GAP = { sm: spacing["1.5"], md: spacing["2"], lg: spacing["2"] } as const;
 const ICON = { sm: 16, md: 16, lg: 20 } as const;
@@ -108,11 +108,10 @@ export function Button({
   const iconSize = isLink ? 14 : ICON[size];
   const iconDefaults = useIconContext({ color: labelColor, size: iconSize });
   const textVariant = isLink ? "label-sm" : size === "sm" ? "label-md" : "label-lg";
-  const insets = usePillInsets({
+  const insets = pillInsets({
     height: controlHeight[size],
     paddingX: PADDING[size],
     start: icon ? iconSize : undefined,
-    text: textVariant,
     border: variant === "solid" ? 1 : 0,
   });
 
@@ -136,7 +135,7 @@ export function Button({
         borderRadius: radius.sm,
         minHeight: theme.touch ? TOUCH_TARGET : undefined,
       }
-    : { height, borderRadius: radius.full, ...insets };
+    : { height, gap: GAP[size], borderRadius: radius.full, ...insets };
 
   return (
     <HoronPressable

@@ -5,7 +5,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { GlassSurface } from "../lib/glass-surface";
 import { useIconContext } from "../lib/icon";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -112,11 +112,10 @@ export function IntegrationRow({
   // React wraps the action at this width; React Native cannot rely on Yoga wrapping, so stack it.
   const stacked = width > 0 && width < STACK_AT;
   // Only the not-connected button leads with the 14pt plug; Reconnect is the label alone.
-  const buttonInsets = usePillInsets({
+  const buttonInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 30,
     paddingX: spacing["3"],
     start: status === "not-connected" ? 14 : undefined,
-    text: "label-sm",
   });
 
   const content = (
@@ -274,6 +273,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing["3"],
   },
   button: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",

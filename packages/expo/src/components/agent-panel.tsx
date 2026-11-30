@@ -7,7 +7,7 @@ import { useHoronTheme } from "../provider";
 import { fillFromClass } from "../lib/class-color";
 import { FIELD_MAX_FONT_SCALE, useFieldText } from "../lib/field-text";
 import { useIconContext } from "../lib/icon";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { useDevice } from "../hooks/use-device";
 import { DISABLED_OPACITY, TOUCH_TARGET } from "../lib/size";
@@ -89,12 +89,11 @@ export function ComposerChip({
   const theme = useHoronTheme();
   const iconDefaults = useIconContext({ color: theme.color("text-secondary"), size: 14 });
   // The 16pt tile or 14pt glyph sits on the start end and the 12pt caret on the end end.
-  const insets = usePillInsets({
+  const insets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 30,
     paddingX: spacing["2.5"],
     start: leading === undefined ? undefined : typeof leading === "string" ? 16 : 14,
     end: 12,
-    text: "label-sm",
   });
   return (
     <HoronPressable
@@ -253,6 +252,7 @@ const styles = StyleSheet.create({
   },
   filter: { flexDirection: "row" },
   chip: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",

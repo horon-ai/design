@@ -14,7 +14,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { ACTIVE_ICON_WEIGHT } from "../lib/icon";
 import { duration, easing } from "../lib/motion";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { DISABLED_OPACITY, TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -258,7 +258,7 @@ export function DocumentExtractPanel({
   const split = width >= SPLIT_AT;
   const chrome = theme.touch ? TOUCH_TARGET : 30;
   // A 14pt scan mark opens the Extract button and the label closes it.
-  const extractInsets = usePillInsets({ height: chrome, paddingX: spacing["3"], start: 14, text: "label-sm" });
+  const extractInsets = pillInsets({ height: chrome, paddingX: spacing["3"], start: 14 });
   // React grows the zoom buttons to the 44pt touch target on coarse pointers and lets the track follow.
   const step = theme.touch ? TOUCH_TARGET : 24;
   const zoomHeight = step + 6;
@@ -678,6 +678,7 @@ const styles = StyleSheet.create({
     paddingRight: spacing["3.5"],
   },
   extract: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",

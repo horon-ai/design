@@ -17,9 +17,6 @@ export type HoronTextProps = TextProps & {
   tone?: ColorToken;
 };
 
-/** The OS font-scale cap every {@link HoronText} applies unless the caller lifts it. */
-export const MAX_FONT_SCALE = 2;
-
 /**
  * Text set in one of the type tokens on the active board and coloured by one
  * colour token. Every component draws its words through it.
@@ -31,7 +28,7 @@ export const MAX_FONT_SCALE = 2;
 export function HoronText({
   variant = "body-md",
   tone = "text-primary",
-  maxFontSizeMultiplier = MAX_FONT_SCALE,
+  maxFontSizeMultiplier = 2,
   style,
   ...rest
 }: HoronTextProps) {

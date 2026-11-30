@@ -5,7 +5,7 @@ import { radius, spacing } from "@horon-ai/tokens";
 
 import { useHoronTheme } from "../provider";
 import { fillFromClass } from "../lib/class-color";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { duration, easing } from "../lib/motion";
 import { TOUCH_TARGET } from "../lib/size";
@@ -204,11 +204,10 @@ export function OrchestratorPanel({
   const theme = useHoronTheme();
   const lanes = Children.toArray(children);
   // A 14pt stop square opens the Stop button and the label closes it.
-  const stopInsets = usePillInsets({
+  const stopInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 30,
     paddingX: spacing["3"],
     start: 14,
-    text: "label-sm",
   });
 
   return (
@@ -402,6 +401,7 @@ const styles = StyleSheet.create({
   shrink: { minWidth: 0, flexShrink: 1 },
   spacer: { flex: 1, minWidth: 0 },
   stop: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",

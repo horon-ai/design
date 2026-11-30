@@ -6,7 +6,7 @@ import { radius, spacing } from "@horon-ai/tokens";
 import { useMediaQuery } from "../hooks/use-media-query";
 import { HoronPressable } from "../lib/press";
 import { pickFiles, type FileDropFile } from "../lib/pick-files";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
 import { useHoronTheme } from "../provider";
@@ -119,12 +119,11 @@ export function KnowledgeBasePanel({
   const wide = useMediaQuery("(min-width: 640px)");
   const chrome = theme.touch ? TOUCH_TARGET : 30;
   // A 14pt plus opens Add source and a 12pt caret closes it.
-  const addSourceInsets = usePillInsets({
+  const addSourceInsets = pillInsets({
     height: chrome,
     paddingX: spacing["3"],
     start: 14,
     end: 12,
-    text: "label-sm",
   });
 
   const select = (id: string) => {
@@ -304,6 +303,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
   },
   addSource: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",

@@ -8,7 +8,7 @@ import { ACTIVE_ICON_WEIGHT } from "../lib/icon";
 import { HoronPressable } from "../lib/press";
 import { easing } from "../lib/motion";
 import { DISABLED_OPACITY, type ControlSize, TOUCH_TARGET, touchSlop } from "../lib/size";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { wrapTextChildren } from "../lib/text";
 
 /** Height and label rung of {@link Chip}; identical to {@link ControlSize} (`sm` 28pt, `md` 32pt, `lg` 36pt). */
@@ -54,6 +54,9 @@ const LABEL_GAP = spacing["1.5"];
 /** The 150ms width change of the check slot, react's `duration-150`. */
 const OPEN = 150;
 
+/** The open check slot's width: the glyph plus the label gap, matching the Figma measurements. */
+const SLOT = { sm: 18, md: 22, lg: 26 } as const;
+
 /**
  * Figma `Chip` (61:302): a 32pt solid toggle, no glass; selected shows a check,
  * the brand border and brand text.
@@ -98,9 +101,9 @@ export function Chip({
   const [open] = useState(() => new Animated.Value(isPressed ? 1 : 0));
   const still = theme.reducedMotion;
   // The pill grows to the touch target, so the insets follow the painted height.
-  const pill = { height: theme.touch ? TOUCH_TARGET : rung.height, paddingX: rung.padding, text: rung.text, border: 1 };
-  const plain = usePillInsets(pill);
-  const checked = usePillInsets({ ...pill, start: rung.glyph });
+  const pill = { height: theme.touch ? TOUCH_TARGET : rung.height, paddingX: rung.padding, border: 1 };
+  const plain = pillInsets(pill);
+  const checked = pillInsets({ ...pill, start: rung.glyph });
   const hasElementChild = Children.toArray(children).some(
     (child) => typeof child !== "string" && typeof child !== "number",
   );
@@ -156,7 +159,7 @@ export function Chip({
         style={{
           width: open.interpolate({
             inputRange: [0, 1],
-            outputRange: [plain.paddingStart - checked.paddingStart, rung.glyph + checked.gap],
+            outputRange: [plain.paddingStart - checked.paddingStart, SLOT[size]],
           }),
           overflow: "hidden",
           opacity: open,

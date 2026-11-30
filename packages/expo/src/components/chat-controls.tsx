@@ -7,7 +7,7 @@ import { useHoronTheme } from "../provider";
 import { HoronPressable } from "../lib/press";
 import { easing } from "../lib/motion";
 import { GlassSurface } from "../lib/glass-surface";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { DISABLED_OPACITY, TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
 
@@ -114,14 +114,13 @@ export function NewMessagesPill({
   const theme = useHoronTheme();
   const height = theme.touch ? TOUCH_TARGET : 40;
   // The 16pt caret opens the pill and the label closes it; only the solid face draws a border.
-  const insets = usePillInsets({
+  const insets = pillInsets({
     height,
     paddingX: spacing["4"],
     start: 16,
-    text: "label-md",
     border: surface === "glass" ? 0 : 1,
   });
-  const face = [styles.pillFace, insets];
+  const face = [styles.pillFace, { gap: spacing["1.5"], ...insets }];
   return (
     <HoronPressable
       {...props}

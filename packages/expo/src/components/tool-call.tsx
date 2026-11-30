@@ -6,7 +6,7 @@ import { radius, spacing } from "@horon-ai/tokens";
 import { useHoronTheme, type ColorToken } from "../provider";
 import { useCopyToClipboard } from "../hooks/use-copy-to-clipboard";
 import { duration, easing } from "../lib/motion";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -255,11 +255,10 @@ export function ToolCall({
   const [open, setOpen] = useState(Boolean(defaultOpen));
   const [rotation] = useState(() => new Animated.Value(defaultOpen ? 1 : 0));
   // A 14pt clockwise arrow opens Retry and the label closes it; the 1pt border sits inside.
-  const retryInsets = usePillInsets({
+  const retryInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 30,
     paddingX: spacing["2.5"],
     start: 14,
-    text: "label-sm",
     border: 1,
   });
 
@@ -440,6 +439,7 @@ const styles = StyleSheet.create({
   },
   errorText: { minWidth: 0, flex: 1 },
   retry: {
+    gap: spacing["1.5"],
     flexShrink: 0,
     height: 30,
     flexDirection: "row",

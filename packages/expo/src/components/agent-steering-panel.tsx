@@ -6,7 +6,7 @@ import { radius, spacing } from "@horon-ai/tokens";
 import { useHoronTheme } from "../provider";
 import { FIELD_MAX_FONT_SCALE, useFieldText } from "../lib/field-text";
 import { ACTIVE_ICON_WEIGHT } from "../lib/icon";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { useDevice } from "../hooks/use-device";
 import { duration, easing } from "../lib/motion";
@@ -154,13 +154,12 @@ function SteeringNoteRow({
   const [leaving, setLeaving] = useState(false);
   const [exit] = useState(() => new Animated.Value(1));
   // The 12pt bolt leads both pills; the applied tag is a fixed 26pt, the Now button grows under touch.
-  const nowInsets = usePillInsets({
+  const nowInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 26,
     paddingX: spacing["2"],
     start: 12,
-    text: "label-sm",
   });
-  const appliedInsets = usePillInsets({ height: 26, paddingX: spacing["2"], start: 12, text: "label-sm" });
+  const appliedInsets = pillInsets({ height: 26, paddingX: spacing["2"], start: 12 });
 
   useEffect(() => {
     if (!leaving) return undefined;
@@ -579,12 +578,14 @@ const styles = StyleSheet.create({
   noteText: { flex: 1, minWidth: 0 },
   noteActions: { flexDirection: "row", alignItems: "center", gap: spacing["1.5"], flexShrink: 0 },
   nowPill: {
+    gap: spacing["1"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",
     borderRadius: radius.full,
   },
   appliedPill: {
+    gap: spacing["1"],
     flexShrink: 0,
     flexDirection: "row",
     alignItems: "center",

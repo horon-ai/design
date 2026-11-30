@@ -21,7 +21,7 @@ import { useInsets } from "../lib/insets";
 import { duration, easing } from "../lib/motion";
 import { HoronPressable } from "../lib/press";
 import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET, touchSlop, type ControlSize } from "../lib/size";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { fieldBoxClass, fieldSizeClass, fieldTextClass, type InputSurface } from "./input";
 import { inputGroupSegmentClass, useInputGroup } from "./input-group";
@@ -133,10 +133,10 @@ const ROW: Record<ComboboxSize, ViewStyle> = {
 const ROW_TEXT: Record<ComboboxSize, TextStyleName> = { sm: "label-sm", md: "label-md", lg: "label-lg" };
 
 /** Chips are one rung below the field, react's `chipClass`; `padding` is the symmetric base the optical insets correct. */
-const CHIP: Record<ComboboxSize, { height: number; padding: number }> = {
-  sm: { height: 20, padding: spacing["1.5"] },
-  md: { height: 24, padding: spacing["2"] },
-  lg: { height: 28, padding: spacing["2.5"] },
+const CHIP: Record<ComboboxSize, { height: number; padding: number; gap: number }> = {
+  sm: { height: 20, padding: spacing["1.5"], gap: spacing["0.5"] },
+  md: { height: 24, padding: spacing["2"], gap: spacing["1"] },
+  lg: { height: 28, padding: spacing["2.5"], gap: spacing["1"] },
 };
 
 const CHIP_TEXT: Record<ComboboxSize, TextStyleName> = { sm: "label-sm", md: "label-sm", lg: "label-md" };
@@ -343,11 +343,10 @@ export function Combobox(props: ComboboxProps) {
   const fieldTextStyle = useFieldText(fieldTextClass[size]);
   const rowHeight = theme.touch ? TOUCH_TARGET : controlHeight[size];
   // The remove button is a circle on the chip's round end: the glyph plus its 2pt ring.
-  const chipInsets = usePillInsets({
+  const chipInsets = pillInsets({
     height: CHIP[size].height,
     paddingX: CHIP[size].padding,
     end: CHIP_ICON[size] + 2 * spacing["0.5"],
-    text: CHIP_TEXT[size],
   });
 
   const fieldTrigger = ({ pressed }: PressableStateCallbackType) =>
@@ -370,6 +369,7 @@ export function Combobox(props: ComboboxProps) {
         styles.chip,
         {
           height: CHIP[size].height,
+          gap: CHIP[size].gap,
           ...chipInsets,
           backgroundColor: theme.color("overlay-ink-6"),
         },

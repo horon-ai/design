@@ -4,7 +4,7 @@ import { BookmarkSimple, MagnifyingGlass, Plus, X } from "phosphor-react-native"
 import { radius, spacing } from "@horon-ai/tokens";
 
 import { duration, easing } from "../lib/motion";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET, touchSlop } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -135,7 +135,7 @@ function ToastPill({ toast, onDismiss }: { toast: BotMemoryToast; onDismiss: () 
   const [presence] = useState(() => new Animated.Value(theme.reducedMotion ? 1 : 0));
   const leaving = useRef(false);
   // A 14pt bookmark opens the 32pt toast and a 12pt close mark ends it.
-  const insets = usePillInsets({ height: 32, paddingX: spacing["2.5"], start: 14, end: 12, text: "label-sm" });
+  const insets = pillInsets({ height: 32, paddingX: spacing["2.5"], start: 14, end: 12 });
 
   useEffect(() => {
     if (theme.reducedMotion) {
@@ -460,6 +460,7 @@ const styles = StyleSheet.create({
   },
   toastStrip: { paddingHorizontal: spacing["5"], paddingVertical: spacing["1.5"] },
   toast: {
+    gap: spacing["2"],
     height: 32,
     maxWidth: "100%",
     minWidth: 0,

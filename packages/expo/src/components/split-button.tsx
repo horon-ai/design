@@ -7,7 +7,7 @@ import { useHoronTheme } from "../provider";
 import { HoronPressable } from "../lib/press";
 import { easing } from "../lib/motion";
 import { controlHeight, DISABLED_OPACITY, TOUCH_TARGET } from "../lib/size";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { Menu, MenuContent, MenuTrigger } from "./menu";
 
@@ -80,12 +80,11 @@ export function SplitButton({
   const theme = useHoronTheme();
   const height = theme.touch ? TOUCH_TARGET : controlHeight.sm;
   // The end edge is the caret when a menu is split off, otherwise the label.
-  const insets = usePillInsets({
+  const insets = pillInsets({
     height,
     paddingX: spacing["3"],
     start: icon === undefined ? undefined : 16,
     end: menu === undefined ? undefined : CARET,
-    text: "label-md",
   });
   const [open, setOpen] = useState(false);
   const [turn] = useState(() => new Animated.Value(0));
@@ -132,7 +131,7 @@ export function SplitButton({
           style={[
             styles.half,
             {
-              gap: insets.gap,
+              gap: spacing["1.5"],
               paddingStart: insets.paddingStart,
               paddingEnd: menu === undefined ? insets.paddingEnd : spacing["2"],
             },

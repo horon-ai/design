@@ -6,7 +6,7 @@ import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { useHoronTheme, type ColorToken } from "../provider";
 import { DEFAULT_ICON_STROKE_WIDTH, useIconWeight } from "../lib/icon";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { duration, easing } from "../lib/motion";
 import { TOUCH_TARGET } from "../lib/size";
@@ -295,13 +295,12 @@ export function AgentLanesTimeline({
   const height = TOP + Math.max(2, bots.length) * ROW;
   // The 12pt caret is the only mark, so both insets come from the round ends; the button and the
   // plain label wear different heights (44 under touch, else 30).
-  const rangeInsets = usePillInsets({
+  const rangeInsets = pillInsets({
     height: theme.touch ? TOUCH_TARGET : 30,
     paddingX: spacing["3"],
     end: 12,
-    text: "label-sm",
   });
-  const rangeFlatInsets = usePillInsets({ height: 30, paddingX: spacing["3"], end: 12, text: "label-sm" });
+  const rangeFlatInsets = pillInsets({ height: 30, paddingX: spacing["3"], end: 12 });
 
   const [trackWidth, setTrackWidth] = useState(0);
   const [cursorX] = useState(() => new Animated.Value(0));
@@ -654,6 +653,7 @@ const styles = StyleSheet.create({
   spacer: { flex: 1 },
   shrink: { minWidth: 0, flexShrink: 1 },
   range: {
+    gap: spacing["1"],
     flexDirection: "row",
     alignItems: "center",
     borderRadius: radius.full,

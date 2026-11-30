@@ -4,7 +4,7 @@ import { ArrowUp, Check, DotsThree } from "phosphor-react-native";
 import { primitives, radius, spacing } from "@horon-ai/tokens";
 
 import { ACTIVE_ICON_WEIGHT } from "../lib/icon";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronText } from "../lib/text";
 import { useHoronTheme } from "../provider";
 import { Button } from "./button";
@@ -76,11 +76,10 @@ function isText(value: ReactNode): boolean {
 /** One 22pt capability pill: the caller's 11pt glyph leads and the label closes it. */
 function CapabilityChip({ icon, label }: { icon?: ReactNode; label: ReactNode }) {
   const theme = useHoronTheme();
-  const insets = usePillInsets({
+  const insets = pillInsets({
     height: 22,
     paddingX: spacing["2"],
     start: icon ? 11 : undefined,
-    text: "label-sm",
   });
   return (
     <View style={[styles.chip, insets, { backgroundColor: theme.color("overlay-ink-6") }]}>
@@ -295,6 +294,7 @@ const styles = StyleSheet.create({
   },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing["1.5"] },
   chip: {
+    gap: spacing["1"],
     height: 22,
     flexDirection: "row",
     alignItems: "center",

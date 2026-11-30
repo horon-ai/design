@@ -15,7 +15,7 @@ import { useDevice } from "../hooks/use-device";
 import { usePlatform } from "../hooks/use-platform";
 import { duration, easing } from "../lib/motion";
 import { formatShortcut } from "../lib/platform";
-import { usePillInsets } from "../lib/pill";
+import { pillInsets } from "../lib/pill";
 import { HoronPressable } from "../lib/press";
 import { TOUCH_TARGET } from "../lib/size";
 import { HoronText } from "../lib/text";
@@ -426,34 +426,30 @@ export function BotInstructionsPanel({
   const chrome = theme.touch ? TOUCH_TARGET : PILL;
   // The version pill leads with the 6pt live dot and ends with a 12pt caret when it opens a menu;
   // the bot pill leads with its 18pt tile. Each has a pressable 44pt-under-touch form and a plain label.
-  const versionInsets = usePillInsets({
+  const versionInsets = pillInsets({
     height: chrome,
     paddingX: spacing["2.5"],
     start: versionStatus ? 6 : undefined,
     end: onVersionClick ? 12 : undefined,
-    text: "label-sm",
   });
-  const versionFlatInsets = usePillInsets({
+  const versionFlatInsets = pillInsets({
     height: PILL,
     paddingX: spacing["2.5"],
     start: versionStatus ? 6 : undefined,
-    text: "label-sm",
   });
-  const botInsets = usePillInsets({
+  const botInsets = pillInsets({
     height: chrome,
     paddingX: spacing["2.5"],
     start: 18,
     end: onBotClick ? 12 : undefined,
-    text: "label-sm",
   });
-  const botFlatInsets = usePillInsets({ height: PILL, paddingX: spacing["2.5"], start: 18, text: "label-sm" });
+  const botFlatInsets = pillInsets({ height: PILL, paddingX: spacing["2.5"], start: 18 });
   // Play leads Run and the keyboard chip closes it, so the chip's painted height is the end mark.
-  const runInsets = usePillInsets({
+  const runInsets = pillInsets({
     height: chrome,
     paddingX: spacing["3"],
     start: 14,
     end: keyboardHints ? SHORTCUT : undefined,
-    text: "label-sm",
   });
 
   const versionPill = (
@@ -772,6 +768,7 @@ const styles = StyleSheet.create({
   },
   scenarioRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing["2"] },
   run: {
+    gap: spacing["1.5"],
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
