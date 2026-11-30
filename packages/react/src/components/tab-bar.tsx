@@ -3,6 +3,7 @@ import { type ReactNode, useRef } from "react";
 import { cn } from "../lib/cn";
 import type { ControlSize } from "../lib/size";
 import { useActiveIndicator } from "../hooks/use-active-indicator";
+import { useScrollEdges } from "../hooks/use-scroll-edges";
 import { LiquidGlass } from "./liquid-glass";
 
 /** One destination in a {@link TabBar}: its stable value, the accessible name, and the icon shown in the tab. */
@@ -92,6 +93,7 @@ export function TabBar({
 }: TabBarProps) {
   const track = useRef<HTMLElement>(null);
   const { rect, animate } = useActiveIndicator(track, '[aria-current="page"]');
+  const edges = useScrollEdges(track);
   return (
     <nav
       ref={track}
@@ -99,8 +101,10 @@ export function TabBar({
       className={cn(
         // Tabs keep their fixed 56/64/72px tap size; when the row is wider than the
         // container the track scrolls instead of squeezing the icons.
-        "relative flex w-fit max-w-full min-w-0 items-center gap-1 overflow-x-auto overflow-y-clip rounded-full bg-glass-regular",
+        "scroll-tray relative flex w-fit max-w-full min-w-0 items-center gap-1 overflow-x-auto overflow-y-clip rounded-full bg-glass-regular",
         trackClass[size],
+        edges.start && "scroll-start",
+        edges.end && "scroll-end",
         className,
       )}
     >

@@ -2,6 +2,7 @@ import { type ComponentProps, type ReactNode, useRef, useState } from "react";
 
 import { cn } from "../lib/cn";
 import { useActiveIndicator } from "../hooks/use-active-indicator";
+import { useScrollEdges } from "../hooks/use-scroll-edges";
 
 /** One option in a `FilterBar`. */
 export type FilterBarItem = {
@@ -73,6 +74,7 @@ export function FilterBar({
   const selected = value ?? inner;
   const track = useRef<HTMLDivElement>(null);
   const { rect, animate } = useActiveIndicator(track, '[aria-checked="true"]');
+  const edges = useScrollEdges(track);
 
   return (
     <div
@@ -80,7 +82,9 @@ export function FilterBar({
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "relative inline-flex max-w-full min-w-0 items-center gap-0.5 overflow-x-auto rounded-full bg-overlay-ink-5 p-[3px]",
+        "scroll-tray relative inline-flex max-w-full min-w-0 items-center gap-0.5 overflow-x-auto overflow-y-clip rounded-full bg-overlay-ink-5 p-[3px]",
+        edges.start && "scroll-start",
+        edges.end && "scroll-end",
         className,
       )}
       {...props}

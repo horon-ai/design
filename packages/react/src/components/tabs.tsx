@@ -1,7 +1,8 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { type ComponentProps, createContext, type ReactNode, useContext } from "react";
+import { type ComponentProps, createContext, type ReactNode, useContext, useRef } from "react";
 
 import { cn } from "../lib/cn";
+import { useScrollEdges } from "../hooks/use-scroll-edges";
 import type { ControlSize } from "../lib/size";
 import { LiquidGlass } from "./liquid-glass";
 
@@ -98,11 +99,19 @@ export function TabsList({
   surface?: "solid" | "glass";
 }) {
   const size = useContext(TabsSizeContext);
+  const list = useRef<HTMLDivElement>(null);
+  const edges = useScrollEdges(list);
+  const edgeClass = cn(edges.start && "scroll-start", edges.end && "scroll-end");
   if (variant === "underline") {
     return (
       <TabsVariantContext.Provider value="underline">
         <BaseTabs.List
-          className={cn("relative flex w-full items-center gap-6 border-b border-border-default", className)}
+          ref={list}
+          className={cn(
+            "scroll-tray relative flex w-full items-center gap-6 overflow-x-auto overflow-y-clip border-b border-border-default",
+            edgeClass,
+            className,
+          )}
           {...props}
         >
           <BaseTabs.Indicator className="absolute -bottom-px left-(--active-tab-left) h-0.5 w-(--active-tab-width) bg-text-primary motion-indicator" />
@@ -113,12 +122,14 @@ export function TabsList({
   }
   return (
     <BaseTabs.List
+      ref={list}
       className={cn(
         // The tray hugs its tabs and caps at the container; tabs keep their label
         // padding and type, so an over-wide set scrolls rather than squeezing.
-        "relative flex w-full max-w-fit min-w-0 items-center gap-0.5 overflow-x-auto overflow-y-clip rounded-full",
+        "scroll-tray relative flex w-full max-w-fit min-w-0 items-center gap-0.5 overflow-x-auto overflow-y-clip rounded-full",
         listClass[size],
         surface === "glass" ? "bg-glass-regular" : "border border-border-default bg-bg-surface",
+        edgeClass,
         className,
       )}
       {...props}
