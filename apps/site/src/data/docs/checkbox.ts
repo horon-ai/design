@@ -171,7 +171,7 @@ export const doc: ComponentDoc = {
       title: { ko: "상태", en: "States" },
       rows: [
         { state: "unchecked", slot: "Box", property: "background", value: "bg-bg-surface" },
-        { state: "unchecked", slot: "Box", property: "border", value: "1.5px border-border-strong" },
+        { state: "unchecked", slot: "Box", property: "border", value: "1.5px border-border-control" },
         {
           state: "unchecked · hover",
           slot: "Box",

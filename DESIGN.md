@@ -37,6 +37,7 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | 브랜드 글자 | `--color-text-brand` (`text-text-brand`) | 링크 밑줄, 브랜드 라벨, 포커스 링 |
 | 위험 | `--color-text-danger` (`text-text-danger`), `--color-bg-danger` (`bg-bg-danger`), `--color-border-danger` (`border-border-danger`) | 오류 문구, 위험 배너 |
 | 기본 테두리 | `--color-border-default` (`border-border-default`), `--color-border-strong` (`border-border-strong`) | 구분선, 입력 테두리 |
+| 컨트롤 경계 | `--color-border-control` (`border-border-control`) | 체크박스·라디오·스위치의 미선택 테두리 |
 | 포커스 | `--color-border-focus` (`border-border-focus`), `outline-text-brand` | 키보드 포커스 |
 | 상호작용 | `--color-interactive-primary` (`bg-interactive-primary`), `--color-interactive-primary-hover`, `--color-interactive-primary-pressed`, `--color-interactive-on-primary` (`text-interactive-on-primary`) | Primary 버튼 |
 | 상태 | `--color-status-live` (`bg-status-live`), `--color-accent-sky-500-18`, `--color-accent-red-500-14` | 라이브 점, 브랜드·위험 배지 바탕 |
@@ -46,6 +47,8 @@ Core v2 anchors: `experience`, `foundations`, `typography-assets`, `components-s
 | 코드 | `--color-syntax-key` (`text-syntax-key`), `--color-syntax-string`, `--color-syntax-number`, `--color-syntax-punctuation` | `CodePanel` 토큰 강조 |
 
 **대비.** 토큰 값으로 WCAG 대비를 계산했습니다. 라이트 모드에서 `text-primary`/`bg-default`는 17.77:1, `text-secondary`/`bg-default`는 6.22:1, `text-brand`/`bg-default`는 6.60:1, `text-danger`/`bg-danger`는 6.48:1입니다. 다크 모드에서 같은 조합은 18.73:1, 9.12:1, 12.03:1, 9.47:1입니다. 본문·보조 문구·링크는 모두 WCAG AA 본문 기준(4.5:1)을 넘습니다. 비활성 글자(`--color-text-disabled`)는 정보를 전달하지 않는 상태 표시에만 씁니다.
+
+**컨트롤 경계.** WCAG 1.4.11은 체크박스·라디오·스위치처럼 상태를 가진 컨트롤의 경계에 3:1을 요구합니다. `border-strong`(라이트 `#d3d4d6`)은 흰 바탕에서 1.48:1이라 이 기준에 못 미치므로, 채움색을 진하게 만드는 대신 경계 전용 토큰 `--color-border-control`(`#7e8082`)을 따로 둡니다. `bg-surface` 대비 라이트 3.96:1, 다크 4.48:1입니다. 구분선·입력 테두리는 `border-default`·`border-strong`을 그대로 씁니다.
 
 **금지.** hex·rgba 리터럴, `style={{ color }}`, 임의의 색 클래스(`bg-[#...]`)를 쓰지 않습니다. 색이 필요하면 토큰을 추가하고 `theme.css`를 다시 생성합니다.
 

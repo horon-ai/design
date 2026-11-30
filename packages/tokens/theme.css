@@ -37,6 +37,7 @@
   --color-border-danger: #e39289;
   --color-border-default: #e5e6e7;
   --color-border-strong: #d3d4d6;
+  --color-border-control: #7e8082;
   --color-interactive-danger: #b84e45;
   --color-interactive-danger-hover: #993a33;
   --color-interactive-on-danger: #ffffff;
@@ -324,6 +325,7 @@
   --color-border-danger: #d36d63;
   --color-border-default: #2a2b2d;
   --color-border-strong: #434547;
+  --color-border-control: #7e8082;
   --color-interactive-danger: #d36d63;
   --color-interactive-danger-hover: #e39289;
   --color-interactive-on-danger: #0b0c0e;
